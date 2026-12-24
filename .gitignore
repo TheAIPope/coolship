@@ -1,0 +1,25 @@
+node_modules/
+dist/
+Coolship.html
+Coolship-source.zip
+scratch/
+generated_images/
+
+# Local exports and tooling
+Coolship-*.zip
+*.bundle
+.env
+.env.*
+.DS_Store
+__pycache__/
+coverage/
+playwright-report/
+test-results/
+
+# Local handoff notes, packaging tools and deployment checkouts
+/NIGHTLY.md
+/handoff.py
+/sites/
+/repos/
+/github/
+node_modules
