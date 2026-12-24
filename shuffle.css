@@ -1,0 +1,60 @@
+.clara{
+  width:min(100%,60dvh,520px);margin:auto;isolation:isolate;text-align:center;
+  color:var(--cream);font:500 clamp(19px,2.7vh,24px)/1.15 var(--serif)
+}
+.clara-board{position:relative;aspect-ratio:1.64;isolation:isolate}
+.clara-board::before,.clara-board::after{
+  content:"";position:absolute;inset:34% 0 0;z-index:-1;pointer-events:none;
+  mask-image:linear-gradient(to right,transparent,#000 8% 92%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 8% 92%,transparent)
+}
+.clara-board::before{
+  border-top:2px solid #e7aa646e;
+  background:radial-gradient(ellipse at 45% 20%,#f1b45444,#140802b3),
+    linear-gradient(#41220840,#150902bf),url(/materials/rough_wood.jpg) center/cover
+}
+.clara-board::after{background:linear-gradient(transparent 60%,#170c0566 74%,#da933756 75%,#110701ed 76%,transparent)}
+.clara-cups{position:absolute;inset:6% 3.5% auto}
+.clara-cups button{
+  display:block;position:absolute;left:0;top:0;width:calc(100%/3);border-radius:12px;
+  transform-origin:50% 85%;transition:none;opacity:1;padding:0;background:none;border:0
+}
+.clara-cups canvas{display:block;width:100%;height:auto;pointer-events:none}
+.clara-cups button::before{
+  content:"";position:absolute;inset:82% 2% -2%;z-index:-1;
+  background:radial-gradient(ellipse,#160800b3 14%,#33140085 30%,transparent 68%)
+}
+.clara-cups button span{
+  position:absolute;top:98%;left:50%;translate:-50%;color:#ffedce;
+  font:500 clamp(23px,3.6dvh,34px)/1.08 Caveat;text-shadow:0 1px 4px black
+}
+.clara[data-phase="watch"] .clara-cups span{display:none}
+.clara-cups .clara-target canvas{filter:drop-shadow(0 0 12px #ffcd6799) brightness(1.22)}
+.clara-cups .clara-target span{
+  top:93%;color:#3b1e0c;rotate:-5deg;padding:0 .6em .08em;text-shadow:none;
+  border:1px solid #62391d;box-shadow:0 0 0 2px #ebcc93,0 5px 6px #281308de;
+  background:linear-gradient(111deg,#d7b178,#fff1c4 54%,#d7b178)
+}
+.clara[data-phase="hit"] .clara-cups button:not(.clara-target){filter:brightness(.55)}
+.clara[data-phase="pick"] .clara-cups span{
+  border:1px solid #e9c988bd;background:#261307cc;border-radius:50%;width:1.26em;height:1.26em
+}
+.clara-controls{min-height:calc(2em + 56px)}
+.clara-note{
+  position:relative;text-wrap:balance;padding:6px 0;min-height:2em;
+  text-shadow:0 2px 4px #0d0602,0 0 10px #0d0602,0 0 18px #0d0602
+}
+.clara-memory{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.clara-go{min-height:48px;min-width:min(245px,100%);margin:8px auto 0;padding:8px 16px}
+.clara-go[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .clara-motion[data-phase="hit"] .clara-target canvas{animation:clara-toast .83s ease-out}
+  @keyframes clara-toast{
+    38%{transform:translateY(-13%) scale(1.08);filter:drop-shadow(0 0 24px #ffa94d) brightness(1.36)}
+  }
+}
+@media(max-height:500px){
+  .clara{font-size:17px}
+  .clara-controls{min-height:calc(2em + 46px)}
+  .clara-go{min-height:42px;padding:5px 10px;margin-top:4px}
+}

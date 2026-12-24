@@ -1,0 +1,62 @@
+/* Fixed rows let a second tap land on the same barrel as the first. */
+#little-cellar[data-mix] .little-content{width:100%;gap:clamp(6px,1.2dvh,14px)}
+#little-cellar[data-mix] .little-content h2{font-size:clamp(26px,min(8.5vw,4.3dvh),43px)}
+#little-cellar[data-mix] .little-top .little-text{font-size:clamp(16px,2.2dvh,20px)}
+#little-cellar[data-mix] .little-top{gap:8px}
+#little-cellar[data-mix] .little-top b{font-size:clamp(20px,min(6vw,3.6dvh),36px)}
+#little-cellar[data-mix=pour] p.mix-line{min-height:2.34em;display:grid;align-items:center;text-wrap:pretty}
+.mix-count,.mix-draws>div{display:flex;justify-content:space-between;align-items:center;color:var(--lit);font:500 clamp(15px,2dvh,18px)/1.15 var(--body)}
+.mix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mix-grid.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mix-cask,.mix-option{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #b9925bba;border-radius:4px;
+  background:linear-gradient(145deg,#64412870,#32221561);padding:7px 10px;min-height:60px;
+  font:500 clamp(18px,2.4dvh,24px)/1.05 var(--serif);transition:background-color .15s;touch-action:manipulation}
+.mix-cask:active,.mix-option:active,.mix-cask.advised{border-color:#f6d083;box-shadow:inset 0 0 0 1px #f6d38d,0 0 12px #ffc35742;background-color:#97541988}
+.mix-cask em{color:var(--lit);font:600 clamp(25px,3.9dvh,40px)/1 Caveat,cursive}
+.mix-cask small,.mix-option small,.mix-draws small{font:400 clamp(14px,1.95dvh,18px)/1.15 var(--body);display:block;color:#e0c49e}
+.mix-cask small{margin-top:3px}
+.mix-cask:disabled{opacity:.77}
+.mix-cask.drawn{background:none;opacity:.63}
+#little-cellar[data-mix] .little-text:disabled{opacity:.49;text-decoration:none}
+#little-cellar[data-mix] .little-go:disabled{background:#6b503452;color:#dac4a6;border-color:#bf996463;box-shadow:none;opacity:1}
+.mix-option{flex-direction:column;gap:4px;text-align:center;justify-content:center;color:var(--lit);padding:10px}
+.mix-draws>div{border-bottom:1px solid #c092523a;gap:10px;padding:6px 0}
+.mix-draws b{font-weight:500;color:#ffeed2;text-align:left;margin-right:auto;overflow-wrap:anywhere}
+.mix-draws small{min-width:67px;text-align:right}
+.mix-draws :is(span,small){white-space:nowrap}
+#little-cellar[data-mix] .little-links{align-items:center;gap:6px}
+#little-cellar[data-mix] .little-panel{min-width:0}
+#little-cellar[data-mode=kept] .little-links:has([data-little=trial]) .little-text{flex:1}
+@media(max-width:490px),(max-height:540px){
+ .mix-cask{gap:6px;padding:6px;font-size:18px;min-height:56px}
+ .many .mix-cask{flex-direction:column;gap:1px;text-align:center;font-size:16px;padding:4px 1px}
+ .many .mix-cask em{font-size:23px}
+ .many .mix-cask small{margin-top:1px;font-size:14px}
+ .mix-grid{gap:5px}
+ .mix-cask em{font-size:27px}
+ .mix-cask small{font-size:15px}
+ #little-cellar[data-mix] .little-links .little-text{font-size:17px}
+}
+@media(max-height:700px),(max-width:355px){
+ #little-cellar[data-mix] .little-content{gap:5px}
+ #little-cellar[data-mix] .little-caption span{font-size:15px}
+ #little-cellar[data-mix] .little-top b .sprite{display:none}
+ .mix-cask{min-height:46px;padding:4px;gap:4px;font-size:16px}
+ .mix-cask small{margin-top:0;font-size:14px}
+ .mix-option{min-height:48px;font-size:17px;padding:5px}
+ .mix-draws>div{padding:3px 0}
+ #little-cellar[data-mix] .little-links .little-text{font-size:15px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #little-cellar[data-mix] .little-wrap{grid-template-columns:45fr 55fr;grid-template-rows:auto minmax(0,1fr);height:100dvh}
+ #little-cellar[data-mix] .little-scene{height:100%;justify-content:center}
+ #little-cellar[data-mix] .little-panel{align-self:center;max-height:100%;overflow-y:auto;padding:5px 10px}
+ #little-cellar[data-mix] .little-content{gap:3px}
+ #little-cellar[data-mix] .little-content h2{font-size:22px}
+ #little-cellar[data-mix] .little-content p{font-size:16px}
+ #little-cellar[data-mix] .little-content button{min-height:40px}
+ #little-cellar[data-mix] .little-go{font-size:19px;padding-block:4px}
+ .mix-cask{font-size:17px}
+ .mix-count{font-size:14px}
+ .mix-draws>div{padding:2px 0}
+}

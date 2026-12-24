@@ -1,0 +1,70 @@
+#frost[data-inside=taproom] .fr-panel{
+ background:radial-gradient(ellipse at 50% -50%,#31504a,transparent 75%),linear-gradient(137deg,#172823,#101719);
+ border-color:#c99255;gap:clamp(7px,1.14dvh,12px);padding-top:12px
+}
+#frost[data-inside=taproom] .fe-tags{display:flex;flex-wrap:wrap;justify-content:end;max-width:calc(100% - 105px)}
+#frost[data-inside=taproom] .fe-panel small{color:#f9d599}
+#frost[data-inside=taproom] button.fe-gold small{color:#553818}
+#frost[data-inside=taproom] button[data-frost=uncork] svg{vertical-align:middle;margin-right:5px}
+#frost[data-inside=taproom] button[data-frost=uncork]{min-height:62px}
+#frost .oh-tickets,#frost .oh-bar,#frost .oh-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:6px}
+#frost .oh-guest,#frost .oh-empty{position:relative;overflow:hidden;font-size:clamp(18px,5.2vw,24px);padding:6px 2px;line-height:1.05;
+ border-radius:5px;text-align:center;background:linear-gradient(165deg,#39332a,#201d18);color:#fff4d5}
+#frost .oh-empty{display:grid;align-content:center;font:500 18px/1.2 var(--serif);border:1px dashed #735c42;background:#121f1e;opacity:.68}
+#frost .oh-guest.oh-0{border-top:3px solid #f2bc5d}
+#frost .oh-guest.oh-1{border-top:3px solid #e18255}
+#frost .oh-guest.oh-fit{border-color:#ffe19a;background:linear-gradient(150deg,#ffe5a8,#e8b467);color:#322216;box-shadow:0 0 14px #f9c05842}
+#frost[data-inside=taproom] .oh-guest.oh-fit small{color:#462a12}
+#frost .oh-guest.oh-done{opacity:.9;color:#e7f5d1;background:#2c4c39;border-color:#63896c}
+#frost .oh-work{position:absolute;bottom:0;left:0;height:5px;background:#a0d7ac}
+#frost .oh-bar{grid-template-columns:1fr 80px 1fr;align-items:center}
+#frost .oh-spout{min-height:70px;touch-action:none;background:linear-gradient(#734720,#392314);border-color:#d2a16a;color:#ffe4ae;padding:6px 0}
+#frost .oh-spout.oh-1{background:linear-gradient(#733a25,#311812)}
+#frost .oh-seal{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:50%;margin-right:6px;border:1px solid #ffe9b1;
+ background:radial-gradient(at 26% 22%,white,#fab339 40%,#914508 86%)}
+#frost .oh-1 .oh-seal{background:radial-gradient(at 26% 22%,white,#dc6238 40%,#913108 86%)}
+#frost .oh-cup{margin:auto;width:52px;height:86px;position:relative;border:2px solid #f9edc6b3;border-bottom:5px solid #efe4c3b3;
+ border-radius:2px 2px 12px 12px;box-shadow:inset 0 0 11px #bac4c73b,0 5px 9px #100703aa;background:#090f11a6;overflow:hidden}
+#frost .oh-fill{position:absolute;bottom:0;width:100%;background:linear-gradient(90deg,#cc6d16,#ffcb57 60%,#b35505);box-shadow:0 -3px #fff9cf}
+#frost .oh-dark{background:linear-gradient(90deg,#96380f,#ea7e44 60%,#ac460a)}
+#frost .oh-cup i{position:absolute;height:3px;bottom:40%;width:100%;left:0;background:#ffcd68;box-shadow:0 0 3px #47210f}
+#frost .oh-cup i+i{bottom:80%}
+#frost .oh-glint{position:absolute;inset:0;background:linear-gradient(90deg,#ffffff05,#fffeee66 12%,transparent 20%,transparent 70%,#feffff44 86%,#ffffff02)}
+#frost .oh-rail{align-items:center}
+#frost .oh-volume{font:600 21px/1 var(--serif)}
+#frost .oh-rail button{font-size:clamp(16px,4.7vw,21px);min-height:44px}
+#frost .oh-say{min-height:1.1em;display:grid;align-items:center}
+@media(min-aspect-ratio:6/5){
+ #frost[data-inside=taproom] .fr-panel{background:none;border:none}
+ #frost[data-inside=taproom] .oh-guest{font-size:20px}
+ #frost[data-inside=taproom] .oh-rail button{font-size:18px}
+}
+@media(max-width:360px),(max-height:740px) and (orientation:portrait),(max-height:445px) and (orientation:landscape){
+ #frost[data-inside=taproom] .fr-panel{gap:5px;padding-top:6px}
+ #frost[data-inside=taproom] .oh-bar{grid-template-columns:1fr 57px 1fr}
+ #frost .oh-cup{height:68px;width:42px}
+ #frost .oh-spout{font-size:18px;min-height:60px}
+ #frost[data-inside=taproom] .oh-guest{font-size:17px;padding:4px 0}
+ #frost[data-inside=taproom] .oh-tickets small{font-size:14px;line-height:1}
+ #frost[data-inside=taproom] .oh-rail button{font-size:16px}
+ #frost[data-inside=taproom] .fe-tags button{padding:6px 8px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ #frost .oh-cup{height:56px}
+ #frost[data-inside=taproom] .fe-row button{font-size:16px}
+}
+#frost .oh-response{position:absolute;pointer-events:none;bottom:21%;left:50%;transform:translateX(-50%);text-align:center;width:max-content;
+ max-width:min(92%,420px);background:linear-gradient(115deg,#130f0bf5,#28231df0);border:1px solid #e4b87890;padding:9px 14px;border-radius:7px;
+ color:#ffedca;font:600 clamp(17px,4.6vw,22px)/1.08 var(--serif);box-shadow:0 4px 18px #14090655;text-wrap:balance}
+#frost .oh-cork{position:absolute;left:35%;top:41%;pointer-events:none;width:16px;height:26px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(130deg,#53251024 1px,transparent 3px,transparent 5px),linear-gradient(90deg,#773d1d,#f0b359,#8c5729);
+ border-top:4px solid #fce59d;box-shadow:1px 3px 3px #09080188;animation:oh-release .82s cubic-bezier(.09,.67,.6,1) forwards}
+@keyframes oh-release{
+ 0%{opacity:0;transform:scale(.3)}
+ 8%{opacity:1}
+ 60%{transform:translate(-42px,-11vh) rotate(-132deg);opacity:1}
+ 100%{transform:translate(-115px,13vh) rotate(-295deg);opacity:0}
+}
+@media(max-height:450px) and (orientation:landscape),(max-width:360px){
+ #frost[data-inside=taproom] .fe-face{width:44px}
+ #frost .oh-response{bottom:24%;font-size:16px;padding:5px 10px}
+}

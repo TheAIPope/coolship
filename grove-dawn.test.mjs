@@ -1,0 +1,116 @@
+// Two growers’ samples, a saved 2004 harvest and an interrupted brew on the same phone.
+// All traffic is fulfilled from production files on disk.
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+import {newTwin,playTwin,readTwin,twinKey} from './twin.js'
+import {newGrove,playGrove,readGrove,groveKey,groveDawnKey,sealGrove,groveGlasses,score} from './grove.js'
+const {BUILD='dist',FLAT,RUN=''}=process.env
+const dir='scratch/v47/visit'+RUN+(FLAT?'flat':'gl')
+mkdirSync(dir,{recursive:true})
+const original='start pick2 pick0 pick0 plain next pick0 pick0 pick2 gift2'.split(' ').reduce(playGrove,newGrove(undefined,3))
+assert.ok(original.won)
+assert.equal(score(original),3)
+const before=Date.parse('2027-11-07T04:59:59-05:00')
+const tag=sealGrove(original,before)
+const {answer}=groveGlasses(tag)
+const fresh=playTwin(newTwin(),'fill')
+const inProgress=playGrove(original,'new')
+const errors=[],site='https://coolship.test/'
+const chrome=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox',
+  ...(FLAT?['--disable-webgl']:['--enable-unsafe-swiftshader','--use-angle=swiftshader'])]})
+try{
+  const p=await chrome.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,
+    timezoneId:'America/New_York',reducedMotion:FLAT?'reduce':'no-preference'})
+  p.on('pageerror',err=>errors.push(err.message))
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  p.setDefaultTimeout(60000)
+  await p.route('**/*',r=>{
+    const u=new URL(r.request().url())
+    if(u.protocol==='blob:')return r.continue()
+    if(u.origin!==site.slice(0,-1)||!/^\/[\w./-]*$/.test(u.pathname))return r.abort()
+    return r.fulfill({path:BUILD+'/'+(u.pathname.slice(1)||'index.html')})
+  })
+  await p.clock.setFixedTime(tag.due+7*86400000)
+  await p.addInitScript(store=>{
+    if(sessionStorage.seeded)return
+    sessionStorage.seeded='1'
+    for(const [k,v] of Object.entries(store))localStorage.setItem(k,JSON.stringify(v))
+  },{[twinKey]:fresh,[groveDawnKey]:tag,[groveKey]:inProgress})
+  const raw=k=>p.evaluate(k=>localStorage.getItem(k),k)
+  const twin=a=>p.locator('#twins[open] [data-twin="'+a+'"]')
+  const tap=a=>p.locator('#grove[open] [data-grove="'+a+'"]').tap()
+  const mode=m=>p.locator('#grove[open][data-mode='+m+']').waitFor()
+  const snap=async name=>{
+    await p.waitForTimeout(650)
+    await p.screenshot({path:dir+'/'+name+'.jpg',quality:91})
+  }
+  await p.goto(site+'#games',{waitUntil:'domcontentloaded'})
+  const entry=p.locator('#road[open] [data-road=grove]')
+  await entry.waitFor()
+  assert.match(await entry.innerText(),/Hill.*Taste now/)
+  await snap('modes')
+  if(FLAT){
+    for(const [width,height] of [[320,568],[568,320],[844,390],[375,667],[390,844]]){
+      await p.setViewportSize({width,height})
+      await p.waitForTimeout(200)
+      const fit=await p.locator('#road[open]').evaluate(e=>[e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight])
+      console.log('menu',width,height,fit)
+    }
+    await entry.tap()
+    await mode('plan')
+    await tap('exit')
+  }else await p.locator('#road[open] [data-road=twins]').tap()
+  await p.locator('#twins[open][data-mode=mark]').waitFor()
+  await twin('grove').tap()
+  await mode('plan')
+  await tap('taste')
+  await mode('dawn')
+  assert.match(await p.locator('#grove header').innerText(),/2004/)
+  assert.equal(await p.locator('#grove').getAttribute('data-render'),FLAT?'still':'three')
+  await snap('trial')
+  await p.setViewportSize({width:844,height:390})
+  await snap('rotate')
+  const c=await p.locator('#grove .gr-view canvas').boundingBox()
+  const scale=Math.min(c.width/4.56,c.height/3.91)
+  const x=FLAT?(answer?1.74:.935):(answer?1.04:-.42)
+  await p.touchscreen.tap(c.x+c.width/2+x*scale,c.y+c.height/2+(FLAT?.7:.45)*scale)
+  assert.equal(JSON.parse(await raw(groveDawnKey)).choice,answer)
+  await p.setViewportSize({width:390,height:844})
+  await snap('reveal')
+  await tap('visit')
+  await mode('confirm')
+  await tap('cancel')
+  assert.deepEqual(readGrove(await raw(groveKey)),inProgress)
+  await tap('visit')
+  await tap('switch')
+  await mode('plan')
+  await p.reload({waitUntil:'domcontentloaded'})
+  await mode('plan')
+  assert.match(await p.locator('#grove header').innerText(),/2013/)
+  await tap('start')
+  assert.deepEqual(readGrove(await raw(groveKey)).stock,[2,2,2])
+  await tap('forecast')
+  assert.match(await p.locator('#grove .gr-panel').innerText(),/1 expected/)
+  await snap('forecast')
+  await tap('back')
+  for(const a of ['pick0','pick2','pick2'])await tap(a)
+  await mode('divide')
+  assert.equal(await p.locator('.gr-orders .gr-found').count(),2)
+  await tap('gift0')
+  await mode('winter')
+  await snap('winter')
+  for(const a of ['next','pick0','pick0','pick2','gift2'])await tap(a)
+  await mode('finish')
+  const run=readGrove(await raw(groveKey))
+  assert.equal(score(run),4)
+  assert.ok(run.won)
+  assert.equal(run.graft,2)
+  assert.deepEqual(readTwin(await raw(twinKey)),fresh)
+  assert.deepEqual(JSON.parse(await raw(groveDawnKey)),{...tag,choice:answer})
+  await snap('perfect')
+  await tap('keep')
+  assert.equal(JSON.parse(await raw(groveDawnKey)).choice,null)
+  assert.deepEqual(errors,[])
+  console.log(FLAT?'fallback':'WebGL','late orchard sample via mid-brew, rotated glass tap, cancel, reload and Hill graft changed 3/4 to 4/4')
+}finally{await chrome.close()}

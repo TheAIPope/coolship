@@ -1,0 +1,45 @@
+# Coolship
+
+**[Play in your browser](https://coolship-cellar.new-charter-3438.chatgpt.site/)** · [Take a one-minute shift](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house) · [Development guide](START-HERE.md) · [Roadmap](ROADMAP.md)
+
+Winter 1900, Pajottenland. One bottle of Lucie De Smet’s beer remains. Her recipe is missing. Can your family bring it back in time for the winter fair?
+
+Coolship is a mobile-first 3D brewery game built with Three.js. Walk the cellar, taste what the seasons did to two barrels of the same brew, and decide whether to sell your best beer or save it for a blend. Generations later, the family’s survival depends on keeping a whole brewing tradition alive together.
+
+> You brew for the future. You blend from the past. You run a business in the present.
+
+[![The Open House in Maine. Léa asks for a taste of the blend from supper.](docs/open-house.jpg)](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house)
+
+## Try version 53 · The Open House
+
+Start at [the bar in Maine](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house). Pull the cork, tap **Supper** twice, then tap the guest. The first round is untimed. Who gets your last bottle? That choice changes the next crowd and brings a guest back after 5 a.m. local time. They’ll wait if you miss a day.
+
+For the longer story, [choose a family member in Belgium](https://coolship-cellar.new-charter-3438.chatgpt.site/). Progress stays in this browser on this site. A local development copy has its own saves.
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root, run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost on port 3000](http://localhost:3000). Vite also prints a network address for trying it on a phone on the same trusted network.
+
+```sh
+node --test --test-isolation=none *.test.js
+node tap-players.mjs
+npm run standalone
+```
+
+The last command builds the site in `dist/` and a single-file copy in `Coolship.html`. Both are generated locally.
+
+## Follow development
+
+- [Start here](START-HERE.md) for the code map, save rules and phone checks.
+- [Playbook](PLAYBOOK.md) for the playable chapters, controls and release history.
+- [Roadmap](ROADMAP.md) for proposed work and [historical references](REFERENCE.md) for the distinction between fact and fiction.
+- [Materials and credits](MATERIALS.md) for art and media sources. The standalone build includes dependency notices.
+
+[Share playtest feedback](https://github.com/TheAIPope/coolship/issues) with the room, device, the moment you stopped or wanted another round, and what you expected to happen. Issues are public. Please leave out personal details and browser storage.

@@ -1,0 +1,83 @@
+/* Let the oak fill the screen. The bottom controls sit below the 3D
+   vessel and the real tap and glass remain directly touchable. */
+body.story-card #heir:has(.tasting-table){
+  background:linear-gradient(#080905ba,transparent 36%,transparent 55%,#100b0770 70%,#070606f5 97%),
+    radial-gradient(ellipse,transparent 35%,#0c060450 84%);
+  overflow:hidden
+}
+#heir .tasting-table{align-items:center;gap:0;min-height:0;flex:1}
+.tap-title{flex:none}
+.tap-title h1{font-size:clamp(30px,min(8.6vw,5.7dvh),62px)}
+.tap-title small{font-size:clamp(14px,1.96dvh,21px)}
+.spigot-space{position:relative;flex:1;min-height:0;width:100%;container-type:size;display:grid;place-items:center}
+.tap-point{position:absolute;translate:-50% -50%;touch-action:none;-webkit-touch-callout:none}
+.tap-point.spigot{width:clamp(106px,54cqh,212px);height:clamp(53px,37cqh,155px);border-radius:50%}
+.tap-point.swirl{width:clamp(88px,48cqh,180px);height:clamp(62px,56cqh,260px);border-radius:14%}
+.spigot-space canvas{height:93cqh;width:100%;object-fit:contain}
+.sample-actions{width:min(100%,592px);text-align:center;flex:none;display:grid;gap:clamp(10px,1.6dvh,16px);padding-bottom:1dvh}
+.tap-reading{font:500 clamp(19px,2.9dvh,28px)/1.1 var(--serif);margin:auto;max-width:33ch;
+  text-wrap:balance;text-shadow:0 1px 2px #100800,0 0 8px #080402,0 0 24px #090201}
+.tap-tools{display:grid;gap:10px}
+.tap-jugs,.tap-choices{display:flex;gap:10px;align-items:stretch}
+.tap-jug{flex:1;text-align:left;border:1px solid #d6ad70b5;border-radius:4px;padding:10px 11px;display:flex;align-items:center;gap:12px;background:linear-gradient(140deg,#352415ea,#100e0cda);box-shadow:0 4px 18px #08080861,inset 0 0 0 3px #2112047a,inset 0 0 0 4px #a57c412e}
+.tap-jug[aria-pressed=true]{border-color:#ffda91;background:linear-gradient(144deg,#62421cf2,#271506ed);box-shadow:inset 0 0 0 3px #2518079e,inset 0 0 0 4px #ecc174b3}
+.tap-jug i{font:500 clamp(29px,5.4dvh,51px)/1 Caveat,cursive;color:#f4d59d;rotate:-6deg}
+.tap-jug span{font:500 clamp(19px,2.6dvh,26px)/1 var(--serif)}
+.tap-jug small{display:block;margin-top:4px;font:400 clamp(15px,1.95dvh,20px)/1 var(--body);color:#ebcc9e}
+.tap-help{font:400 clamp(16px,2.2dvh,22px)/1.16 var(--body);color:#efdab5;text-wrap:balance}
+.tap-tools [data-tap="draw"]{width:min(100%,390px);margin:auto;touch-action:none;-webkit-touch-callout:none}
+.tap-tools [data-tap="plain"]{font:500 clamp(17px,2.25dvh,22px)/1.05 var(--serif);color:#ffe0b3;padding:0 12px;text-decoration:underline;text-underline-offset:4px}
+.tap-tools [data-tap="remember"]{flex:1;font-size:clamp(19px,2.84dvh,27px)}
+.tap-choices{min-height:46px}
+.tap-scratch{display:flex;justify-content:space-evenly;align-items:center;gap:10px;font:500 18px var(--serif)}
+.tap-scratch button{color:#f8dba7;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+@media(max-width:470px){
+ .tap-jug{padding:11px 8px;gap:7px;justify-content:center}
+ .tap-jug i{font-size:32px}
+ .tap-jug span{font-size:19px}
+ .tap-jug small{font-size:15px}
+ .tap-tools [data-tap="plain"]{padding:0 3px}
+ .tap-jugs{gap:7px}
+}
+@media(max-width:360px){
+ .tap-jug{padding:9px 3px;gap:4px}
+ .tap-jug span{font-size:17px}
+ .tap-jug small{font-size:14px}
+ .tap-jug i{font-size:25px}
+ .tap-tools [data-tap="remember"]{padding:6px;font-size:18px}
+}
+@media(max-height:560px){
+ #heir .tasting-table{margin-top:0}
+ .tap-title{display:flex;align-items:center;gap:16px}
+ .tap-title h1{font-size:25px;margin:0}
+ .tap-title small{font-size:13px}
+ .sample-actions{width:min(100%,720px);gap:6px;padding:0}
+ .tap-tools:has(.tap-jugs){display:flex;gap:9px;justify-content:center}
+ .tap-reading{font-size:18px;max-width:100%}
+ .tap-jug{padding:6px 9px;gap:7px}
+ .tap-jug i{font-size:26px}
+ .tap-jug span{font-size:18px}
+ .tap-jug small{font-size:14px;margin-top:2px}
+ .tap-jugs{gap:6px}
+ .tap-tools [data-tap="draw"]{min-height:44px;padding:6px}
+ .tap-tools [data-tap="remember"]{padding:6px 11px}
+ .tap-tools [data-tap="plain"]{padding:0 3px}
+ .tap-tools{gap:4px}
+ .tap-help{align-self:center;font-size:15px}
+ .tap-tools .tap-jug{min-width:135px}
+}
+@media(max-height:560px) and (max-width:709px){
+ .tap-tools .tap-jug{min-width:98px}
+ .tap-jug small{font-size:13px}
+ .tap-jug span{font-size:16px}
+ .tap-jug i{display:none}
+ .tap-title{gap:5px}
+ .tap-title small{display:none}
+}
+/* The legacy landscape conversation grid would squash the camera's
+   framing space to zero. Keep the tap and glass above their own controls. */
+#heir[data-phase=decision] .story-content.tasting-table{display:flex;flex-direction:column}
+@media(orientation:landscape) and (max-height:600px){
+ #heir .tasting-table .tap-title h1{font-size:24px;line-height:1.08}
+ .tap-tools:has(.tap-jugs){align-items:center}
+}

@@ -1,0 +1,115 @@
+#bottling-night{
+ --foil:#ffcf87;--edge:#936e4494;--warm:#fff0d5;
+ width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:auto;border:none;border-radius:0;
+ background:linear-gradient(135deg,#172627ed,#160e07e8 48%,#191613f7),url(/materials/quietbar.jpg) center/cover;
+ box-shadow:none;overflow:auto;overscroll-behavior:contain;color:var(--warm);font:400 18px/1.2 var(--body);
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+#bottling-night[open]{display:block;animation:none}
+#bottling-night::backdrop{background:#17100b;backdrop-filter:none}
+#bottling-night .bn-layout{
+ display:grid;grid-template-areas:'head' 'view' 'panel';grid-template-columns:100%;grid-template-rows:auto minmax(206px,1fr) auto;
+ padding:max(12px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));
+ height:100%;max-width:620px;gap:clamp(10px,1.7dvh,22px);margin:auto
+}
+#bottling-night :is(h1,h2,small,b,p,section,header){font:inherit;color:inherit;line-height:1.15;letter-spacing:normal;
+ text-transform:none;border:0;margin:0;padding:0}
+#bottling-night header{display:flex;align-items:center;grid-area:head;gap:10px;text-align:left}
+#bottling-night header>div{flex:1}
+#bottling-night small{display:block;font:650 clamp(12px,3.25vw,15px)/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--foil)}
+#bottling-night h1{margin-top:2px;font:620 clamp(30px,8.2vw,45px)/1 var(--display);letter-spacing:-.016em}
+#bottling-night button{touch-action:manipulation;min-height:48px;font:600 clamp(19px,5.3vw,26px)/1.04 var(--serif);
+ color:#ffe4b2;border:1px solid #c49a62;border-radius:4px;background:linear-gradient(#63412287,#3321115c);padding:6px 8px}
+#bottling-night .bn-round{border-radius:50%;min-height:44px;width:44px;height:44px;font-size:20px;background:#15100b9e}
+#bottling-night .bn-view{grid-area:view;position:relative;min-height:0;min-width:0;overflow:hidden;isolation:isolate;touch-action:none;
+ background:#21160d;border-radius:7px;cursor:grab}
+#bottling-night .bn-view:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 0 0 1px #ceac78,inset 0 0 0 4px #27160699,inset 0 0 0 5px #ffdeaa66,inset 0 0 38px #07060670}
+#bottling-night :is(canvas,.bn-guides){position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bottling-night .bn-guides i{position:absolute;transform:translateX(-50%)}
+#bottling-night :is(.bn-slide,.bn-pull){width:42px;height:42px;border-radius:50%;border:2px solid #fcd386dd;
+ box-shadow:0 0 19px #f6bd5a98,inset 0 0 9px #f7bd56b0,0 0 0 2px #21110791;margin-top:-21px}
+#bottling-night :is(.bn-slide,.bn-pull):before,#bottling-night :is(.bn-slide,.bn-pull):after{content:'';position:absolute;left:128%;top:50%;
+ width:14px;height:14px;border-right:4px solid #ffe9c2;border-top:4px solid #ffe9c2;transform:translateY(-50%) rotate(45deg);
+ filter:drop-shadow(0 1px 3px #210e01)}
+#bottling-night :is(.bn-slide,.bn-pull):after{left:160%;opacity:.68}
+#bottling-night .bn-pull{transform:translateX(-50%) rotate(90deg)!important}
+#bottling-night .bn-band{border-block:2px solid #ffca53;
+ background:linear-gradient(90deg,#ffd05299,transparent 33% 67%,#ffd05299);box-shadow:0 1px 5px #1a1005}
+#bottling-night .bn-band.bn-lit{border-color:white;box-shadow:0 0 22px #ffbc38,0 0 6px #fff7bb;background:#ffc63750}
+#bottling-night .bn-float:before,#bottling-night .bn-float:after{content:'';position:absolute;top:-7px;right:92%;
+ border:7px solid transparent;border-left:13px solid #fffcce;filter:drop-shadow(0 0 3px black)}
+#bottling-night .bn-float:after{right:auto;left:92%;transform:rotate(180deg)}
+#bottling-night .bn-feedback:not(:empty){position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;
+ padding:7px 18px;border-radius:4px;background:#fcdb92;color:#341d05;box-shadow:0 0 30px #ffbc59c9;
+ font:650 clamp(21px,5vw,27px)/1.1 var(--serif)}
+#bottling-night .bn-panel{grid-area:panel;display:grid;gap:clamp(10px,1.4dvh,24px);min-width:0;align-content:center}
+#bottling-night .bn-progress{display:flex;align-items:center;min-height:53px;border-bottom:1px solid var(--edge);padding-bottom:9px;gap:10px}
+#bottling-night .bn-progress b{font:600 clamp(21px,5.4vw,27px)/1 var(--serif)}
+#bottling-night .bn-progress .bn-clock{margin-left:auto;font:600 18px var(--body);color:var(--foil);font-variant-numeric:tabular-nums}
+#bottling-night .bn-progress .bn-low{color:#ff9b7f}
+#bottling-night .bn-bottles{display:flex;gap:3px;flex-shrink:0}
+#bottling-night .bn-bottles svg{width:16px;height:37px;fill:#131612;stroke:#bcb0a0;stroke-width:1.6}
+#bottling-night .bn-bottles .bn-current{stroke:var(--foil);fill:#6e461d}
+#bottling-night .bn-bottles .bn-done{fill:#e8b76b;stroke:#fbd793}
+#bottling-night .bn-done path+path{fill:#4e5338}
+#bottling-night .bn-ally{margin-left:auto;text-align:right;color:#ffd992;font-weight:550;font-size:16px}
+#bottling-night .bn-jan{min-height:44px;border-radius:30px;padding:4px 15px;background:#21413a;color:#fceac6;font-size:19px}
+#bottling-night section{display:flex;align-items:center;justify-content:center;gap:14px;min-height:clamp(115px,14dvh,164px);text-align:center;overflow:visible}
+#bottling-night h2{font:650 clamp(26px,7.4vw,39px)/1.02 var(--display);color:#ffe1ae;text-wrap:balance}
+#bottling-night p{margin-top:7px;font:400 clamp(18px,4.85vw,23px)/1.18 var(--body);text-wrap:pretty}
+#bottling-night .bn-portrait{flex:none;width:62px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #cba467,0 0 0 5px #161009;
+ background:url(/materials/guests97.webp) 0 0/300% 200%;filter:sepia(.27)}
+#bottling-night .bn-portrait+div{text-align:left}
+#bottling-night .bn-actions{display:flex;gap:9px}
+#bottling-night .bn-actions button{min-height:54px;flex:1}
+#bottling-night .bn-actions .bn-gold{
+ color:#281305;flex:1.46;background:linear-gradient(115deg,#edbf79,#ffe4b3 45%,#deac66);
+ box-shadow:inset 0 0 0 3px #f2ce8f,inset 0 0 0 4px #91632e,0 3px 12px #10090185
+}
+#bottling-night button[data-press=fill]{touch-action:none}
+#bottling-night button:active{transform:translateY(1px);filter:brightness(1.09)}
+@media(min-aspect-ratio:6/5){
+ #bottling-night .bn-layout{max-width:1370px;max-height:960px;grid-template-areas:'view head' 'view panel';grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:2vw}
+ #bottling-night h1{font-size:clamp(28px,3.5vw,44px)}
+ #bottling-night small{font-size:clamp(12px,1.35vw,16px)}
+ #bottling-night .bn-panel{gap:clamp(14px,4dvh,38px)}
+ #bottling-night section{min-height:146px}
+ #bottling-night h2{font-size:clamp(26px,3.15vw,41px)}
+ #bottling-night p{font-size:clamp(18px,1.95vw,25px)}
+}
+@media(max-height:725px),(max-width:365px){
+ #bottling-night .bn-layout{gap:8px;padding-inline:max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right));padding-block:max(7px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-bottom))}
+ #bottling-night header{gap:6px}
+ #bottling-night h1{font-size:27px}
+ #bottling-night small{font-size:12px;letter-spacing:.04em}
+ #bottling-night .bn-panel{gap:8px}
+ #bottling-night .bn-progress{min-height:46px;padding-bottom:5px;gap:7px}
+ #bottling-night .bn-progress b{font-size:20px}
+ #bottling-night .bn-ally{font-size:15px}
+ #bottling-night .bn-bottles svg{width:13px;height:30px}
+ #bottling-night .bn-portrait{width:48px}
+ #bottling-night section{min-height:97px;gap:10px}
+ #bottling-night h2{font-size:25px}
+ #bottling-night p{font-size:17px;margin-top:4px}
+ #bottling-night .bn-actions button{min-height:46px;font-size:19px;padding-inline:5px}
+}
+@media(max-height:460px){
+ #bottling-night .bn-layout{gap:8px 15px}
+ #bottling-night .bn-panel{min-height:0;align-content:space-between}
+ #bottling-night .bn-actions{gap:6px}
+ #bottling-night section{min-height:76px}
+ #bottling-night .bn-round{width:41px;min-height:41px;height:41px}
+}
+@media(max-height:345px),(max-width:640px) and (orientation:landscape){
+ #bottling-night .bn-layout{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:6px 10px}
+ #bottling-night .bn-panel{gap:3px}
+ #bottling-night h1{font-size:24px}
+ #bottling-night header small{font-size:11px;letter-spacing:0}
+ #bottling-night .bn-progress{padding-bottom:3px}
+ #bottling-night .bn-progress b{font-size:18px}
+ #bottling-night h2{font-size:23px}
+ #bottling-night p{font-size:16px;line-height:1.11}
+ #bottling-night .bn-portrait{width:41px}
+ #bottling-night .bn-actions button{font-size:17px}
+}

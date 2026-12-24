@@ -1,0 +1,46 @@
+body.pouring #game :is(#landmarks,#casks,#hud,#commands,#day-nav,#day-guide,#day-target,#heir-trail,#tour,#walk-controls .walk-links),
+body.pouring #heir{display:none!important}
+body.pouring #game #scene{pointer-events:auto}
+body.pouring #game #walk-controls{display:flex;visibility:visible}
+.transfer{position:fixed;z-index:14;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;
+  padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  background:linear-gradient(180deg,#080e16b8,transparent 23%,transparent 66%,#060b13ad);text-shadow:0 2px 5px #110b08;color:#fff1d9}
+.transfer button{pointer-events:auto;min-height:44px;font:500 19px/1.1 var(--serif);background:linear-gradient(135deg,#241c15ee,#100f12d9);color:#ffe8ba;border:1px solid #b69663a8;border-radius:4px;padding:8px 13px}
+.night-head{position:relative;width:min(100%,1300px);display:flex;align-items:center;gap:12px;padding-bottom:14px}
+.night-title{flex:1;display:grid;gap:4px}
+.night-title small{font:600 clamp(12px,1.7dvh,16px)/1.12 var(--body);color:#ffd38e;letter-spacing:.15em;text-transform:uppercase}
+.night-title strong{font:600 clamp(25px,3.5dvh,39px)/1.06 var(--display)}
+.night-time{display:flex;gap:8px;align-items:center;padding-right:10px;color:#ffebc5;font:500 23px/1 var(--serif);font-variant-numeric:tabular-nums}
+.night-time .sprite{width:27px;height:27px;color:#eebe79}
+.night-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:#e8bc7238;border-radius:2px;overflow:hidden}
+.night-line i{display:block;width:100%;height:100%;transform-origin:left;background:#ffcf81}
+.transfer .tour-tool{border-radius:50%;display:grid;padding:0;width:44px;place-items:center}
+.night-tip{position:absolute;bottom:max(103px,calc(env(safe-area-inset-bottom) + 82px));width:min(54vw,480px);background:linear-gradient(90deg,transparent,#110e0ac7 14%,#110e0ac7 86%,transparent);text-align:center;text-wrap:balance;box-sizing:content-box;margin:0;padding:12px 9vw;font:500 clamp(18px,2.4dvh,25px)/1.17 var(--serif);text-shadow:0 1px 4px #000}
+.transfer [data-night=visit]{margin-top:auto;min-width:min(36vw,154px);background:#110f0edb}
+@media(max-width:650px){
+  .transfer{padding-inline:13px;padding-top:max(13px,env(safe-area-inset-top))}
+  .night-head{gap:7px}
+  .night-time{font-size:19px;padding:0 2px}
+  .night-time .sprite{display:none}
+  .night-title small{font-size:11px;letter-spacing:.08em}
+  .night-title strong{font-size:clamp(19px,5.9vw,28px)}
+  .transfer button{font-size:16px;padding-inline:9px}
+  .night-tip{width:82vw;bottom:max(143px,calc(env(safe-area-inset-bottom) + 130px))}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .transfer{padding-block:max(9px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom))}
+  .night-head{padding-bottom:8px}
+  .night-title strong{font-size:23px}
+  .night-tip{bottom:65px;font-size:16px;width:58vw;padding:6px 5vw}
+}
+.night-places{margin-top:auto;display:flex;gap:9px}
+.night-places button{min-width:130px}
+.transfer [data-night=view]{background:#100f0ab5}
+@media(max-width:650px){
+  .night-places{flex-direction:column;gap:5px}
+  .night-places button,.transfer [data-night=visit]{min-width:0;width:36vw;padding-inline:2px}
+}
+@media(max-width:650px) and (orientation:landscape){
+  .night-places{flex-direction:row}
+  .night-places button,.transfer [data-night=visit]{width:24vw}
+}

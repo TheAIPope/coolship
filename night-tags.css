@@ -1,0 +1,17 @@
+.transfer .tag-hit{position:absolute;left:0;top:0;width:60px;height:62px;background:none;border:none;transform-origin:center}
+.transfer .tag-hit:focus-visible{outline:2px solid #fff3b8}
+.transfer.reading-slip .night-tip{display:none}
+.rack-slip{pointer-events:auto;position:absolute;top:47%;transform:translateY(-50%) rotate(-.8deg);width:min(450px,90vw);
+  padding:clamp(13px,2.6dvh,23px);color:#392613;background:linear-gradient(168deg,#ffeecd,#efd4a0 57%,#fae7c5);text-shadow:none;
+  box-shadow:1px 6px 26px #130a03cd,inset 0 0 28px #935b244b,inset 0 0 0 5px #edd2a3,inset 0 0 0 6px #8f5d3577;border-radius:2px}
+.rack-slip small{font:600 14px/1.1 var(--body);letter-spacing:.07em;color:#79431c;text-transform:uppercase}
+.rack-slip p{font:500 clamp(24px,3.9dvh,32px)/1.05 Caveat,cursive;color:#392613;margin:13px 0 21px}
+.rack-slip div{display:flex;justify-content:space-between;gap:8px}
+.rack-slip button{font-size:18px}
+.rack-slip [data-night=fold]{border:1px solid #733e2877;background:none;color:#371d0d}
+@media (max-height:520px){
+  .rack-slip{top:49%;padding:12px 18px;width:min(53vw,460px)}
+  .rack-slip p{font-size:19px;margin:6px 0}
+  .rack-slip small{font-size:12px}
+  .rack-slip button{font-size:16px}
+}

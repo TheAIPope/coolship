@@ -1,0 +1,113 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {newRun,playRun,writeRun,readRun,capacity,glassCount,preview,canDrive,canAdd,cost,options,nextStop} from './bottle-run.js'
+
+const run=(g,...actions)=>actions.reduce((v,a)=>playRun(v,a),g)
+const trip=(n=0,take='11')=>{
+  let g=run(newRun(n,4),'inn','cafe','go','arrive','take'+take[0],'arrive','take'+take[1])
+  while(g.phase==='drive')g=playRun(g,'arrive')
+  assert.equal(g.phase,'turn')
+  return playRun(g,'next')
+}
+const finish=(v,...route)=>{
+  let g=run(v,...route,'go')
+  while(g.phase==='drive')g=playRun(g,'arrive')
+  return g
+}
+test('the shared van needs both café stops, and undo is reversible',()=>{
+  const start=newRun()
+  for(const a of ['go','take1','jan','arrive','next','new','undo','farm'])assert.equal(playRun(start,a),start)
+  const inn=playRun(start,'inn')
+  assert.equal(canDrive(inn),false)
+  assert.equal(playRun(inn,'inn'),inn)
+  assert.deepEqual(playRun(inn,'undo'),start)
+  const route=playRun(inn,'cafe')
+  assert.ok(canDrive(route))
+  assert.equal(nextStop(route),'inn')
+  const arrived=run(route,'go','arrive')
+  assert.equal(capacity(arrived),2)
+  assert.deepEqual(arrived.load,['beer'])
+  for(const a of ['take0','take3','next','arrive','take-1'])assert.equal(playRun(arrived,a),arrived)
+  const second=run(arrived,'take2','arrive')
+  assert.equal(capacity(second),1)
+  assert.equal(playRun(second,'take2'),second)
+  assert.equal(nextStop(playRun(second,'take0')),'jan')
+  assert.equal(nextStop(playRun(second,'take1')),'farm')
+})
+test('the first choice changes where the van runs out of room',()=>{
+  const v=trip(),p=preview(playRun(v,'inn'))
+  assert.ok(v.picked)
+  assert.deepEqual(v.load,['beer','beer','jan'])
+  assert.deepEqual(v.glass,{inn:2,cafe:1})
+  assert.equal(p.glass.inn,1)
+  assert.equal(finish(v,'inn','cafe').won,false)
+  assert.equal(finish(v,'inn','cafe','inn').won,true)
+  assert.equal(finish(v,'cafe','inn').early,true)
+  const full=trip(0,'21')
+  assert.equal(full.picked,false)
+  assert.equal(full.bank,3)
+  assert.equal(finish(full,'cafe','inn').won,false)
+  assert.equal(finish(full,'jan','cafe','inn').won,true)
+  assert.equal(finish(trip(0,'20'),'inn','cafe').won,true)
+})
+test('late packing and snow change the feasible orders',()=>{
+  const tomorrow=trip(1)
+  assert.equal(tomorrow.picked,false)
+  assert.equal(finish(tomorrow,'inn','cafe').won,false)
+  assert.equal(finish(tomorrow,'cafe','jan','inn').won,true)
+  const snow=trip(6)
+  assert.equal(cost(snow,['inn','cafe']),3)
+  assert.equal(cost(snow,['cafe','inn']),3)
+  assert.equal(canAdd(run(snow,'inn','cafe'),'jan'),false)
+  assert.deepEqual(options(snow),[['cafe','jan','inn']])
+})
+test('a glass exchange at Jan’s transfers actual cargo',()=>{
+  const g=trip(5,'12')
+  const a=preview(playRun(g,'inn')),b=preview(run(g,'inn','jan'))
+  assert.deepEqual(a.load,['beer','glass','glass'])
+  assert.deepEqual(b.load,['beer','glass','jan'])
+  assert.equal(b.bank,a.bank+1)
+  assert.equal(glassCount(b),glassCount(a))
+  const day=finish(g,'inn','jan','cafe')
+  assert.equal(day.served,true)
+  assert.ok(day.won)
+  assert.equal(day.bank,4)
+  assert.equal(glassCount(day),5)
+})
+test('drives and failed deliveries replay without duplicating a bottle',()=>{
+  const start=trip(0,'21')
+  const paused=run(start,'inn','cafe','go','arrive')
+  assert.deepEqual(readRun(writeRun(paused)),paused)
+  const loss=finish(paused)
+  assert.equal(loss.phase,'result')
+  assert.equal(loss.won,false)
+  assert.deepEqual(playRun(loss,'redo'),start)
+  assert.deepEqual(playRun(loss,'again'),newRun(0,4))
+  const win=finish(start,'jan','cafe','inn')
+  assert.deepEqual(playRun(win,'new'),newRun(1,4))
+})
+test('invalid route saves cannot force a win, change a van or read a different game',()=>{
+  const valid=JSON.parse(writeRun(trip()))
+  for(const raw of ['{','null','[]',JSON.stringify({game:{}})])assert.equal(readRun(raw),null)
+  for(const patch of [{label:7},{label:'3'},{seed:NaN},{seed:-1},{v:0},{history:['undo']},
+    {history:['inn','go']},{history:['jan']},{history:['inn','inn']},{history:['new']},
+    {history:Array(19).fill('arrive')},{history:['inn','cafe','go','arrive','take0']},
+    {history:[...valid.history,'cafe','inn','go','arrive','arrive','arrive','redo']}])
+    assert.equal(readRun(JSON.stringify({...valid,...patch})),null)
+  assert.deepEqual(readRun(JSON.stringify({...valid,won:true,load:['jan'],bank:20})),trip())
+})
+test('the feast needs a glass handoff, with either café as host',()=>{
+  const v=trip(7,'21')
+  assert.equal(v.target,6)
+  const missed=finish(v,'jan','inn','cafe')
+  assert.equal(glassCount(missed),6)
+  assert.equal(missed.won,false)
+  assert.equal(playRun(missed,'new'),missed)
+  for(const [from,to] of [['inn','cafe'],['cafe','inn']]){
+    const supper=finish(v,from,'jan',to)
+    assert.equal(supper.bank,v.bank+1)
+    assert.equal(supper.won,true)
+    assert.equal(playRun(supper,'new').seed,8)
+  }
+  assert.deepEqual(options(trip(7,'20')),[['inn','jan','cafe']])
+})

@@ -1,0 +1,84 @@
+/* Adèle’s camera stays over the live scene. The sticks, camera drag and the
+   unmodified render buffer remain available until the shutter is pressed. */
+body.in-finder #game :is(#tour,#landmarks,#casks,#walk-controls .walk-links){display:none}
+body.in-finder #scene:after{background:radial-gradient(ellipse at center,transparent 44%,#110b037a),linear-gradient(#140e099c,transparent 22%,transparent 77%,#05030187);box-shadow:inset 0 0 0 5px #1d140b,inset 0 0 0 6px #caab748f,inset 0 0 42px 10px #0a050371}
+body.in-finder #world{filter:grayscale(1) sepia(.4) brightness(1.17)}
+body.in-finder.close-lens #world{transform:scale(1.8)}
+.in-finder #walk-controls .stick-wrap{opacity:.69}
+.in-finder #walk-controls .stick-wrap:active{opacity:1}
+#viewfinder:not([hidden]){position:fixed;inset:0;pointer-events:none;z-index:5}
+.finder-top,.book-title,.print-heading,.print-actions{display:flex;align-items:center;gap:8px}
+.finder-top{position:absolute;inset:max(20px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) auto max(17px,env(safe-area-inset-left));justify-content:space-between}
+#viewfinder button,.book-title button,#print-book .print-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:6px 12px;border:1px solid #cdaa78a8;border-radius:3px;color:#fde8c7;background:#1d1309da;font:500 19px/1.04 var(--serif);pointer-events:auto}
+#viewfinder button[data-print=exit],.book-title button{padding:7px}
+#viewfinder svg,.book-title svg,.print-actions svg{width:22px;height:22px;stroke-width:1.5}
+.lens-name{flex:1;text-align:center;text-shadow:0 2px 4px #0c0702;font:500 clamp(17px,5.2vw,25px)/1 var(--serif)}
+.lens-name small{color:#f9dbab;font:600 12px/1.2 var(--body);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+.finder-cross{position:absolute;inset:11px;border:1px solid #ecd7a870;opacity:.8}
+.finder-cross:before,.finder-cross:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:1px;background:#fff8dfc2;box-shadow:0 0 5px #1a100bab}
+.finder-cross:after{height:26px;width:1px}
+#viewfinder [data-print=shutter]{width:clamp(66px,10vmin,86px);aspect-ratio:1;position:absolute;left:50%;bottom:max(49px,calc(env(safe-area-inset-bottom) + 27px));transform:translateX(-50%);background:radial-gradient(ellipse at 42% 28%,#f7e2bc,#c18d4a 58%,#72502c 73%);border:4px double #362514;border-radius:50%;box-shadow:0 0 0 5px #1a100de0,0 0 0 7px #ecbe81,0 3px 21px 4px #120902dc;color:#3a2109}
+#viewfinder [data-print=shutter]:active{scale:.94}
+#viewfinder [data-print=shutter] svg{width:30px;height:30px}
+#viewfinder [data-print=shutter]:after{content:"Shutter";color:#fff6db;text-shadow:0 2px 4px #130b06;font:600 13px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;position:absolute;top:calc(100% + 19px)}
+dialog#print-book{width:min(660px,calc(100vw - 28px));max-height:calc(100dvh - 34px);background:linear-gradient(126deg,#362817,#281e16 35%,#1a130f);border-color:#846743}
+#print-book .book-title{border-bottom:1px solid #b6976761;padding:10px 14px 10px 20px;background:#92633317}
+#print-book .book-title h1{font-size:clamp(25px,6.8vw,34px)}
+#print-book .book-page{padding:16px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#876339 #2a1d13;scrollbar-width:thin}
+.print-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);gap:18px;align-items:center}
+.paper-mount{display:grid;place-items:center;isolation:isolate}
+.paper-mount canvas{display:block;width:auto;max-width:100%;height:auto;max-height:58dvh;box-shadow:0 6px 18px #0c0704c2}
+@keyframes plate-expose{0%{opacity:.05;filter:brightness(2.6)}45%{opacity:.77;filter:brightness(1.43)}100%{opacity:1;filter:none}}
+.developing canvas{animation:plate-expose 1.4s ease-out both}
+.print-info b,.print-heading b{font:600 15px/1.25 var(--body);color:#f2d195;letter-spacing:.04em}
+.print-info h2{margin-top:12px;line-height:1;font:500 28px/1 Caveat,cursive}
+.print-info label{display:block;margin-top:12px;font-size:15px;color:#dfbd8c}
+.print-info input{width:100%;margin-top:4px;border:1px solid #846a48;background:#120d08;border-radius:3px;padding:7px 10px;min-height:44px;font:500 21px/1.2 Caveat,cursive;color:#fff0cc;user-select:text}
+.print-info input::placeholder{color:#d3bc99}
+#print-book p{font-size:17px}
+#print-book [role=status]:not(:empty){font-size:16px;color:#ffdb9d;margin-top:8px}
+#print-book .print-actions{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
+#print-book .print-actions button{padding:6px 10px;font-size:18px}
+#print-book .print-actions button:only-child{grid-column:1/-1}
+#viewfinder .finder-top [data-print=zoom]{width:56px;padding-inline:4px;font-variant-numeric:tabular-nums}
+.plate-quest{display:flex;align-items:center;gap:13px;padding-top:9px}
+.plate-adele{width:59px;aspect-ratio:.83;flex:none;background:#513620 url(/materials/adele.png) 12% 27%/310% auto;rotate:-3deg;border:3px solid #dfbe89;box-shadow:0 4px 7px #0e0604a6}
+#print-book .print-actions .gold{color:#2a1908;background:linear-gradient(120deg,#dfb575,#f8e0b8,#dbac69)}
+#print-book .print-actions .print-file{grid-column:1/-1;border:none;background:none;color:#e4c195;font:500 17px var(--body);text-decoration:underline;text-underline-offset:4px}
+.print-heading{justify-content:space-between;margin-bottom:5px;font-size:15px;color:#dec9a6}
+.kept-prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(137px,100%),1fr));gap:12px;margin-block:20px}
+.kept-prints button{display:block;align-self:start;background:linear-gradient(136deg,#fff2d3,#dfc499);padding:7px 7px 9px;border:1px solid #835d33;color:#442c19;font:500 21px/1.04 Caveat,cursive;overflow-wrap:anywhere;box-shadow:0 5px 12px #08050188}
+.kept-prints button:nth-child(odd){rotate:-.9deg}
+.kept-prints button:hover{color:#301909}
+.kept-prints small{margin-top:5px;color:#765638;font:500 13px/1.15 var(--body)}
+.kept-prints img{display:block;width:100%;aspect-ratio:1.2;object-fit:cover;margin-bottom:8px;border:1px solid #806444}
+.album-local{font-size:15px;color:#d6c4a7}
+@media(max-width:585px) and (orientation:portrait){
+  #print-book .book-page{padding:13px}
+  .print-layout{display:block}
+  .paper-mount canvas{max-height:clamp(130px,calc(100dvh - 403px),55dvh)}
+  .print-info{margin-top:10px}
+  #print-book .print-info p:not([role=status]){display:inline;font-size:14px;margin-left:5px}
+  .print-info label{margin-top:6px}
+  #print-book .print-actions{margin-top:9px}
+}
+@media(max-height:500px){
+  #viewfinder [data-print=shutter]{bottom:max(36px,calc(env(safe-area-inset-bottom) + 23px));width:58px}
+  #viewfinder [data-print=shutter]:after{top:calc(100% + 12px)}
+  .finder-top{top:max(13px,env(safe-area-inset-top))}
+  #print-book .book-title{padding-block:5px}
+  #print-book .book-title h1{font-size:26px}
+  #print-book .book-page{padding:10px 14px}
+  #print-book .print-actions,.print-info label{margin-top:6px}
+  .print-info input{margin-top:0}
+  .paper-mount canvas{max-height:calc(100dvh - 126px)}
+}
+@media(max-width:365px){
+  .lens-name{font-size:16px}
+  #viewfinder .finder-top [data-print=zoom]{width:43px;font-size:16px}
+  #viewfinder .finder-top [data-print=album]{font-size:0;gap:0}
+  .plate-adele{width:45px}
+  .lens-name small{font-size:10px;letter-spacing:0}
+  #viewfinder button{padding:6px}
+  .kept-prints{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}

@@ -1,0 +1,28 @@
+#reserve .rs-sign{display:flex;justify-content:center;align-items:center;gap:12px}
+#reserve .rs-sign>div{display:grid;gap:8px;max-width:228px}
+#reserve .rs-sign canvas{width:clamp(94px,16dvh,154px);height:auto;position:static;aspect-ratio:1;
+ background:repeating-linear-gradient(122deg,#ddc3a009 0 1px,transparent 1px 4px),linear-gradient(25deg,#151716,#383e38);
+ border-radius:5px;box-shadow:inset 1px 1px 6px #000,inset 0 0 0 3px #ae8658;cursor:crosshair}
+#reserve .rs-pad{left:var(--side)!important;bottom:max(10px,env(safe-area-inset-bottom))!important}
+#reserve .rs-track{display:flex;align-items:center;justify-content:center;gap:4px;margin:7px auto}
+#reserve .rs-track i{display:block;width:12px;height:12px;border-radius:100%;background:#180d07;border:1px solid #af845a77}
+#reserve .rs-track .rs-zone{border:2px solid #ffc454;box-shadow:0 0 4px #e4903140}
+#reserve .rs-track .rs-now{background:#fff8db;box-shadow:0 0 6px #fff2ba}
+#reserve .rs-bottle[disabled]{opacity:.62}
+#reserve .fe-book>div{justify-content:center;gap:6px}
+#reserve[data-mode=bench] .rs-panel p{min-height:2.4em}
+#reserve button[data-reserve^=cup]{font-size:min(5vw,22px)}
+#reserve .fe-tags{max-width:60%}
+@media(max-height:710px),(max-width:364px),(orientation:landscape) and (max-height:540px){
+ #reserve .rs-sign>div{gap:4px}
+ #reserve .rs-track{gap:3px;margin:4px auto}
+ #reserve .rs-track i{width:10px;height:10px}
+ #reserve .rs-sign canvas{width:106px}
+ #reserve button[data-reserve^=cup]{font-size:17px}
+ #reserve .fe-panel .fe-book>div{padding:3px 0}
+}
+@media(max-height:377px) and (orientation:landscape){
+ #reserve .rs-pad{width:54px!important;height:54px!important}
+ #reserve .rs-panel button{padding-block:3px}
+ #reserve .fe-tags button{padding-inline:6px}
+}

@@ -1,0 +1,97 @@
+/* One continuous tabletop between the blue of closing time and sunrise. */
+#last-case{
+  inset:0;max-height:none;max-width:none;width:100%;height:100dvh;border:none;border-radius:0;
+  margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;isolation:isolate;outline:none;
+  background:#110c09;color:#fbefda;font:400 17px/1.25 var(--body);text-align:center;
+  --chaff:#e2ba7e;--room:clamp(12px,2.4vmin,22px);--gap:clamp(8px,1.45vh,18px)
+}
+#last-case::backdrop{background:#100b07}
+#last-case::before{
+  content:"";position:fixed;z-index:-2;inset:-7px;pointer-events:none;
+  background:linear-gradient(#100a06ce,#2117095a 34%,#0e0904ad 64%,#0d0906 92%),url(/materials/quietbar.jpg) center 46%/cover;
+  filter:blur(3px);transform:translateZ(0)
+}
+#last-case[data-light="day"]::before{
+  background:linear-gradient(135deg,#dba6663b,#c293400d 55%),linear-gradient(#1c1206ae,#3521110a 28%,#130c058f 60%,#120c08 88%),url(/materials/quietbar.jpg) center 46%/cover
+}
+.lc-frame{
+  position:relative;width:100%;min-height:100%;margin:auto;display:grid;
+  grid-template-rows:auto minmax(210px,1fr) auto;grid-template-columns:minmax(0,1fr);
+  padding:max(6px,env(safe-area-inset-top)) env(safe-area-inset-right) 0 env(safe-area-inset-left)
+}
+.lc-bar{margin:0 var(--room);display:flex;align-items:center;gap:10px;text-shadow:0 1px 5px #000}
+.lc-bar b{display:flex;align-items:center;gap:10px;min-width:0;font:600 clamp(18px,5.6vw,26px)/1 var(--display);text-align:left}
+.lc-bar small,.lc-label small{font:600 12px/1.15 var(--body);color:var(--chaff);letter-spacing:.16em;text-transform:uppercase;margin-left:auto}
+.lc-close{border-radius:50%;font-size:29px;border:1px solid #f9d29e6b;width:44px;height:44px;background:#0d0a07a1;flex-shrink:0}
+.lc-stage{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column}
+.lc-label{padding:clamp(6px,1.8vh,26px) 16px 0;text-shadow:0 2px 7px #000,0 1px 12px #000}
+.lc-label strong{display:block;overflow-wrap:anywhere;font:600 clamp(26px,4.4vh,49px)/1.15 var(--display)}
+.lc-label small{display:block;color:#ffdda5}
+.lc-still{display:block;width:100%;height:0;flex:1 0 0;min-height:0;cursor:grab}
+.lc-still:active{cursor:grabbing}
+.lc-cork{position:absolute;left:max(3%,calc(50% - 258px));bottom:4%;width:clamp(58px,19vmin,100px);border-radius:50%;filter:drop-shadow(0 8px 6px #060200ab)}
+.lc-cork canvas{display:block;width:100%;height:auto}
+.lc-cork:disabled{opacity:1}
+.lc-cork:not(:disabled){filter:drop-shadow(0 6px 5px #040100d1) drop-shadow(0 0 8px #edb36475)}
+.lc-bottom{min-width:0;background:linear-gradient(transparent,#130c08cc 12%,#100b08 58%);padding:var(--room) var(--room) max(18px,env(safe-area-inset-bottom));position:relative}
+.lc-bottom:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:50px;pointer-events:none;background:linear-gradient(transparent,#120a0508)}
+.lc-body{display:grid;grid-template-columns:minmax(0,1fr);margin:auto;gap:var(--gap);align-content:center;max-width:508px;overflow-wrap:anywhere}
+#last-case h2{color:#fff0d9;margin:0;font:600 clamp(29px,4.5vh,42px)/1 var(--display);outline:none;text-shadow:0 1px 9px #281208}
+#last-case p{margin:0;line-height:1.18;font:400 clamp(18px,2.55vh,22px)/1.18 var(--serif);text-wrap:pretty}
+.lc-body small{display:block;color:#e0cdb1;font:400 16px/1.24 var(--body);text-wrap:pretty}
+.lc-paper{text-align:left;box-shadow:0 7px 18px #08030087,inset 0 0 25px #965d305e,inset 0 0 0 4px #e7c28a,inset 0 0 0 5px #ad824c80;
+  padding:16px 21px 10px;color:#402710;background:linear-gradient(104deg,#edce9a,#f3deb9 46%,#eed6a8 51%,#f2deb8)}
+#last-case .lc-paper p{color:#402710}
+.lc-paper i{display:block;text-align:right;font:500 25px/1 Caveat,var(--serif);color:#78472a}
+.lc-body button{min-height:46px;border-radius:4px;line-height:1.1}
+.lc-body .gold{font:600 23px/1 var(--serif);min-height:54px;padding:9px}
+.lc-options{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(45%,130px),1fr))}
+.lc-options button:not(.gold){box-shadow:0 4px 14px #09050487,inset 0 0 0 3px #271910aa;
+  background:linear-gradient(120deg,#4c3722d9,#2b1b10db);border:1px solid #cfa76a;padding:13px 6px}
+.lc-choice b{display:block;color:#ffe0a8;font:600 23px/1.1 var(--serif);margin-bottom:5px;overflow-wrap:anywhere}
+.lc-choice small{font-size:15px}
+.lc-body .lc-quiet{font:500 17px/1.15 var(--body);text-decoration:underline;text-underline-offset:4px;color:var(--chaff)}
+.lc-till{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-block:1px solid #e7c49155;font-size:18px}
+.lc-till b{color:var(--chaff)}
+.lc-warn:not(:empty){margin:10px auto;color:#f5bb90}
+@media (max-height:710px),(max-width:350px){
+  #last-case{--room:10px;--gap:7px}
+  .lc-bar b{gap:6px;font-size:18px}.lc-bar small{font-size:10px}
+  .lc-label{padding-top:2px}.lc-label strong{font-size:24px}
+  .lc-body .gold{min-height:47px;font-size:21px}
+  .lc-body small{font-size:14px}
+  .lc-till{font-size:16px;padding:6px 1px}
+  .lc-paper{padding:11px 15px 8px}
+  .lc-paper i{font-size:21px}
+  .lc-choice b{font-size:20px;margin-bottom:3px}
+  .lc-options button:not(.gold){padding:9px 5px}
+  .lc-bottom{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+}
+@media (orientation:landscape) and (min-width:500px){
+  #last-case::before{background-position:left center}
+  .lc-frame{grid-template-columns:minmax(0,1fr) min(49%,575px);grid-template-rows:auto minmax(0,1fr);height:100%;padding-bottom:env(safe-area-inset-bottom)}
+  .lc-bar{grid-column:1/-1}
+  .lc-stage{padding:0 0 3vh}
+  .lc-cork{bottom:7%;width:clamp(48px,14vmin,95px)}
+  .lc-bottom{display:flex;flex-direction:column;overflow-y:auto;background:linear-gradient(90deg,transparent,#130c08c9 14%,#120b08ef);padding:10px var(--room)}
+  .lc-body{width:100%;flex:none}
+}
+@media (orientation:landscape) and (max-height:430px){
+  #last-case{--gap:5px}
+  .lc-frame{padding-top:1px}
+  .lc-bottom{padding-block:3px}
+  #last-case p{font-size:17px}
+  #last-case h2{font-size:25px}
+  .lc-choice small{font-size:13px}
+  .lc-body .lc-quiet{min-height:42px;font-size:16px}
+  .lc-options button:not(.gold){padding-block:6px}
+}
+@media (orientation:portrait) and (max-height:650px){
+  .lc-frame{grid-template-rows:auto minmax(166px,1fr) auto}
+}
+@media (orientation:landscape) and (max-height:340px){
+  #last-case{--gap:4px;--room:6px}
+  #last-case p{font-size:16px}
+  .lc-body small{line-height:1.12}
+  .lc-choice b{font-size:19px}
+}

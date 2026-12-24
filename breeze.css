@@ -1,0 +1,31 @@
+.breeze{
+  width:min(100%,424px);margin:auto;text-align:center;
+  font:500 clamp(18px,2.35dvh,24px)/1.2 var(--serif)
+}
+.breeze .breeze-gauge{
+  display:block;width:auto;max-width:100%;height:clamp(100px,20dvh,182px);
+  margin:auto;stroke:none;filter:drop-shadow(0 5px 7px #120803cb)
+}
+.breeze[data-gold="true"] .breeze-sector{fill:#fff59a}
+.breeze[data-gold="true"] [data-wind="open"]{
+  background:linear-gradient(110deg,#ffcf6d,#fffad2 45%,#ffcd6a);
+  box-shadow:0 0 21px #ffd473ba,inset 0 0 0 3px #ffde9f,inset 0 0 0 4px #926f42
+}
+.breeze-message{
+  min-height:2em;display:grid;align-items:center;color:#ffe8b8;
+  text-shadow:0 1px 4px #100800,0 0 12px #100800
+}
+.breeze-controls{
+  display:grid;grid-template-columns:1fr 1.88fr 1fr;align-items:stretch;gap:5px;
+  padding:5px;background:linear-gradient(110deg,#2c1a0efa,#150e08ed);
+  border:1px solid #a27748;border-radius:5px
+}
+.breeze-controls button{
+  min-height:clamp(44px,6dvh,55px);color:#ffe4b8;
+  font:500 clamp(16px,2dvh,20px)/1.04 var(--serif)
+}
+.breeze-controls button.gold{font-size:clamp(18px,2.35dvh,23px);padding:6px 10px;color:#33200e}
+@media(max-height:480px){
+  .breeze .breeze-gauge{height:90px}
+  .breeze-message{min-height:1.6em}
+}

@@ -1,0 +1,135 @@
+/* A two-Sunday tour. The large central field stays free for looking around. */
+body.sunday #game #casks{visibility:hidden}
+#quiet-visit[hidden]{display:none}
+#quiet-visit{
+ --gilt:#f3cd89;--panel:linear-gradient(122deg,#201c17f7,#1d1713ef 56%,#161611f7);
+ --trim:inset 0 0 0 3px #211910,inset 0 0 0 4px #e0bb7133,0 5px 25px #09070255;
+ position:fixed;inset:0;z-index:6;pointer-events:none;
+ padding:max(13px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));
+ display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+ font:400 clamp(17px,2.3dvh,21px)/1.25 var(--body);color:#faf1db;
+ background:linear-gradient(#0b0c0bd4,#100e0900 18%,transparent 66%,#0a09088c)
+}
+#quiet-visit header{display:flex;width:100%;align-items:center;gap:10px;text-shadow:0 2px 6px #000}
+#quiet-visit header>div{margin-right:auto}
+#quiet-visit small{display:block;font:650 clamp(13px,1.7dvh,17px)/1.25 var(--body);color:var(--gilt);text-transform:uppercase;letter-spacing:.116em}
+#quiet-visit strong{display:block;font:600 clamp(22px,3.3dvh,32px)/1.03 var(--serif)}
+#quiet-visit article,#quiet-visit .q-guide,#quiet-visit .q-path{
+ pointer-events:auto;position:relative;display:grid;gap:clamp(9px,1.6dvh,16px);align-content:start;
+ width:min(100%,520px);text-align:center;padding:clamp(16px,2.7dvh,28px) clamp(15px,4vw,30px);
+ background:var(--panel);border:1px solid #c69b5c;border-radius:5px;box-shadow:var(--trim)
+}
+#quiet-visit article{max-height:calc(100% - 60px);overflow-y:auto}
+#quiet-visit h2,#quiet-visit p{margin:0}
+#quiet-visit h2{font:650 clamp(29px,4.7dvh,48px)/.98 var(--display);text-wrap:balance;letter-spacing:-.02em}
+#quiet-visit p{color:#f4e8d2;text-wrap:pretty}
+#quiet-visit button{
+ pointer-events:auto;min-height:46px;padding:7px 10px;
+ color:#f8e2b8;border:1px solid #ae874f;border-radius:4px;
+ font:600 clamp(19px,2.65dvh,25px)/1.05 var(--serif);background:linear-gradient(#61422966,#54381f30);text-wrap:balance
+}
+#quiet-visit header button{width:46px;height:46px;flex:none;border-radius:50%;background:#15100bd9}
+#quiet-visit .q-gold{
+ color:#291907;border-color:#f1cd8f;
+ background:linear-gradient(105deg,#eac17800,#fff0c97d 47%,#edbd7040),linear-gradient(#f4d597,#d69d58);
+ box-shadow:inset 0 0 0 3px #f8d69a,inset 0 0 0 4px #865926c7,0 2px 6px #0c0907a8
+}
+#quiet-visit .q-pair{display:flex;gap:9px;align-items:stretch}
+#quiet-visit .q-pair button{flex:1;min-width:0;padding-inline:4px}
+#quiet-visit .q-pair .q-order{background:linear-gradient(#594025,#342411);font-size:clamp(23px,3.5dvh,30px);padding-block:13px}
+#quiet-visit .q-order span{display:block;font:500 clamp(15px,2dvh,19px)/1.1 var(--body);color:#f1dfc6;padding-top:4px}
+#quiet-visit .q-voice{display:flex;text-align:left;align-items:center;gap:14px;}
+#quiet-visit .q-voice q{font:500 clamp(20px,2.65dvh,27px)/1.06 var(--serif)}
+#quiet-visit .q-face{
+ display:block;flex:0 0 clamp(54px,8.5dvh,90px);aspect-ratio:1;border-radius:50%;
+ box-shadow:0 0 0 2px #ccad76,0 0 0 4px #190f07,0 5px 13px #0f0805;
+ background:url(/materials/guests97.webp) 0 0/300% 200%;filter:sepia(.28)
+}
+#quiet-visit .q-face+.q-face{margin-left:-36px}
+#quiet-visit[data-phase=walk] article{overflow:visible;pointer-events:none;background:none;padding:0;box-shadow:none;border:0;position:static;height:0}
+#quiet-visit .q-guide,#quiet-visit .q-path{position:absolute;left:50%;transform:translateX(-50%);width:min(94%,417px);padding:13px 16px;gap:5px}
+#quiet-visit .q-guide{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 144px)}
+#quiet-visit .q-path{top:calc(max(13px,env(safe-area-inset-top)) + 61px);pointer-events:none}
+#quiet-visit .q-path q{font-size:20px}
+#quiet-visit .q-path .q-face{flex-basis:55px}
+#quiet-visit .q-guide strong{font-size:23px}
+#quiet-visit .q-guide button{font-size:20px}
+#quiet-visit[data-phase=cellar] article,#quiet-visit[data-phase=attic] article{gap:7px;padding:14px 17px 16px}
+#quiet-visit:is([data-phase=cellar],[data-phase=attic]) h2{font-size:clamp(24px,3.5dvh,34px)}
+#quiet-visit [data-q=pour]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#quiet-visit.q-pouring [data-q=pour]{background:#f5d084;box-shadow:inset 0 0 12px #96672b}
+#quiet-visit .q-scale{height:16px;position:relative;margin:5px 6px 9px;background:#110e0c;border-radius:3px;box-shadow:0 0 0 1px #795f40}
+#quiet-visit .q-scale:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#eee2bb66 0 1px,transparent 1px 10%);height:4px}
+#quiet-visit .q-scale i{position:absolute;top:0;left:var(--from);height:100%;width:calc(var(--to) - var(--from));background:linear-gradient(#ffdfa1,#cc8e3d);box-shadow:0 0 12px #e5bd5f4d}
+#quiet-visit .q-scale b{position:absolute;inset:-4px auto -4px var(--at);width:5px;background:#fef8ed;transform:translateX(-50%);box-shadow:0 0 0 1px #240e04,0 0 7px #140c03}
+#quiet-visit[data-correct=true] .q-scale b{background:#a8ffc9;box-shadow:0 0 0 2px #10452c,0 0 8px #cfffe0}
+#quiet-visit .q-glass{display:none}
+.fallback #quiet-visit{background:linear-gradient(#17100773,#251f1600 36%,#100b08bf),url(/materials/quietbar.jpg) center/cover}
+.fallback #quiet-visit[data-route=attic]:not([data-phase=result]){background-image:linear-gradient(#1710077a,#251f1600 36%,#100b08bf),url(/materials/quietloft.jpg)}
+.fallback #quiet-visit[data-route=cellar]:not([data-phase=result]){background-image:linear-gradient(#171007b8,#251f1663 36%,#100b08bf),url(/materials/heads.webp);background-position:center,100% 0;background-size:cover,auto 200%}
+.fallback #quiet-visit .q-glass{display:block;position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);width:clamp(86px,17dvh,184px);aspect-ratio:2/3;background:linear-gradient(90deg,#fffc,#fff1 13% 76%,#fff9 93%,#fff2);box-shadow:0 0 3px 1px white,0 10px 12px #180e05b0;border-radius:3px 3px 18px 18px;border-bottom:8px solid #ffffffe3;overflow:hidden}
+#quiet-visit .q-glass i{position:absolute;inset:auto 0 0;height:var(--level);background:linear-gradient(90deg,#bf641495,#e99417cf,#984510a8);box-shadow:0 -5px 0 #ffedbb}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ #quiet-visit:not([data-phase=walk]) article{width:min(46%,500px);align-self:flex-end;margin-block:auto}
+ #quiet-visit .q-guide{bottom:max(18px,env(safe-area-inset-bottom));width:min(53%,405px)}
+ #quiet-visit .q-path{width:min(48%,406px);top:max(14px,env(safe-area-inset-top))}
+ .fallback #quiet-visit .q-glass{left:30%;top:51%;width:27dvh}
+}
+@media(max-height:660px){
+ #quiet-visit .q-path{display:none}
+ #quiet-visit .q-guide{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 115px);padding:9px}
+ #quiet-visit article{gap:9px;padding:14px}
+ #quiet-visit .q-pair button,#quiet-visit button{font-size:18px}
+ #quiet-visit header button{width:43px;height:43px;min-height:43px}
+ #quiet-visit small{font-size:12px}
+ #quiet-visit .q-pair .q-order{font-size:22px;padding-block:9px}
+ #quiet-visit .q-order span{font-size:15px}
+ #quiet-visit .q-face{flex-basis:48px}
+}
+@media(orientation:landscape) and (max-height:660px){
+ #quiet-visit{padding: max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ #quiet-visit .q-guide{bottom:max(10px,env(safe-area-inset-bottom));width:min(49%,394px)}
+ #quiet-visit .q-guide small{display:none}
+ #quiet-visit article{font-size:16px;line-height:1.12}
+ #quiet-visit .q-voice q{font-size:18px}
+}
+@media(orientation:landscape) and (max-height:359px){
+ #quiet-visit:not([data-phase=walk]) article{padding:10px;gap:6px;width:51%}
+ #quiet-visit .q-pair .q-order{padding-block:6px}
+ #quiet-visit h2{font-size:25px}
+}
+#quiet-visit .q-glass:after{content:'';position:absolute;inset:auto 0 var(--target);height:2px;background:#ffdf84;box-shadow:0 1px 2px #321700,0 -1px 2px #653400}
+#quiet-visit .q-door,#quiet-visit .q-cock{pointer-events:auto;touch-action:none;position:absolute;inset:14% auto auto 50%;height:61%;width:min(67%,48dvh);transform:translateX(-50%);cursor:pointer}
+#quiet-visit .q-cock{inset-block:10% auto;height:63%;width:min(63%,35dvh)}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ #quiet-visit .q-cock{left:31%}
+}
+#quiet-visit[data-phase=attic] .q-scale{touch-action:none;cursor:ew-resize}
+#quiet-visit[data-phase=attic] .q-scale:before{content:'';position:absolute;inset:-12px -3px}
+#quiet-visit .q-slats{position:absolute;top:16%;left:10%;width:80%;height:47%;pointer-events:auto;touch-action:none;cursor:ns-resize}
+#quiet-visit .q-glass{pointer-events:none}
+#quiet-visit .q-envelope{pointer-events:auto;position:absolute;left:50%;top:53%;width:26dvh;height:18dvh;transform:translate(-50%,-50%);cursor:pointer}
+#quiet-visit .q-letter{background:none;color:#edcd98;min-height:42px;font:600 19px/1.08 var(--serif);text-decoration:underline;text-underline-offset:4px;border:0;padding:3px}
+#quiet-visit[data-phase=result] article{gap:10px;padding-block:10px 16px}
+#quiet-visit[data-phase=letter] article{background:linear-gradient(108deg,#d2b17e,#eed9ae 52%,#d5b682);border:1px solid #e0be81;box-shadow:inset 0 0 0 4px #dfc49a,inset 0 0 0 5px #836341,0 8px 23px #110c06a1;color:#392719;text-align:left}
+#quiet-visit[data-phase=letter] article small{color:#793e2b}
+#quiet-visit[data-phase=letter] p{font:500 clamp(20px,2.55dvh,26px)/1.13 var(--serif);color:#392719}
+#quiet-visit[data-phase=letter] em{font:500 33px/1 Caveat;padding-inline:6%;text-align:right}
+#quiet-visit[data-phase=letter] article button{color:#392719;border-color:#805431}
+@media(orientation:landscape) and (max-height:445px){
+ #quiet-visit[data-phase=letter] article{font-size:16px;gap:5px;padding:12px}
+ #quiet-visit[data-phase=letter] p{font-size:17px;line-height:1.02}
+ #quiet-visit[data-phase=letter] h2,#quiet-visit[data-phase=letter] em{font-size:23px}
+}
+@media(orientation:landscape) and (max-height:364px){
+ #quiet-visit[data-phase=letter] article{gap:3px;padding:10px;width:58%}
+ #quiet-visit[data-phase=letter] article p{font-size:16px}
+ #quiet-visit[data-phase=letter] article small{display:none}
+ #quiet-visit[data-phase=letter] article button{min-height:40px}
+ #quiet-visit[data-phase=result] article{gap:5px;padding-block:8px}
+}
+#quiet-visit[data-phase=letter] h2{color:inherit}
+#quiet-visit[data-phase=letter] .q-pair [data-q=doors]{flex:2}
+@media(orientation:landscape) and (min-aspect-ratio:6/5){
+ #quiet-visit .q-door,#quiet-visit .q-envelope{left:31%}
+}

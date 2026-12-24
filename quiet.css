@@ -1,0 +1,57 @@
+/* Only browsers without WebGL need this layout. The shared cask buttons
+   remain interactive and use the same tap handlers as the 3D cellar. */
+body.fallback.legacy #scene{background:radial-gradient(ellipse,#4e351a7d,#0e0907db),url(/materials/factory_brick.jpg) center/cover}
+body.fallback.legacy:has(#heir:is([data-phase=kettle],[data-phase=recipe])) #scene{background:url(/materials/quietkettle.jpg) center/cover}
+body.fallback.legacy:has(#heir:is([data-phase=attic],[data-phase=wind])) #scene{background:url(/materials/quietloft.jpg) center/cover}
+body.fallback.legacy:has(#heir:is([data-phase=table],[data-phase=bench],[data-phase=ending])) #scene{background:linear-gradient(#13080338,#160c0786),url(/materials/quietbar.jpg) center/cover}
+body.fallback.legacy:not(.story-card) #heir{background:linear-gradient(#100803db,#190d05ce 20%,transparent 41%,#1d100829 70%,#0d0603a3)}
+body.fallback.legacy #heir .quest-beacon{left:50%;top:50%}
+body.fallback.legacy:has(#heir[data-phase=search]){
+  --rack-size:min(29vw,26dvh);
+}
+body.fallback.legacy:has(#heir[data-phase=search]) #casks{
+  display:grid;grid-template-columns:repeat(3,var(--rack-size));grid-template-rows:repeat(2,var(--rack-size));
+  place-content:center;place-items:center;gap:3px;padding-top:12dvh
+}
+body.fallback.legacy #game .cask{position:static;width:100%!important;transform:none}
+body.fallback.legacy #game .cask[data-id="4"] strong::before{content:"♡ ";font-size:22cqw}
+body.fallback.legacy #heir[data-phase=search] .quest-beacon{
+  --offset:max(25px,var(--rack-size) * .21);
+  --ring-x:calc(50% + var(--offset) - var(--rack-size) * .185);
+  --ring-size:calc(var(--rack-size) * .27);
+  left:calc(50% - var(--rack-size) - 3px - var(--offset));
+  top:calc(56% + var(--rack-size) * .44 + 1.5px);width:46px;height:46px;
+}
+body.fallback.legacy .quiet-bottle{
+  container-type:size;display:grid;place-items:center;
+  width:100%;flex:1 1 auto;min-height:110px;max-height:51dvh
+}
+body.fallback.legacy .quiet-bottle:before{
+  content:"";display:block;width:min(100cqw,116.667cqh);aspect-ratio:7/6;
+  background:url(/materials/quietbottle.jpg) center/cover;
+  mask-image:radial-gradient(ellipse 51% 61%,black 62%,transparent 100%)
+}
+body.fallback.legacy .quiet-wood{
+  width:min(61vw,32dvh);aspect-ratio:1;border-radius:50%;
+  background:url(/materials/heads.webp) 0 0/300% 200%;box-shadow:0 12px 24px #0008;
+  display:grid;place-items:center;font:500 min(16vw,9dvh)/1 Caveat,serif;color:#ffecca
+}
+body.fallback.legacy .quiet-label{
+  display:grid;place-items:center;width:min(88%,315px);text-align:center;gap:7px;overflow-wrap:anywhere;
+  border:4px double #854512;outline:4px solid #fbdfad;padding:13px;
+  background:linear-gradient(120deg,#ecd093,#fff2c9,#e0b778);
+  color:#392311;text-shadow:none;font:600 24px/1.04 var(--display);box-shadow:0 12px 24px #0008
+}
+body.fallback.legacy .quiet-label span:nth-child(2){font:500 clamp(22px,4dvh,40px)/1 Caveat,serif;color:#762d1a}
+body.fallback.legacy .quiet-label span:last-child{font:500 16px/1.05 var(--serif)}
+@media(orientation:landscape) and (max-height:600px){
+  body.fallback.legacy #heir:is([data-phase=bottle],[data-phase=decision],[data-phase=ready],[data-phase=ending]) .story-content{
+    grid-template-columns:24% 28% 44%;gap:2%
+  }
+  body.fallback.legacy .quiet-wood{place-self:center}
+  body.fallback.legacy .quiet-bottle{height:100%;max-height:60dvh}
+  body.fallback.legacy .quiet-label{justify-self:center;gap:4px;padding:7px;font-size:18px}
+  body.fallback.legacy .quiet-label span:last-child{font-size:14px}
+  body.fallback.legacy:not(.story-card) #heir .story-content{margin-top:-32px;align-self:center;max-width:56%}
+  body.fallback.legacy:not(.story-card) #heir:not([data-phase=search]) .quest-beacon{top:52%}
+}

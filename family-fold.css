@@ -1,0 +1,18 @@
+/* A folded scrap, tucked into the hoop by the left edge of rack 04. */
+body:not(.legacy) .cask .fold-letter{
+  position:absolute;left:6%;top:54%;display:block;width:25%;aspect-ratio:1.38;
+  transform:rotate(-13deg);pointer-events:none;border-radius:3%;
+  background:linear-gradient(145deg,transparent 47%,#673a1d99 49%,#fbebca 52%,#d6a96f 100%) right top/51% 100% no-repeat,
+    linear-gradient(-145deg,transparent 47%,#673a1d99 49%,#fbebca 52%,#d6a96f 100%) left top/51% 100% no-repeat,
+    linear-gradient(#f2d7a6,#ceb586);
+  box-shadow:inset 0 0 3cqw #71370033,0 1cqw 1.5cqw #0b0504aa;
+}
+.fold-letter:after{position:absolute;content:'';left:37%;top:34%;width:28%;aspect-ratio:1;border-radius:50% 44% 53% 48%;background:radial-gradient(#af301f,#7c180b 55%,#d36d3a 60%,#83220b 72%);box-shadow:0 .5cqw 1cqw #512308}
+.row.fold-link{margin-block:8px;box-shadow:inset 0 0 0 1px #b8894c;background:linear-gradient(105deg,#5e3e22,#2b2118)}
+.fold-shares,.fold-people{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.fold-people .btn,.fold-shares .btn{flex:auto;overflow-wrap:anywhere}
+.fold-shares .btn{font-size:16px;padding-inline:7px}
+.fold-result{padding-block:13px 4px}
+.fold-result p{margin-top:4px}
+.fold-prompt{margin-bottom:8px}
+.fold-result small{color:#f4cd93}

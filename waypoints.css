@@ -1,0 +1,23 @@
+/* Keep the touch target generous while leaving the object itself visible. */
+.quest-beacon{
+  position:absolute;transform:translate(-50%,-50%);
+  width:52px;height:52px;
+  border:0;padding:0;background:none;text-shadow:none;
+  pointer-events:auto;touch-action:manipulation;
+}
+.quest-beacon[hidden]{display:none}
+.quest-beacon:not([data-story=face],.ready)::before{
+  content:'';position:absolute;pointer-events:none;
+  top:var(--ring-y,50%);left:var(--ring-x,50%);translate:-50% -50%;
+  box-sizing:border-box;width:var(--ring-size,19px);aspect-ratio:1;
+  border:1.5px solid #fff9e4c9;border-radius:50%;
+  box-shadow:0 0 0 1px #2b201359,0 0 7px #150f0752,inset 0 0 3px #150f0752;
+}
+.quest-beacon:not(.ready):is(:hover,:focus-visible)::before{border-color:#fffbea;border-width:2px}
+.quest-beacon:focus-visible{outline:2px solid #fff9e4;outline-offset:3px}
+.quest-beacon.ready{
+  width:max-content;height:auto;max-width:82vw;min-height:46px;
+  font:500 clamp(18px,2.3dvh,23px)/1.07 var(--serif);
+  padding:11px 17px;border-radius:3px;
+}
+.quest-beacon.ready.gold{color:#2f1609}

@@ -1,0 +1,100 @@
+/* Keep the barrel, the age on its head and a single invitation in view. */
+#heir .v-card{gap:clamp(11px,1.5dvh,17px)}
+#heir .v-card .v-price{font-size:clamp(15px,2dvh,19px);text-align:center;color:#f1d5a7}
+.v-links{display:flex;align-items:center;justify-content:space-evenly;gap:3px}
+.v-links button{flex:1}
+.v-card .quiet{min-height:40px}
+.v-card .gold{font-family:var(--display);font-size:clamp(21px,2.9dvh,31px);font-weight:600}
+.v-card .gold .sprite{width:1.05em;height:1.05em;margin-left:4px}
+.v-card .brew-row{justify-content:space-between}
+.v-card .brew-row b{color:#ffe0ac}
+.v-note{display:flex;gap:15px;align-items:center;padding-bottom:clamp(7px,1dvh,12px);border-bottom:1px solid #b186534f}
+.v-note .v-glass{flex:none;width:clamp(65px,9.2dvh,90px);height:clamp(84px,12dvh,120px);margin:-6px -4px 0 0;filter:drop-shadow(0 5px 4px #0704025e)}
+.v-note small{font:600 clamp(12px,1.6dvh,16px)/1.1 var(--body);letter-spacing:.13em;text-transform:uppercase;color:#fed18d}
+.v-note strong{display:block;margin:5px 0 0;text-wrap:balance;font:600 clamp(23px,3.4dvh,38px)/1.06 var(--display);color:#fff5df}
+#heir:has(.v-card) .story-title .sprite{width:1.32em;height:1.32em;vertical-align:-.26em}
+#heir:has(.v-card) .story-title h1{font-size:clamp(30px,min(10.5vw,5.7dvh),60px)}
+#heir:has(.v-card) .story-title{max-width:100%}
+body.fallback.legacy #heir:has(.v-card) .quiet-wood{width:clamp(100px,min(57vw,29dvh),320px)}
+@media(max-height:780px) and (min-height:601px),(max-height:600px) and (orientation:portrait){
+  body.fallback.legacy #heir:has(.v-card .brew-row) .quiet-wood{
+    width:min(34vw,clamp(86px,calc(45dvh - 162px),21dvh));font-size:min(11vw,6dvh)
+  }
+}
+@media(max-height:700px),(max-width:365px){
+  #heir .v-card{gap:8px;padding:12px}
+  .v-card .gold{font-size:19px}
+  .v-note .v-glass{width:58px;height:72px}
+  .v-card .quiet{font-size:16px}
+  .v-note strong{font-size:21px}
+  .v-note{gap:10px}
+}
+@media(orientation:landscape) and (max-height:600px){
+  #heir:has(.v-card) .story-content{display:grid;grid-template-columns:27% 42%;align-items:center;justify-content:space-between;margin-top:4px}
+  #heir:has(.v-card) .story-title h1{font-size:clamp(24px,3.85vw,35px)}
+  #heir .story-letter.v-card{padding:9px;gap:6px}
+  .v-card .gold{font-size:18px;min-height:40px}
+  .v-card .quiet{font-size:15px;min-height:34px}
+  .v-card .v-note .v-glass{width:45px;height:60px}
+  .v-card .v-note strong{font-size:19px;margin-top:2px}
+  .v-card .v-note{padding:0 0 5px}
+  .v-card .brew-row{padding:5px 8px;font-size:18px}
+  .v-card .brew-row small{font-size:14px;margin-top:2px}
+  #heir:has(.v-card) .story-letter p{font-size:15px}
+  body.fallback.legacy #heir:has(.v-card) .story-content{grid-template-columns:25% 27% 44%;gap:2%}
+  body.fallback.legacy #heir:has(.v-card) .quiet-wood{width:min(100%,45dvh);place-self:center}
+}
+.v-sips{display:grid;grid-template-columns:repeat(3,1fr);isolation:isolate}
+.v-sips button{border:1px solid #b5935f;min-height:44px;font:500 clamp(16px,2.25dvh,21px) var(--serif);color:#f9dcaf}
+.v-sips button:first-child{border-radius:4px 0 0 4px}
+.v-sips button:last-child{border-radius:0 4px 4px 0}
+.v-sips button+button{margin-left:-1px}
+.v-sips button[aria-pressed=true]{border-color:#ecc78b;background:#a875285e;color:#ffedce;z-index:1;box-shadow:inset 0 -3px #e8bc78}
+@media(min-height:601px){
+ .v-card:has(.v-note){width:min(100%,592px)}
+ .v-note .v-glass{filter:drop-shadow(0 4px 10px #e591341a)}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #heir .v-card .gold{font-size:17px}
+ #heir .v-card .v-note strong{font-size:18px}
+ #heir .v-card .v-note .v-glass{height:48px;width:38px}
+ .v-card .v-sips button{min-height:35px;font-size:15px}
+ #heir .v-card .v-price{font-size:14px}
+ .v-card .quiet{min-height:32px}
+}
+
+/* Make a guess on the way out of the cellar. The visit stays available. */
+.v-guess{display:grid;gap:8px;text-align:center}
+.v-guess .v-sips{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+.v-guess .v-sips button{font-size:clamp(18px,2.6dvh,23px)}
+.v-guess [aria-pressed=true]::before{content:'✓ ';font:600 14px var(--body)}
+.v-guess .v-sips button:focus-visible,.v-flight button:focus-visible{outline-offset:-5px}
+.v-flight{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v-flight>*{display:flex;min-width:0;flex-direction:column;align-items:center;text-align:center;padding:10px 7px;gap:5px;border-radius:4px;background:#0a090961;border:1px solid #bba27361;color:#fff1d8}
+.v-flight>button{border-color:#cfab6c;background:linear-gradient(140deg,#4233279c,#18161988)}
+.v-flight>button:active{background-color:#9f7228}
+.v-flight .v-glass,.v-flight .v-glass-2{width:clamp(62px,10dvh,94px);height:clamp(79px,13dvh,122px)}
+.v-flight small{font:600 clamp(13px,1.85dvh,18px)/1.05 var(--body);color:#ffd497}
+.v-flight strong{font:500 clamp(18px,2.55dvh,25px)/1.08 var(--serif);text-wrap:balance}
+@media (max-height:740px){
+  #heir .v-card:has(:is(.v-guess,.v-flight)){padding:11px;gap:7px}
+  .v-flight{gap:6px}
+  .v-flight>*{padding:7px 4px}
+  .v-flight strong{font-size:17px}
+  .v-flight .v-glass,.v-flight .v-glass-2{width:50px;height:62px}
+  #heir .v-card:has(.v-guess) .voice{font-size:17px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  #heir .v-card:has(:is(.v-guess,.v-flight)){padding:9px;gap:5px}
+  #heir .v-card:has(.v-guess) .voice{font-size:15px}
+  .v-guess{gap:5px}
+  .v-guess .v-sips button{min-height:39px}
+  .v-flight strong{font-size:15px;line-height:1.02}
+  .v-flight .v-glass,.v-flight .v-glass-2{width:38px;height:49px}
+  .v-flight>*{padding:6px 4px;gap:3px}
+}
+@media (orientation:landscape) and (max-height:360px){
+  .v-flight .v-glass,.v-flight .v-glass-2{width:29px;height:37px}
+  .v-flight>*{padding:5px 3px}
+  .v-guess .v-sips button{min-height:36px}
+}

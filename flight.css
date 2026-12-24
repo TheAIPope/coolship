@@ -1,0 +1,47 @@
+.flight-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.flight-heading small:last-child{color:#dfc083}
+.flight-heading+h2{margin-top:9px}
+.flight-note{line-height:1.14;margin-top:8px}
+.flight-tray{display:flex;gap:clamp(5px,1.8vw,10px);justify-content:center}
+.flight-place{
+  flex:1;display:flex;flex-direction:column;align-items:stretch;min-width:0;
+  max-width:156px;border:1px solid #876644;border-radius:4px;
+  background:radial-gradient(ellipse 70% 57% at 45% 16%,#6e452b80,transparent),
+    linear-gradient(180deg,#241a12,#100e0bc9 60%,#211c15);
+  box-shadow:inset 0 0 0 3px #100c073d,0 4px 9px #100b055e;
+  color:var(--cream);text-align:center;padding:5px clamp(6px,2.25vw,12px) 14px;
+  position:relative;font-size:16px
+}
+.flight-place .flight-cup{
+  width:100%;height:auto;max-height:145px;display:block;stroke:none;stroke-width:1;
+  filter:drop-shadow(2px 5px 5px #140a07a1)
+}
+button.flight-place .flight-cup{animation:flight-serve .36s calc(var(--seat) * 70ms) ease-out backwards;transition:transform .18s}
+button.flight-place:focus-visible .flight-cup{transform:translateY(-4px)}
+@media(hover:hover){button.flight-place:hover .flight-cup{transform:translateY(-4px)}}
+.flight-place .flight-letter{
+  color:#f2d69f;font:600 24px/1.13 var(--display);padding:1px 0 6px;
+  border-bottom:1px solid #ad864d50
+}
+.revealed .flight-letter{font-size:clamp(18px,5.1vw,23px)}
+.flight-reading{display:flex;justify-content:space-between;line-height:1.2;margin:8px 0 5px;align-items:baseline}
+.flight-reading b{font-variant-numeric:tabular-nums}
+.flight-bar{display:block;border-radius:2px;background:#070603;box-shadow:0 1px #ad8f5e44}
+.flight-bar i{display:block;height:5px;background:linear-gradient(to right,#b9844b,#eaca8c);border-radius:inherit}
+.flight-place strong{display:block;margin:10px -3px -5px;color:#fbde97}
+.flight-place.right{border-color:#f5d19b;background-color:#79602a;box-shadow:0 0 18px #f1c06133,inset 0 0 0 2px #f0ab5966}
+.flight-place.right .flight-cup{animation:flight-lift .72s ease-out}
+.flight-place.miss{border-color:#d98668}
+.flight-place.miss strong{color:#ecac98}
+.flight-payoff{animation:flight-serve .35s .18s ease-out backwards;overflow-wrap:anywhere}
+@keyframes flight-serve{from{opacity:0;transform:translateY(-8px)}}
+@keyframes flight-lift{40%{transform:translateY(-9px);filter:drop-shadow(0 4px 12px #f3bc6855) brightness(1.22)}}
+@media(max-width:365px){
+ .flight-place{font-size:14px;padding:5px 5px 12px}
+ .flight-heading small{font-size:14px}
+ .flight-note{font-size:21px}
+}
+@media(max-height:580px){
+ .flight-place .flight-cup{max-height:76px}
+ .flight-note{font-size:20px;padding:5px 10px}
+}

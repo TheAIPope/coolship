@@ -1,0 +1,37 @@
+#frost .fr-panel{position:relative;background:linear-gradient(160deg,#222f35,#0c181e 90%);border-top:1px solid #dcba83}
+#frost .fr-status{display:flex;justify-content:space-between;align-items:center}
+#frost .fr-status small{font-weight:700;color:#fff4ca}
+#frost .fe-panel p{line-height:1.12}
+#frost button.fe-current{background:linear-gradient(#2a5a6a,#1f424d);border-color:#95c2d1;box-shadow:inset 0 0 0 2px #cee5ff17}
+#frost .fr-panel button[disabled]{opacity:.6}
+#frost .fe-tags{max-width:56%}
+#frost .fr-panel .fr-hit{color:#ffe09a}
+#frost .fr-panel .fr-risk{color:#ffb7a0}
+#frost .fr-meter{position:relative;height:15px;border-radius:4px;margin-block:5px;background:linear-gradient(90deg,#59280e,#2c2620 40%,#183745);border:1px solid #a0adad88}
+#frost .fr-meter>*{position:absolute;inset-block:0}
+#frost .fr-meter i{left:0;border-radius:4px;background:linear-gradient(90deg,#abd6e2,#62b6ce)}
+#frost .fr-meter span{background:linear-gradient(90deg,#ebaa48,#ffe9a3,#e8a347);box-shadow:0 0 8px #ebcb7377}
+#frost .fr-meter em,#frost .fr-meter strong{top:50%;transform:translate(-50%,-50%);width:5px;height:24px;background:#fff7d4;border:1px solid #140f08;box-shadow:0 0 3px #191206;border-radius:3px}
+#frost .fr-meter strong{width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);border-radius:2px;background:white}
+#frost .fr-week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#frost .fr-week button{padding:5px 2px;font-size:clamp(16px,4.6vw,21px)}
+#frost .fr-map{display:flex;gap:1px}
+#frost .fr-map i{flex:1;font:600 var(--small)/1.2 var(--body);padding:5px 0;border-block:1px solid #dab9755e}
+#frost .fr-map i small{font-size:10px}
+#frost .fr-map .fr-current{background:#ffecbd28;color:#ffdf96}
+#frost[data-mode=watch] .fe-row:last-child:has([data-frost=wait]){grid-template-columns:1fr 1.28fr}
+@media(min-aspect-ratio:6/5) and (min-height:481px){
+ #frost .fr-panel{background:none;border:none}
+}
+@media(max-height:395px) and (orientation:landscape),(max-width:350px){
+ #frost .fr-week{gap:4px}
+ #frost .fr-week button{font-size:16px;line-height:1.02;padding:2px 1px;min-height:44px}
+ #frost .fr-meter{height:12px}
+ #frost .fr-panel button{font-size:17px}
+ #frost .fr-panel .fr-week button{font-size:16px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ #frost .fr-panel{gap:4px}
+ #frost .fr-panel small{font-size:14px}
+ #frost .fr-week button small{margin-top:0}
+}

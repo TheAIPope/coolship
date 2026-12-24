@@ -1,0 +1,58 @@
+/* A seat at the tasting table. Keep the glasses above their matching bets. */
+.invite-row,.bet-sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.invite-row button,.bet-sides button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:48px;min-width:0;padding:5px;border-radius:4px;
+  font:500 clamp(18px,2.5dvh,26px)/1.1 var(--serif);background:linear-gradient(145deg,#33251c,#1b120e);border:1px solid #b799655e;color:#f9e4c2}
+.invite-row .plate{width:clamp(30px,4.9dvh,51px)}
+.wagering .little-content{gap:clamp(9px,1.55dvh,18px)}
+.wagering .little-content h2{font-size:clamp(29px,4.25dvh,48px)}
+.bet-sides{grid-template-columns:1fr 1fr}
+.bet-sides button{flex-direction:column;gap:2px;padding:10px 4px;border-color:#b49361;font-size:clamp(22px,3dvh,31px)}
+.bet-sides span{font:400 clamp(16px,2.1dvh,20px)/1.1 var(--body);color:#f4d19c}
+.bet-sides button[aria-pressed=true] strong:before{content:'✓ ';font:600 .7em var(--body)}
+.wagering .little-content .guest-bet{font-size:clamp(19px,2.55dvh,26px);overflow-wrap:anywhere;line-height:1.18}
+.bet-instruction,.bets{display:flex;align-items:center;justify-content:center;gap:8px;min-height:55px;color:#ffdfa7;font:500 clamp(17px,2.2dvh,21px)/1.12 var(--body)}
+.bets{justify-content:space-evenly;flex-wrap:wrap;border-block:1px solid #f8ce872f;background:#f8ce8707}
+.bet-guest,.bet-self{display:inline-flex;align-items:center;gap:6px;vertical-align:baseline}
+.bet-guest{color:#ffd697}
+.bet-self:before,.bet-guest:before{content:'';display:block;width:15px;height:15px;border-radius:50%;background:radial-gradient(#af7230 16%,#714217 20%,#fac659 37%,#cb8832 47%,#ffc966 55%,#ab5c0a 65%);box-shadow:0 1px 4px #080400;flex:none}
+.bet-guest:before{background:radial-gradient(at 44% 32%,#b53521 18%,#911d10 42%,#ed6d42 49%,#761006 65%)}
+#little-cellar[data-mode="challenge"] canvas{cursor:pointer}
+.wagering .little-voice{overflow-wrap:anywhere}
+.paired .little-panel .little-links .little-text{padding:3px}
+@media(max-width:370px){
+ .invite-row,.bet-sides{gap:5px}
+ .invite-row button{gap:4px;padding-inline:2px;font-size:17px}
+ .bets{font-size:16px;gap:4px}
+}
+@media(max-height:735px){
+ .wagering .little-content{gap:6px}
+ .wagering .little-content h2{font-size:27px}
+ .invite-row button{min-height:44px;padding-block:3px}
+ .bet-sides button{padding:6px 3px;font-size:20px}
+ .bet-instruction,.bets{min-height:46px}
+ .wagering .little-content .guest-bet{font-size:18px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .wagering .little-content{gap:4px}
+ .wagering .little-content h2{font-size:23px}
+ .wagering .little-content .guest-bet{font-size:17px}
+ .wagering .little-panel{margin-left:0;min-width:0}
+ .invite-row,.bet-sides{gap:5px}
+ .invite-row button{gap:4px;padding:3px;font-size:17px}
+ .bet-instruction,.bets{min-height:44px;font-size:16px}
+ .wagering .little-content .little-go{min-height:44px;padding:5px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #little-cellar.paired[data-mode="pair"] .little-content{grid-template-columns:1fr 1.5fr}
+ #little-cellar.paired[data-mode="pair"] .little-content .little-links{grid-column:2;gap:3px}
+ .wagering .little-content{gap:3px}
+ .wagering .little-content h2{font-size:22px}
+ /* A long clue needs three lines. Put the optional actions beneath the
+    glasses so none of the controls slip past the edge of a small phone. */
+ .wagering[data-mode="challenge"] .little-panel{position:static}
+ .wagering[data-mode="challenge"] .little-scene{height:calc(100dvh - 103px);margin:0;align-self:start}
+ .wagering[data-mode="challenge"] .little-links{
+   position:absolute;bottom:3px;left:4px;width:calc(42% - 8px);margin:0;gap:2px}
+ .wagering[data-mode="challenge"] .little-links .little-text{min-height:44px;font-size:15px;text-wrap:balance}
+ .wagering .little-content .guest-bet{font-size:16px;line-height:1.12}
+}
