@@ -1,6 +1,7 @@
 // Maine, through the open doors. Baked wear, shadows and chalk are reusable
 // textures. The fittings, glass and hoops are solid even seen from the side.
 // Geometry is shared by the hardware renderer and the no-WebGL projection.
+import {weekendHead} from './weekend-art.js'
 const {sin,cos,PI,abs,max,min}=Math,tau=2*PI
 export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,shade,art,seq,
     spot,oval,stroke,fill,label,grad,grain,sign,boards,oak,beam,oakStrip,iron,brass,dusk,aura}){
@@ -192,13 +193,18 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
       write('blend',117,122,98,43,gold)
     }else if(o.tasted?.[i])write('Tried',117,92,108,45)
   }
-  function chalk(i,v,o,progress){
+  function chalk(i,v,o,progress,w){
     const c=masks[i].getContext('2d')
     c.drawImage(wood[i],0,0)
     c.save()
     c.translate(256,256)
     c.shadowColor='#150d03';c.shadowBlur=5
     c.rotate(i?.024:-.039)
+    if(w){
+      weekendHead(c,w,i)
+      c.restore()
+      return
+    }
     if(o){
       promise(c,i,o,progress)
       c.restore()
@@ -252,12 +258,15 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
       [-.188,.046],[-.193,.06],[-.214,.06],[-.218,.05],[-.234,.058],[-.316,.063],[-.331,.042],[-.351,.044],[-.353,0]],
       real?16:10,(j,k)=>j===1||j===4||j===7||j===11?brassEdge:bronze(j,k),true)
     spindle(x,.94,8.83,[[-.065,.04],[-.045,.042],[-.042,.032],[.045,.036],[.05,.066],[.093,.066],[.104,.052],[.126,.052],[.133,.02],[.185,.018]],10,(k,j)=>k===2||k===8?brassEdge:bronze(k,j))
+    const handle=flat.length
     block(x,1.148,8.83,.235,.049,.045,'#572415')
     block(x,1.171,8.83,.085,.017,.049,brassEdge)
+    const lever=activate(handle)
     // A racked sampler shelf, and narrow stemless tasting glass.
     block(x,.512,8.846,.759,.065,.499,oakStrip)
     block(x,.486,8.596,.768,.022,.025,brass)
     for(const s of [-1,1])block(x+s*.264,.384,8.992,.05,.218,.142,iron)
+    const empty=flat.length
     const glass=(k,j)=>j===0||j===4?'#f7f4dc':j===6?'#cddedc':'#537680'
     const rim=[[-.006,.082],[0,.082],[.005,.076],[.005,.075]]
     spindle(x,.56,8.83,[[-.014,.068],[-.012,.082],[.013,.082],[.015,.068],[.016,.0001]],12,glass)
@@ -268,13 +277,14 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
       const w=j%2?.001:.0036
       put(j%2?'#dfe4da':'#9bb5ba',[p(.574,.066,-w),p(.574,.066,w),p(.788,.082,w*.81),p(.788,.082,-w*.81)])
     }
+    const walls=activate(empty)
     let begin=flat.length
     spindle(x,.576,8.83,[[0,.064],[.185,.077],[.19,.077],[.192,.074],[.192,0]],16,
       (k,j)=>k>=2?k===2?'#ffdf8a':'#fff3c9':j===5?'#ffcb53':i?j%3?'#ae4321':'#d44e21':j%3?'#e5811a':'#ffbf37')
     const beer=activate(begin)
     begin=flat.length
     spindle(x,.576,8.83,[[0,.012],[.302,.016]],7,(k,j)=>j===4?'#ffda77':i?'#c15b28':'#ef9f25')
-    valves.push({beer,stream:activate(begin)})
+    valves.push({beer,stream:activate(begin),walls,lever,x,open:false,hidden:false})
   }
   for(let i=0;i<2;i++){
     const x=i?-1.25:1.25
@@ -360,8 +370,8 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
   }
   let key,levels=[],lastOrder,writing=-Infinity,step=1,animating=false
   const pours=[0,1].map(()=>({start:-Infinity,from:0,level:0,to:0}))
-  function update(v,refresh,redraw,o,time,motion){
-    const labelKey=JSON.stringify(o||[v.number,v.second,v.name,v.mark,v.signed,v.served,v.shares,v.held,v.recipe])
+  function update(v,refresh,redraw,o,time,motion,w){
+    const labelKey=JSON.stringify(w?[w.numbers,w.names,w.marks,w.notes,w.sold]:o||[v.number,v.second,v.name,v.mark,v.signed,v.served,v.shares,v.held,v.recipe])
     const paintBoth=redraw||labelKey!==key
     let changed=paintBoth
     const flowing=motion&&o&&lastOrder
@@ -374,12 +384,41 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
     animating=progress<1
     for(let j=0;j<2;j++){
       if(paintBoth||progress!==step&&j===o?.marked){
-        chalk(j,v,o,progress);refresh(masks[j]);changed=true
+        chalk(j,v,o,progress,w);refresh(masks[j]);changed=true
       }
     }
     key=labelKey;step=progress
     for(let i=0;i<2;i++){
       let amount,running
+      const valve=valves[i],open=!!(w&&w.focus===i&&w.pouring)
+      if(open!==valve.open){
+        const angle=open?1.18:0
+        for(const {f,base} of valve.lever){
+          for(let j=0;j<4;j++){
+            const a=base[j][0]-valve.x,b=base[j][2]-8.83,p=f.pts[j]
+            p[0]=valve.x+a*cos(angle)+b*sin(angle)
+            p[2]=8.83+b*cos(angle)-a*sin(angle)
+            if(real)f.pos.setXYZ(f.index+j,...p)
+          }
+          if(real)f.pos.needsUpdate=true
+        }
+        valve.open=open;changed=true
+      }
+      if(valve.hidden!==!!w){
+        // Set the ordinary cup inside the shelf during this chapter. Its
+        // replacement has a gold line and can leave the shelf intact.
+        for(const {f,base} of [...valve.walls,...valve.beer,...valve.stream]){
+          for(let j=0;j<4;j++){
+            const p=f.pts[j]
+            p[0]=w?valve.x:base[j][0]
+            p[1]=w?.515:base[j][1]
+            if(real)f.pos.setXYZ(f.index+j,...p)
+          }
+          if(real)f.pos.needsUpdate=true
+        }
+        levels[i]=null;valve.hidden=!!w;changed=true
+      }
+      if(w)continue
       if(o){
         // One tasting glass per tap. After the bill, empty both glasses
         // and show the relative draw in sixths, even across rapid taps.

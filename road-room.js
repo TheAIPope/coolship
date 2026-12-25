@@ -3,7 +3,18 @@ import {drawFairMap} from './fair-map.js'
 import {pourStage} from './pour-stage.js'
 import {portrait} from './medallion.js'
 import {nextDawn} from './night-watch.js'
+import {weekendKey,keyRing,readKeys,readWeekend,litCount} from './weekend.js'
 import './road.css'
+
+function weekendCaption(){
+  try{
+    const key=readKeys(localStorage.getItem(keyRing))
+    if(key?.pending)return key.due<=Date.now()?'Jo is here · Find her tasting note':'Jo has the key · Back after 5 am'
+    const g=readWeekend(localStorage.getItem(weekendKey))
+    if(g)return g.phase==='carry'?'Bring back the glass':litCount(g)+' of 6 cafés · Return to Maine'
+  }catch{}
+  return 'Find a barrel · Pour for two families'
+}
 
 const guests=['Mieke','Jules','Léa']
 const keyOf=i=>i?'cherry':'gold'
@@ -99,7 +110,7 @@ export function roadRoom({icon,play,sound,svg,toggleSound,moving,stopWalk,choose
   // labels current without tearing down buttons under a returning thumb.
   function wakeTags(){
     if(!d.open||screen!=='modes')return
-    for(const [id,resume] of [['grove',resumeGrove],['twins',resumeTwins]]){
+    for(const [id,resume] of [['weekend',weekendCaption],['grove',resumeGrove],['twins',resumeTwins]]){
       find('[data-road="'+id+'"] small').textContent=resume()
     }
     clearTimeout(tagTimer)
@@ -112,6 +123,7 @@ export function roadRoom({icon,play,sound,svg,toggleSound,moving,stopWalk,choose
     const pick=(id,pic,name,caption)=>btn(id,icon(pic)+'<span>'+name+small(caption)+'</span>','rd-mode')
     const pass=resumePass?.(),bar=resumeBar?.(),quiet=resumeQuiet?.(),compact=pass||bar||quiet
     screenFor('modes',head('Game modes','Coolship')+'<div class="rd-menu">'+
+      pick('weekend','key','Open Cellar Weekend',weekendCaption())+
       pick('run','map','The Bottle Run',resumeRun())+
       pick('grove','cherry','The Cherry Trees',resumeGrove())+
       pick('twins','cellar','Two Barrels',resumeTwins())+

@@ -1,3 +1,5 @@
+import {weekendRoom} from './weekend-room.js'
+import {weekendKey,keyRing} from './weekend.js'
 import {supperRoom} from './supper-room.js'
 import {tableKey,toastKey} from './supper.js'
 import {crossingRoom} from './crossing-room.js'
@@ -177,18 +179,24 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     back:()=>switchCampaign(false)})
   const quay=crossingRoom({d,round,play,sound,toggleSound,motion,repaint:paint,back:()=>switchCampaign(true)})
   const supper=supperRoom({d,round,play,sound,toggleSound,repaint:paint,back:()=>switchCampaign('quay')})
+  const weekend=weekendRoom({d,play,round,sound,toggleSound,repaint:paint,stage:()=>stage,back:()=>switchCampaign('supper'),restore:restoreWeekend})
+  function restoreWeekend(){
+    inside=weekend.where
+    d.dataset.inside=String(inside)
+    stage.startInside(inside,weekend.station)
+  }
   function switchCampaign(fruit){
     clearTimeout(timer);cellar.cancel()
     const fromTable=supper.active
-    supper.close();order.close();orchard.close();quay.close()
-    const dest=fruit==='supper'?supper.load():fruit==='quay'?quay.load(fromTable):fruit?orchard.load():order.load()
+    weekend.close();supper.close();order.close();orchard.close();quay.close()
+    const dest=fruit==='weekend'?weekend.load():fruit==='supper'?supper.load():fruit==='quay'?quay.load(fromTable):fruit?orchard.load():order.load()
     inside=dest==='taproom'?dest:dest==='cellar'
     d.dataset.inside=String(inside)
-    try{history.replaceState(history.state,'',fruit==='supper'?'#supper-table':fruit==='quay'?'#last-crossing':fruit?'#orchard-call':'#next-winter')}catch{}
-    stage.startInside(inside)
+    try{history.replaceState(history.state,'',fruit==='weekend'?'#open-cellar':fruit==='supper'?'#supper-table':fruit==='quay'?'#last-crossing':fruit?'#orchard-call':'#next-winter')}catch{}
+    stage.startInside(inside,weekend.station)
     paint()
   }
-  const tending=()=>supper.active||order.active||orchard.active||quay.active
+  const tending=()=>weekend.active||supper.active||order.active||orchard.active||quay.active
   function orderStart(){
     pub.freeze();cellar.cancel()
     try{history.replaceState(history.state,'','#next-winter')}catch{}
@@ -273,6 +281,12 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     clearTimeout(timer)
     if(!d.open)return
     const now=Date.now()
+    if(weekend.active){
+      if(Number.isFinite(weekend.due)&&weekend.due>now)timer=setTimeout(refresh,Math.min(86400000,weekend.due-now+30))
+      weekend.paint(inside,(data,weekendFrame,live)=>stage.draw({...sceneView(g),lesson:cellar.view(),pub:pub.view(),weekend:data,
+        weekendFrame,live,fill:0,steam:0,left:true,right:true}))
+      return
+    }
     if(supper.active){
       if(supper.due>now)timer=setTimeout(refresh,Math.min(86400000,supper.due-now+30))
       supper.paint(data=>stage.draw({supper:data,live:false,left:true,right:true}))
@@ -327,6 +341,8 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
   }
   function action(a){
     if(!d.open)return
+    if(weekend.active)return weekend.action(a,inside)
+    if(supper.active&&a==='toWeekend')return switchCampaign('weekend')
     if(supper.active)return supper.action(a)
     if(quay.active&&a==='toSupper')return switchCampaign('supper')
     if(quay.active)return quay.action(a)
@@ -404,6 +420,7 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     document.body.classList.add('tending-night')
     d.showModal()
     stage=frostStage($('canvas'),{moving:motion,onCross:cross,onHold:(...args)=>{if(!tending())cellar.hold(...args)},onHit:id=>{
+      if(weekend.active)return weekend.hit(id,inside)
       if(orchard.active)return orchard.action(id,inside)
       if(order.active)return order.action(id,inside)
       if(atBar())return pub.action(id)
@@ -416,24 +433,25 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     }})
     if(campaign){
       raw=read(frostKey);g=readFrost(raw)||newFrost(source());cellar.load();pub.load()
-      const dest=campaign==='supper'?supper.load():campaign==='quay'?quay.load():campaign==='orchard'?orchard.load():order.load()
+      const dest=campaign==='weekend'?weekend.load():campaign==='supper'?supper.load():campaign==='quay'?quay.load():campaign==='orchard'?orchard.load():order.load()
       inside=dest==='taproom'?dest:dest==='cellar'
       d.dataset.inside=String(inside)
     }
-    if(inside)stage.startInside(inside)
+    if(inside)stage.startInside(inside,weekend.station)
     d.dataset.render=stage.real?'three':'still'
     if(campaign)paint();else load()
   }
   function leave(notify=true){
     if(!d.open)return
     clearTimeout(timer)
-    supper.close();quay.close();orchard.close();order.close();pub.close();cellar.cancel();d.close();stage?.dispose();stage=press=null;d.replaceChildren()
+    weekend.close();supper.close();quay.close();orchard.close();order.close();pub.close();cellar.cancel();d.close();stage?.dispose();stage=press=null;d.replaceChildren()
     document.body.classList.remove('tending-night')
     if(notify)done()
   }
   d.addEventListener('pointerdown',e=>{
     if(!e.isPrimary)return
     press=e.target.closest('[data-frost]')
+    if(weekend.active&&press&&weekend.down(press,e)){press=null;return}
     if(tending())return
     if(atBar()&&press&&pub.press(e,press)){press=null;return}
     if(inside===true&&press)cellar.hold(press.dataset.frost,true)
@@ -442,7 +460,8 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     // A tap just after a coalesced swipe can have a down/up pair but
     // no synthetic click. Accept the lift only on the original control.
     // Clearing press also suppresses a trailing compatibility click.
-    if((supper.active||orchard.active||quay.active)&&e.pointerType==='touch'&&press&&e.isPrimary){
+    if(weekend.active&&weekend.up(e))return
+    if((weekend.active||supper.active||orchard.active||quay.active)&&e.pointerType==='touch'&&press&&e.isPrimary){
       const control=press
       press=null
       if(!control.disabled&&control.contains(document.elementFromPoint(e.clientX,e.clientY)))action(control.dataset.frost)
@@ -455,6 +474,7 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     cellar.hold(id,false,lost)
   })
   d.addEventListener('pointercancel',()=>{
+    if(weekend.active)weekend.pause()
     if(!tending()&&inside===true&&press)cellar.hold(press.dataset.frost,false,true)
     press=null
   })
@@ -463,12 +483,13 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     if(!el||el.disabled||e.detail&&press!==el)return
     press=null;action(el.dataset.frost)
   })
-  d.addEventListener('cancel',e=>{e.preventDefault();if(supper.active){supper.cancel();return}if(quay.active){quay.cancel();return}if(orchard.active){action(d.dataset.mode==='cherryPair'?'fruitBack':'leaveFruit');return}if(order.active){action(['trial','variant'].includes(d.dataset.mode)?'caseBack':'caseReturn');return}if(atBar()){pub.action('pubDoor');return}if(inside){if(cellar.blocked)action(d.dataset.mode==='stale'?'catchup':'back');else action('barn')}else if(overlay)action(overlay==='stale'?'reload':'cancel');else leave()})
+  d.addEventListener('cancel',e=>{e.preventDefault();if(weekend.active){action('toTable');return}if(supper.active){supper.cancel();return}if(quay.active){quay.cancel();return}if(orchard.active){action(d.dataset.mode==='cherryPair'?'fruitBack':'leaveFruit');return}if(order.active){action(['trial','variant'].includes(d.dataset.mode)?'caseBack':'caseReturn');return}if(atBar()){pub.action('pubDoor');return}if(inside){if(cellar.blocked)action(d.dataset.mode==='stale'?'catchup':'back');else action('barn')}else if(overlay)action(overlay==='stale'?'reload':'cancel');else leave()})
+  window.addEventListener('blur',()=>weekend.pause())
   window.addEventListener('pageshow',refresh)
   window.addEventListener('pagehide',()=>{if(!tending()&&atBar()&&d.open)pub.freeze()})
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();else if(!tending()&&atBar()&&d.open)pub.freeze();else if(inside)cellar.cancel()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();else if(weekend.active)weekend.pause();else if(!tending()&&atBar()&&d.open)pub.freeze();else if(inside)cellar.cancel()})
   window.addEventListener('storage',e=>{
-    if(!e.key||[tableKey,toastKey,runKey,letterKey,cherryKey,pairKey,caseKey,trialKey,tapKey,tapDawnKey,timberKey,timberDawnKey,frostKey,frostDawnKey,oceanKey,oceanDawnKey,'coolship-family-reserve-1','coolship-reserve-dawn-1'].includes(e.key))refresh()
+    if(!e.key||[weekendKey,keyRing,tableKey,toastKey,runKey,letterKey,cherryKey,pairKey,caseKey,trialKey,tapKey,tapDawnKey,timberKey,timberDawnKey,frostKey,frostDawnKey,oceanKey,oceanDawnKey,'coolship-family-reserve-1','coolship-reserve-dawn-1'].includes(e.key))refresh()
   })
   return {open,leave,get active(){return d.open}}
 }

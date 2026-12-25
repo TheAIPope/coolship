@@ -1,0 +1,50 @@
+#frost[data-campaign=weekend]{--gap:clamp(8px,1.2dvh,14px);--title:clamp(26px,7vw,37px);--font:clamp(17px,4.55vw,22px);--btn:clamp(18px,5vw,23px);--small:clamp(15px,4vw,19px)}
+#frost[data-campaign=weekend] .fe-layout{background:#151513}
+#frost[data-campaign=weekend] header{padding-bottom:10px;gap:7px;background:linear-gradient(#151614,#24211c)}
+#frost[data-campaign=weekend] header small{font:600 13px/1.15 var(--body);letter-spacing:.09em}
+#frost[data-campaign=weekend] h1{font-size:clamp(25px,7.35vw,36px)}
+#frost[data-campaign=weekend] .fe-panel{border-top:1px solid #bc925b;background:radial-gradient(ellipse at top,#3c2f20,#151413 94%)}
+#frost[data-campaign=weekend] .fe-panel>*{min-width:0;max-width:535px;overflow-wrap:anywhere}
+#frost[data-campaign=weekend] p{line-height:1.18;text-wrap:balance}
+#frost[data-campaign=weekend] button:active{scale:1;filter:brightness(1.25)}
+#frost[data-campaign=weekend] .fe-panel button{min-height:49px;padding:9px 5px;font:600 var(--btn)/1.08 var(--serif)}
+#frost[data-campaign=weekend] .fe-row{gap:7px}
+#frost .wk-mark{display:flex;align-items:center;justify-content:center;gap:6px}
+#frost .wk-mark svg{flex:none}
+#frost .wk-back{font-size:17px;padding-inline:10px;min-height:44px;min-width:46px}
+#frost .wk-rail{pointer-events:none;position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:9px;color:#ffe5b1;font:600 15px var(--body);padding:10px 12px 30px;background:linear-gradient(#130d08a6,transparent)}
+#frost .wk-lights,#frost .wk-blend{display:flex;justify-content:center;align-items:center;gap:7px}
+#frost .wk-lights{padding:8px 11px;border:1px solid #b2926899;border-radius:20px;background:#110d0aa6}
+#frost .wk-lights i{height:12px;width:9px;background:#241c10;border:1px solid #cda46c;border-radius:5px 5px 0 0}
+#frost .wk-lights .here{outline:1px solid #ffdf9f;outline-offset:2px}
+#frost .wk-lights .lit{background:#ffe4ab;box-shadow:0 0 9px #ffa340}
+#frost .wk-blend i{height:26px;width:32px;border-radius:2px 2px 7px 7px;border:1px solid #c0ae98;background:#100b09;box-shadow:inset 3px -2px 1px #d8f4ff45}
+#frost .wk-blend .wk-young{background:linear-gradient(#ffedac 10%,#fdc454 10%,#e69226)}
+#frost .wk-blend .wk-old{background:linear-gradient(#ffeeb3 10%,#c36725 10%,#a2380d)}
+#frost .wk-gauge{position:relative;width:94%;margin-block:9px;height:15px;background:#100e0b;border:1px solid #9c7d53;border-radius:20px}
+#frost .wk-gauge em{position:absolute;top:-1px;bottom:-1px;background:linear-gradient(#ffe9a2,#c18c3d);box-shadow:0 0 12px #dcac5455}
+#frost .wk-gauge i{position:absolute;width:6px;top:-8px;bottom:-8px;border-radius:8px;background:#fffce4;box-shadow:0 0 0 2px #2f210f;transform:translateX(-50%)}
+#frost[data-campaign=weekend] [data-frost=flow]{touch-action:none}
+@media(max-aspect-ratio:1.1999){
+ #frost[data-campaign=weekend] .fe-layout{grid-template-rows:auto minmax(180px,1fr) auto;grid-template-areas:'hd' 'main' 'panel'}
+ #frost[data-campaign=weekend] header{grid-area:hd}
+}
+@media(max-height:685px),(max-width:360px){
+ #frost[data-campaign=weekend]{--gap:5px;--font:16px;--small:14px;--title:23px;--btn:17px}
+ #frost[data-campaign=weekend] header{padding:6px var(--end) 6px var(--side)}
+ #frost[data-campaign=weekend] header small{font-size:11px;letter-spacing:.04em}
+ #frost[data-campaign=weekend] h1{font-size:23px}
+ #frost[data-campaign=weekend] .fe-panel{padding-block:6px max(7px,env(safe-area-inset-bottom))}
+ #frost[data-campaign=weekend] .fe-panel button{min-height:44px;padding:5px 3px}
+ #frost[data-campaign=weekend] .fe-panel p{line-height:1.11}
+ #frost .wk-back{font-size:16px;padding-inline:6px}
+ #frost .wk-rail{padding:7px 9px 18px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #frost[data-campaign=weekend] .fe-layout{grid-template-areas:'hd panel' 'main panel';grid-template-rows:auto minmax(0,1fr)}
+ #frost[data-campaign=weekend] header{grid-area:hd;padding-block:4px}
+ #frost[data-campaign=weekend] .fe-panel{padding-left:7px}
+}
+#frost[data-campaign=weekend] [data-frost=visitJo]{min-width:54px;min-height:44px;font-size:16px}
+#frost[data-campaign=weekend] [data-frost=visitJo]::before{content:'◆';font-size:12px;margin-right:5px}
+#frost[data-campaign=weekend] [data-frost=giveKey]{background:linear-gradient(145deg,#5d4327,#322414)}

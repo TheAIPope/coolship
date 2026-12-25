@@ -22,6 +22,8 @@ const preset={
   cellar:{x:0,y:1.67,z:5.24,yaw:Math.PI,pitch:-.12},
   a:{x:1.25,y:1.52,z:6.95,yaw:Math.PI,pitch:-.19},
   b:{x:-1.25,y:1.52,z:6.95,yaw:Math.PI,pitch:-.19},
+  aFill:{x:1.25,y:1.03,z:7.99,yaw:Math.PI,pitch:-.30},
+  bFill:{x:-1.25,y:1.03,z:7.99,yaw:Math.PI,pitch:-.30},
   taproom:{x:-5.29,y:1.67,z:6.6,yaw:Math.PI/2,pitch:-.16},
   case:{x:-5.86,y:1.94,z:6.6,yaw:Math.PI/2,pitch:-.307}
 }
@@ -130,8 +132,8 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
   // A direct orchard visit need not bake three interiors just to pick fruit.
   let room,bough,quay,supper
 
-  function startInside(where){
-    pose={...(where==='taproom'?preset.taproom:where?preset.cellar:preset.room)};inside=area(pose);journey=null
+  function startInside(where,station){
+    pose={...(preset[station]|| (where==='taproom'?preset.taproom:where?preset.cellar:preset.room))};inside=area(pose);journey=null
     ask()
   }
   function cross(){
@@ -291,7 +293,8 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
       openings[key]=mix(origin[key],+g[key],k)
       if(openings[key]!==+g[key])ask()
     }
-    if(room.draw(g,t,motion,project,real?0:camera.matrixWorld.elements.join(','),pose.yaw,openings,pose.z,pose.x)&&motion)ask()
+    if(g.weekendFrame?.(t))ask()
+    if(room.draw(g,t,motion,project,real?0:camera.matrixWorld.elements.join(','),pose.yaw,openings,pose.z,pose.x,camera)&&motion)ask()
     if(real)renderer.render(room.scene,camera)
   }
   function locate(x,y){

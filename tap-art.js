@@ -1,5 +1,6 @@
 // The public room. Work in bar coordinates, then turn all geometry into the
 // west wing. A single view drives both renderers, including the chalk slips.
+import {weekendClue,weekendTickets} from './weekend-art.js'
 const {PI,sin,cos,min,max}=Math,tau=2*PI
 export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindle,art,
     seq,spot,oval,stroke,fill,label,grad,grain,sign,boards,beam,oak,oakStrip,iron,brass,
@@ -299,7 +300,7 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
   }
   turn(start,-7.96,6.6,PI*.5)
 
-  function writeTickets(v,refresh,o){
+  function writeTickets(v,refresh,o,service){
     for(const [i,t] of tickets.entries()){
       const g=v.guests?.[i]||{},w=t.width,h=t.height,c=t.getContext('2d')
       fill(c,0,0,w,h,g.served?'#1e4c3e':g.active?'#222521':'#1c1b18')
@@ -310,7 +311,9 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
       }
       c.strokeStyle=g.served?'#86b799':g.active?'#e5ac57':'#554e42';c.lineWidth=3
       c.strokeRect(7,7,w-14,h-14)
-      if(!g.name){
+      if(service&&i===1&&service.round!==1){
+        weekendClue(c,service)
+      }else if(!g.name){
         label(c,String(i+1).padStart(2,'0'),w/2,85,247,'500 78px Caveat, cursive','#b6a07c')
       }else{
         label(c,g.name,w/2,59,w-27,'bold 69px Georgia',g.served?'#c8ecd7':'#fff0cb')
@@ -323,7 +326,14 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
       fill(c,0,0,192,224,grad(c,0,0,192,0,'#ac8250','#fceacf','#e8cb92','#b08b62'))
       const ink=i?'#5d2718':'#273833'
       c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(8,8,176,208)
-      const hidden=o?.phase==='cherryDawn'
+      if(service?.round){
+        const left=i?service.gift:'Young'
+        label(c,left.toUpperCase(),96,66,165,'bold 35px Georgia',ink)
+        label(c,i?'II':'I',96,130,165,'bold 58px Georgia',ink)
+        label(c,'WINTER',96,186,165,'bold 26px Georgia',ink)
+        grain(c,seq(124+i),18);refresh(t);continue
+      }
+      const hidden=o?.phase==='cherryDawn'||service
       const orchard=o?.phase==='cherryTaste'
       const mixLabel=orchard?(i?o.blend:o.reserved).map((v,j)=>v?o.numbers[j]:null).filter(n=>n!==null).join('·'):''
       label(c,hidden?'RÉSERVE':orchard?(i?'CHERRY':'HOUSE'):o?o.names[i].toUpperCase():i?(v.second||'Lantern').toUpperCase():'SUPPER',96,49,165,'bold 38px Georgia',ink)
@@ -404,11 +414,11 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
     }
     return {guests}
   }
-  function update(view,refresh,force,o){
-    const v=o?caseView(o):view||{name:'Old Chapel',number:31,other:48}
-    const token=JSON.stringify([v.number,v.other,v.name,v.second,v.blend,v.guests,o?.year,o?.numbers,o?.names,o?.phase==='cherryTaste'?[o.blend,o.reserved]:null])
+  function update(view,refresh,force,o,w){
+    const v=w?weekendTickets(w):o?caseView(o):view||{name:'Old Chapel',number:31,other:48}
+    const token=JSON.stringify([v.number,v.other,v.name,v.second,v.blend,v.guests,o?.year,o?.numbers,o?.names,o?.phase==='cherryTaste'?[o.blend,o.reserved]:null,w?.marks?.[w.target],w?.gift])
     let changed=token!==key||force
-    if(changed){key=token;writeTickets(v,refresh,o)}
+    if(changed){key=token;writeTickets(v,refresh,o,w)}
     for(let i=0;i<2;i++)if(tip(v,i))changed=true
     for(const {liquid,walls,base,index,old} of glasses){
       const guest=v.guests?.[index],served=guest?.served||guest?.sample

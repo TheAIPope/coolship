@@ -2,6 +2,20 @@
 
 Winter 1900, Pajottenland. Lucie De Smet left one bottle of the beer people walked miles to taste. Her recipe is missing. Can your family bring it back for the winter fair in 1902?
 
+## Open Cellar Weekend · version 58
+
+[Take a regular’s order](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-cellar) or pick **Open Cellar Weekend** in Game modes. You can also use **Cellar** after dessert at supper or after a blind vote. The challenge is to earn six places on café menus by helping two families through winter.
+
+**In the first minute.** Look at the chalk ticket on the bar. Walk to the cellar, find the marked barrel and tap the wood. Hold **Open the tap** and release in gold, or tap to start and again to stop. You can top up a short pour, tip an overfill into Jo’s glass, or use **Take it slow** for a measured sample. Turn by dragging, use the pad to walk and tap doors or the walking buttons to follow the same route. Carry the glass back and serve it.
+
+**What to keep.** You have three bottles. Jo can give the neighbour your third bottle and keep Nell’s dry beer, or serve Nell’s and keep your reserve. A sharp winter wants a rounder beer. A soft one needs a dry finish. Find the young beer by its aroma in the next vintage. Mix three measures. The balance earns a repeat order, and the right bottle earns a café light. Remix or revisit Jo to see how a different choice plays out.
+
+**Give Jo the cellar key.** When a café lights up, leave Jo the key and remember your original cask’s number and aroma. Tap **Jo’s key** any time after the next local 5 a.m. on the same browser. Match the covered notes in the cellar. If you miss, she gives you a clue. Later, when the same cask needs a different bottle, Jo can trade before you start mixing. A saved glass, a separate supper tasting and Jo’s lesson can all wait. No real-time wait is required to play through the six cafés.
+
+**Older visits.** A tasted dessert supplies the actual guest and voted blend. The lead cask follows the house or cherry base. Nell supplies a separate small cask for an all-dry order. Without a vote, the current supper, crossing or completed harvest can bring its guest. Early visits leave the blind glass covered. Finish a parked weekend and use **Next café** to take a newer order. The Maine service and its keys are independent of the 1900 story, brewery, rehearsal and other dawn appointments.
+
+**Checks.** Run `node weekend-players.mjs` and `node --test --test-isolation=none weekend.test.js`. After `npm run standalone`, run `node weekend-phone.test.mjs`, `WALK=1 SMALL=1 FLAT=1 node weekend-phone.test.mjs` and `REUSE=1 node weekend-return.test.mjs`. These use synthetic save profiles, touch events and local clocks.
+
 ## A seat at supper · version 57
 
 [Join the table](https://coolship-cellar.new-charter-3438.chatgpt.site/#supper-table) or choose **Blend at supper** at the end of the crossing. A visiting family remembers a beer from your cellar. Can you make it through three courses with both households asking for another glass?

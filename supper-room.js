@@ -22,7 +22,7 @@ function flavor(c,k){
   const j=dominant(c),tip=c.findIndex((v,i)=>v&&i!==j)
   return (c[j]===3?'Pure ':'')+k.aromas[j]+(tip>=0?' · '+k.aromas[tip]:'')
 }
-function shipment(){
+export function shipment(){
   const letter=readLetter(raw(letterKey))
   if(letter?.trip?.phase==='arrive'&&summary(letter.trip).full)return letter.game
   return readRun(raw(runKey))||newRun(readCherry(raw(cherryKey)))
@@ -185,9 +185,10 @@ export function supperRoom({d,play,round,sound,toggleSound,repaint,back}){
     if(overlay==='morning'&&!due())overlay=''
     const mode=d.dataset.mode=overlay||g.phase,trial=mode==='morning'||mode==='voted'
     const game=trial?s.game:g,k=cellar(game)
+    const cellarDoor=(mode==='finish'||mode==='voted'||mode==='pour'&&raw('coolship-open-cellar-1'))?btn('toWeekend','Cellar','su-mail'):''
     const extra=!trial&&due()&&!overlay&&!(g.phase==='finish'&&s.choice===null)?btn('morning',s.choice===null?'Taste':'Bottle','su-mail'):''
     $('header').innerHTML='<div>'+sm(trial?'The next morning':'Maine · Course '+(g.round+1)+' of 3')+
-      '<h1>A seat at supper</h1></div>'+(extra||round('audio',sound()?'sound':'mute','Toggle sound'))+
+      '<h1>A seat at supper</h1></div>'+cellarDoor+(extra||!cellarDoor&&round('audio',sound()?'sound':'mute','Toggle sound')||'')+
       round(overlay&&mode!=='stale'?'later':'pier','close',overlay&&mode!=='stale'?'Back to supper':'Back to the pier')
     $('.fe-tags').innerHTML=''
     const panel=$('.fr-panel'),typed=$('#supper-name')

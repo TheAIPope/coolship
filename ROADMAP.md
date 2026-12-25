@@ -211,11 +211,15 @@ Pack the handcart on the quay and ask Jo to carry one parcel. The guest, casks, 
 
 Slide the cherry glass to a returning guest, decide which family should get the last measure and earn a jug for dessert. A different jug changes what you can pour in the last course. Give the dessert blend a name, try a one-pour change and choose by taste on the next real morning. Jo brings a spare pour, and the same household can order your label again. The whole supper can be played and replayed in one sitting.
 
-### Next playable milestone • Open cellar weekend
+### Open Cellar Weekend • playable in v58
 
-Turn the named order into a walkable challenge in the existing Maine rooms. Invite a guest in through the taproom door, follow a chalk clue through the actual cellar and pick the cask that made their favourite. Open the tap, take a sample and walk it back. Let a relative handle one other errand while you walk. Offer an equally playable route by tapping for people who prefer it. A direct visit should start in the room with one clear task and no menu of chapters.
+A guest returns with the label they picked. Walk from the bar to the cellar, find the chalk mark, draw a sample and carry it through the door. Share the last bottle or save it for a different vintage. Use the guest’s earlier recipe to set the proportions for winter. Win space on six café menus together. Let Jo hold the key until the next real morning and teach her a particular cask by aroma so she can trade for a different beer at the bench.
 
-Give the weekend a second act. Two families need that cask and the next vintage may taste different. Teach Jo a substitute now or keep enough for next winter. Reward putting a neighbour’s beer on the shared menu and let returning guests remember the last bottle. Test the named order, a sold cask, a fresh game and a second run through the doors on the same canvas. Keep real dawn visits optional and preserve the family brewery and parked orders.
+### Next playable milestone • Jo’s first winter in charge
+
+Keep playing in the same rooms. Let the player hand a working cellar to Jo, switch to her and run the next winter with the cask she learned. Make the handover a playable consequence of the previous service. Change one familiar barrel in a surprising but plausible way. Jo can draw a reference sample, check another household’s beer or use the last reserve to recover a lost flavour. One choice should change both what customers recognise and what stock the family can afford to keep until spring.
+
+Give this a short cooperative campaign with an ending. Get a first family order, a refill decision and its payoff into one visit. Grow the challenge by changing the vintage and who is holding the key. Keep one clear task at a time, the tap alternative, a replay without waiting and all old appointments. Test bringing a voted bottle, a sold barrel, a learned key and a completely fresh game. The initial rule should be learnable by playing. Avoid adding another disconnected game picker or a recap screen.
 
 ## What to test next
 

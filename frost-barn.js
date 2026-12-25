@@ -5,6 +5,7 @@ import * as T from 'three'
 import {publicRoom} from './tap-art.js'
 import {ageingHouse} from './timber-art.js'
 import {frostPan,frostPanFlat} from './frost-pan.js'
+import {weekendPour} from './weekend-art.js'
 
 const {sin,cos,PI,abs,min,max}=Math
 const tau=PI*2
@@ -482,7 +483,7 @@ export function frostBarn(canvas,real,invalidate){
   }
   if(real)batch()
   const pan=real?frostPan(scene):frostPanFlat(ctx)
-  let painter=null
+  let painter=null,weekend
   // Keep the background behind its frame even when a player turns to look
   // obliquely through the shutters on a device without WebGL.
   if(!real)for(const f of flat){
@@ -491,11 +492,11 @@ export function frostBarn(canvas,real,invalidate){
   }
   const flatDraw=!real?flatRenderer(canvas,ctx,flat,circles,aura):null
   document.fonts.load('500 80px Caveat').then(()=>{if(!gone){headKey='';invalidate()}},()=>{})
-  function draw(v,t,motion,project,cacheId,yaw,openings,z=0,x=0){
+  function draw(v,t,motion,project,cacheId,yaw,openings,z=0,x=0,camera){
     const lesson=v.lesson||{...v,second:48}
-    const o=v.caseOrder,boxed=!!o?.bottled
-    if(pub.update(v.pub,tex=>{if(real)texture(tex).needsUpdate=true},headKey==='',o))painter=null
-    if(cellar.update(lesson,tex=>{if(real)texture(tex).needsUpdate=true},headKey==='',o,t,motion))painter=null
+    const w=v.weekend,o=w?null:v.caseOrder,boxed=!!o?.bottled
+    if(pub.update(v.pub,tex=>{if(real)texture(tex).needsUpdate=true},headKey==='',o,w))painter=null
+    if(cellar.update(lesson,tex=>{if(real)texture(tex).needsUpdate=true},headKey==='',o,t,motion,w))painter=null
     const index=o?.marked??0
     const barnHead=o?{number:o.numbers[index],name:o.names[index],mark:o.mark,customer:o.marked==null?'':o.who}:v
     const key=JSON.stringify([barnHead.number,barnHead.mark,barnHead.name,barnHead.signed,barnHead.customer])
@@ -538,21 +539,23 @@ export function frostBarn(canvas,real,invalidate){
     // and atmosphere at the visible opening when looking back.
     // Within the thickness of the jamb the camera is already between
     // the posts. The portal itself can be behind the near plane.
-    if(!real&&x< -4.24)return false
+    if(w)weekend??=weekendPour(scene,canvas,ctx)
+    const moving=weekend?.draw(w,t,motion,project,camera)||cellar.animating
+    if(!real&&x< -4.24)return moving
     if(!real&&z>4.46){
       const portal=clipDoor(project)
-      if(portal.length<3)return cellar.animating
+      if(portal.length<3)return moving
       ctx.save();ctx.beginPath()
       for(const p of portal)ctx.lineTo(p[0],p[1])
       ctx.closePath();ctx.clip()
       const more=pan.draw(v,t,motion,project)
       ctx.restore()
-      return more||cellar.animating
+      return more||moving
     }
-    return pan.draw(v,t,motion,project)||cellar.animating
+    return pan.draw(v,t,motion,project)||moving
   }
   return {draw,scene,invalidate(){painter=null},dispose(){
-    gone=true;pan.dispose()
+    gone=true;pan.dispose();weekend?.dispose()
     for(const mesh of materials.values()){mesh.material.dispose();mesh.geometry.dispose()}
     for(const tex of textures.values())tex.dispose()
   }}
