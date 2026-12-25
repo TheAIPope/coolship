@@ -551,7 +551,7 @@ export function frostBarn(canvas,real,invalidate){
     }
     return pan.draw(v,t,motion,project)||cellar.animating
   }
-  return {draw,scene,dispose(){
+  return {draw,scene,invalidate(){painter=null},dispose(){
     gone=true;pan.dispose()
     for(const mesh of materials.values()){mesh.material.dispose();mesh.geometry.dispose()}
     for(const tex of textures.values())tex.dispose()

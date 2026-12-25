@@ -2,6 +2,18 @@
 
 Winter 1900, Pajottenland. Lucie De Smet left one bottle of the beer people walked miles to taste. Her recipe is missing. Can your family bring it back for the winter fair in 1902?
 
+## The orchard call · version 55
+
+[Pick cherries with Jo](https://coolship-cellar.new-charter-3438.chatgpt.site/#orchard-call) or choose **Orchard call** at the start or end of a reunion order. Anouk needs help before the storm takes the crop. Can you fill her stall, keep a customer’s six bottles and make a cherry beer they’ll come back for?
+
+**The first minute.** Swipe across the three circled red bunches and lift. Or tap the bunches and choose **Pick**. Ask Jo to pick the opposite colour when you link two or more, or have her hold each new limb for an extra turn. Link touching bunches, including diagonals. The wind symbol marks the next loss. The rain moves when you pick. Take your time.
+
+**How much can you spare?** Set aside six bunches for beer and twelve for the stall. Pour twice from the cellar taps. Your last completed reunion order supplies the guest, recipe, balance and stock. New players get Léa’s order. Nell can cover a gap for cash, fruit or both. Try **Change beer** to take back a trade. Add six bunches to the bowl, adjust the mix and let the beer rest in game time. Compare the two glasses at the bar. Try **Same storm** to change one decision, or **New storm** to take the latest order into another harvest.
+
+**Your next visit.** Keep a second trial with one bunch swapped. Choose **More ruby** or **More dark**. Both trial bottles have rested before the tasting. Open **Jo’s glasses** here after the next real 5 a.m. in this browser’s local time. The two glasses wait for you. Pick a favourite blind and Jo learns which colour to catch on future harvests. A harvest already in progress keeps its original conditions. The orchard has separate saves and never uses up the reunion order, family brewery stock, rehearsal or another morning visit.
+
+**Checks.** Run `node cherry-players.mjs` for the paired strategy comparison. After `npm run standalone`, run `node cherry-phone.test.mjs`, `SMALL=1 FLAT=1 node cherry-phone.test.mjs` and `REUSE=1 node cherry-return.test.mjs`. These are scripted browser tests with synthetic saves.
+
 ## A barrel for next winter · version 54
 
 [Take the case order](https://coolship-cellar.new-charter-3438.chatgpt.site/#next-winter) or choose **Six bottles** at the open house. A returning guest wants six bottles for a reunion. Rémi remembers the bottle that went on the ferry. Anouk remembers the comparison glass from Nell’s tasting. A first visit starts with the regular and a house blend.

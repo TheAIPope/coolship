@@ -1,0 +1,57 @@
+#frost[data-campaign=cherry]{--gap:clamp(7px,1.02dvh,14px);--title:clamp(25px,6.7vw,34px);--butter:#f6d195}
+#frost[data-campaign=cherry] .fe-panel{background:radial-gradient(ellipse at 60% 0,#37423a,#152723 65%,#11221d);border-color:#b59862}
+#frost[data-campaign=cherry] .fe-panel>*{min-width:0}
+#frost[data-campaign=cherry] .fe-panel p{line-height:1.2;text-wrap:balance}
+#frost[data-campaign=cherry] .fe-panel button{padding:9px 6px}
+#frost[data-campaign=cherry] .fe-panel .fe-gold small{color:#513818}
+#frost[data-campaign=cherry] .fe-tags{display:flex;flex-wrap:wrap;max-width:calc(100% - 103px)}
+#frost[data-campaign=cherry] h1{font-size:clamp(25px,7vw,40px)}
+#frost[data-picking] .fr-pad{display:none!important}
+#frost[data-picking] header{z-index:4}
+#frost[data-picking] .fe-tags{z-index:4;align-self:start;margin-top:calc(67px + env(safe-area-inset-top))}
+#frost[data-picking] .ch-mask{position:absolute;inset:0;z-index:2;touch-action:none}
+#frost .ch-mask svg{width:100%;height:100%;pointer-events:none;position:absolute;inset:0;overflow:visible}
+#frost .ch-mask polyline{fill:none;stroke:#ffe5a4;stroke-width:4px;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #20110c)}
+#frost .ch-mask button.ch-hit{border:2px solid transparent;background:transparent;position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px;padding:0;cursor:pointer;touch-action:none}
+#frost .ch-mask button.ch-hit:is(.ch-linked,.ch-intro,:focus-visible){border-color:#fff1b0;box-shadow:0 0 0 2px #3724157a,inset 0 0 10px #ffdc6677,0 0 18px #ffdc6688}
+#frost .ch-mask button.ch-intro:not(.ch-linked){border-style:dashed}
+#frost .ch-mask i{position:absolute;left:50%;bottom:0;transform:translate(-50%,35%);border-radius:20px;min-width:25px;padding:3px;font:700 16px/1 var(--body);color:#261a0e;background:#ffe4a4;box-shadow:0 2px 5px #251605aa;pointer-events:none}
+#frost .ch-mask .ch-wind:not(.ch-linked) i{background:#992c15;color:white}
+#frost .ch-stock,#frost .ch-dots{display:flex;gap:15px;align-items:center;justify-content:center;font:600 17px/1.12 var(--body);color:#ffe8bc}
+#frost .ch-dots{gap:8px;padding-block:7px}
+#frost .ch-bead{display:inline-block;height:21px;width:23px;vertical-align:middle;border-radius:45% 48% 54% 53%;box-shadow:inset 0 -3px 5px #16061488,0 2px 4px #130d0c88;outline:1px solid #ffdfbb6b}
+#frost .ch-stock .ch-bead{margin-right:6px}
+#frost .ch-bead.ch-0{background:radial-gradient(circle at 26% 25%,#fff2db,#ff7244 13%,#c32b18 44%,#5d110e)}
+#frost .ch-bead.ch-1{background:radial-gradient(circle at 26% 25%,#fabdb7,#9a254a 13%,#520f2a 46%,#2c0c18)}
+#frost .ch-bead.ch-2{background:#1c2921}
+#frost .ch-pile.ch-0{background:linear-gradient(170deg,#903821,#4b170c)}
+#frost .ch-pile.ch-1{background:linear-gradient(170deg,#6c1d38,#331222)}
+#frost .ch-tip{font:500 16px/1.15 var(--body);color:#e9e3c7}
+#frost .ch-mark{box-shadow:inset 0 0 0 3px #181b13,inset 0 0 0 4px #ffe6ba}
+@media (max-width:350px),(max-height:435px) and (orientation:landscape){
+ #frost[data-campaign=cherry]{--title:23px;--font:16px;--btn:17px;--small:14px;--gap:5px}
+ #frost[data-campaign=cherry] .fe-panel{padding-block:7px}
+ #frost[data-campaign=cherry] .fe-panel p{line-height:1.08}
+ #frost[data-campaign=cherry] .fe-panel button{min-height:44px;padding:5px 3px}
+ #frost[data-campaign=cherry] header small{letter-spacing:.03em}
+ #frost[data-campaign=cherry] h1{font-size:23px}
+ #frost[data-campaign=cherry] .ch-tip{font-size:14px}
+}
+@media(min-aspect-ratio:6/5) and (min-height:481px){
+ #frost[data-picking] .fe-tags{margin-top:12px}
+}
+#frost .ch-mask .ch-wind i svg{position:static;width:21px;height:19px;display:block;stroke-width:2.1}
+#frost[data-picking] .ch-tip{min-height:54px;display:grid;place-items:center}
+#frost[data-picking] .fr-panel h2{font-size:min(var(--title),6.2vw)}
+#frost[data-picking] header .fe-gold{padding-inline:14px}
+#frost[data-campaign=cherry] .fe-row button small small{margin-top:2px}
+@media(max-width:350px),(max-height:435px) and (orientation:landscape){
+ #frost[data-picking] .ch-tip{min-height:44px}
+}
+#frost[data-picking] .ch-when{display:flex;align-items:center;gap:9px}
+#frost[data-picking] .ch-when small{letter-spacing:.04em;line-height:1.24}
+#frost[data-picking] .ch-when button{white-space:nowrap;font-size:17px;padding-inline:9px}
+@media(max-width:360px),(max-height:414px) and (orientation:landscape){
+ #frost[data-picking] .ch-when small{font-size:12px;letter-spacing:0}
+ #frost[data-picking] .ch-when button{font-size:16px;padding-inline:6px}
+}

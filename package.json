@@ -1,6 +1,6 @@
 {
   "name": "coolship",
-  "version": "0.54.0",
+  "version": "0.55.0",
   "description": "A 3D farmhouse brewery game prototype",
   "scripts": {
     "test": "node --test *.test.js",

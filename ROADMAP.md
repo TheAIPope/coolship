@@ -193,9 +193,15 @@ Walk from Jo’s two casks to the public bar. Serve a regular’s favourite, spl
 
 The taproom, the barn and Jo’s oak now share a three-winter order. Chalk the guest’s name on a cask. Spend the advance on room for both lots or help from Nell. Sell early for heat or pay out of the final balance. An identical recipe can taste different after a different winter. Blend at the taps, serve a conditioned bottle, then leave a one-measure comparison for a real morning. Case money stays separate from farm cash.
 
-### Next playable milestone • The orchard call
+### The orchard call • playable in v55
 
-The proposed next challenge starts with an interruption from Anouk. Wind has knocked a limb off a sour cherry tree. Pick what you can before the rain, then decide how much marked beer you can spare without losing a returning customer’s case. Give Jo a meaningful job. Let a neighbour save part of the crop. Once the beer has rested on fruit, serve the same guest two versions and see which one they would travel for. Make this a physical harvest and stock problem in the connected rooms. Preserve the unfruited order and any real morning waiting on the shelf.
+Anouk’s harvest starts in the rain. Trace chains of cherries on three branches, ask Jo to pick or steady the limb, then see how far the previous reunion order’s cash and beer will stretch. Nell takes fruit, money or both to protect the case. Compare the house beer and the cherry beer, then pick a one-bunch trial. A blind vote at the next local dawn teaches Jo which cherries to catch.
+
+### Next playable milestone • The last crossing
+
+Give the market outcome a life beyond its receipt. A ferry is about to leave. A grower, a café and a visiting blender share one handcart. Pack and brace the actual cases and fruit on the quay. Let Jo walk one delivery over while the player loads another. Paying Nell, filling Anouk’s stall and keeping a case should each change who can help. If someone is short, let the neighbours make a second trip. A direct visit should start with a ready cart and one obvious move.
+
+Make the reward visible across several trips. A new café pours the shared beer and learns its story, then a familiar guest takes the player’s labelled bottle to a family supper across the water. Give players a route to retry the same tide or to follow the bottle. Keep the ferry fictional and the producers on the same side. Preserve the orchard and all existing morning visits independently.
 
 ## What to test next
 

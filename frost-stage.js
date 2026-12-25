@@ -1,3 +1,4 @@
+import {cherryBough} from './cherry-bough.js'
 // First Frost. Raycasts, camera, and walking follow the same geometry
 // on WebGL and the CPU renderer. Nothing runs on an idle phone.
 import * as T from 'three'
@@ -124,10 +125,11 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
   const active=()=>!disposed&&canvas.isConnected&&!canvas.parentElement.inert&&!canvas.inert&&!!g?.live
   const move=()=>moving?.()!==false
   const ask=()=>{if(!disposed&&!request&&g)request=requestAnimationFrame(update)}
-  const room=frostBarn(canvas,real,ask)
+  // A direct orchard visit need not bake three interiors just to pick fruit.
+  let room,bough
 
   function startInside(where){
-    pose={...(where==='taproom'?preset.taproom:preset.cellar)};inside=area(pose);journey=null
+    pose={...(where==='taproom'?preset.taproom:where?preset.cellar:preset.room)};inside=area(pose);journey=null
     ask()
   }
   function cross(){
@@ -175,6 +177,13 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
       Object.assign(origin,openings)
       began=performance.now()
     }
+    if(view.bough)journey=null
+    if(bough&&!view.bough){
+      bough.dispose();bough=null
+      // Restore the CPU backing store even if the camera hasn't moved.
+      room?.invalidate()
+    }
+    if(!view.bough)room??=frostBarn(canvas,real,ask)
     g={...view}
     if(!active())release()
     fit()
@@ -249,6 +258,11 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
         else{canvas.width=width;canvas.height=height}
       }
       refit=false
+    }
+    if(g.bough){
+      bough??=cherryBough(canvas,renderer)
+      if(bough.draw(g.bough,t,move(),w,h))ask()
+      return
     }
     camera.position.set(pose.x,pose.y,pose.z)
     camera.rotation.set(pose.pitch,pose.yaw,0)
@@ -393,7 +407,8 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
     cancelAnimationFrame(request)
     canvas.style.touchAction=oldAction
     pad?.remove()
-    room.dispose()
+    bough?.dispose()
+    room?.dispose()
     if(real){
       renderer.dispose()
       renderer.forceContextLoss()

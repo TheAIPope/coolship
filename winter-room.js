@@ -1,3 +1,4 @@
+import {cherryKey,pairKey,readPair} from './cherry-call.js'
 import {caseKey,trialKey,newCase,stepCase,readCase,guestOrder,ticket,originOf,oak,winter,winters,destination,
   palate,evaluate,rescue,sealTrial,readTrial,tasteTrial,trialGlasses} from './winter-case.js'
 import './winter-room.css'
@@ -161,8 +162,13 @@ export function winterRoom({d,round,sound,toggleSound,play,stage,repaint,shift,b
     const date=overlay==='trial'?'Blind tasting · '+winters[s.game.seed][0]:'Maine · '+view().year+' · '+winters[g.seed][0]
     $('header').innerHTML='<div>'+sm(error||date)+'<h1>'+title+'</h1></div>'+
       round('audio',sound()?'sound':'mute','Toggle sound')+round('exit','close','Leave the brewery')
-    $('.fe-tags').innerHTML=overlay?'':(ready()?b('openTrial',s.choice===null?'Taste now':'Morning pair','','fe-gold'):'')+
+    $('.fe-tags').innerHTML=overlay?'':(ready()?b('openTrial',s.choice===null?'Case pair':'Morning pair','','fe-gold'):'')+
       b('caseReturn','Bar shift')
+    if(!overlay&&there&&['offer','result'].includes(g.phase)){
+      const pair=readPair(raw(pairKey))
+      const msg=pair?.choice===null&&Date.now()>=pair.due?'Jo’s glasses':raw(cherryKey)?'Orchard':'Orchard call'
+      $('.fe-tags').insertAdjacentHTML('beforeend',b('orchardStart',msg,'',g.phase==='result'?'fe-gold':''))
+    }
     const panel=$('.fr-panel')
     const walked=g.phase==='plan'?'Chalked for '+ticket(g).who+' · '+no(g,g.marked):
       g.phase==='taste'?'A winter passes in oak.':g.phase==='deliver'?'The case is ready.':'Your order is saved.'
