@@ -2,6 +2,20 @@
 
 Winter 1900, Pajottenland. Lucie De Smet left one bottle of the beer people walked miles to taste. Her recipe is missing. Can your family bring it back for the winter fair in 1902?
 
+## A seat at supper · version 57
+
+[Join the table](https://coolship-cellar.new-charter-3438.chatgpt.site/#supper-table) or choose **Blend at supper** at the end of the crossing. A visiting family remembers a beer from your cellar. Can you make it through three courses with both households asking for another glass?
+
+**The first minute.** Tap **Pour cherry**, then slide the red glass across the table to its guest. You can also use **Swap glasses**. Serve them together. In the next course tap a beer for one measure in the lit glass or drag it to either glass. Three measures fill it. Tap a glass to select it. The small lights below each glass show the recipe so far. Undo takes back one pour. Swap moves the whole blend.
+
+**One pour to share.** Read both guests’ favourites and the jugs they offer. You have one measure of the beer they both want. The person who gets their favourite brings a jug for dessert. Look ahead to see which one you'll need. A guest's second choice still makes them happy. A full house takes six happy glasses including five favourites. You can replay dessert, change the gift or play another table straight away. The requests rotate across six menus.
+
+**The order that comes back.** Keep either dessert blend, swap one measure and name your bottle. Tap **Taste** after the next local 5 a.m. on this device. The glasses wait if you miss days. Choose by aroma before you see the recipes. Jo brings an extra pour of the beer that set your pick apart to your next dessert. With the same family and harvest you can make the named order again. The button uses real measures from this course. If there's a shortage, the other guest may suggest a variation. A new menu and an older tasting can run side by side.
+
+**What carries over.** A completed supper invitation brings the shipment that started it. Otherwise the last crossing supplies the order, followed by your completed harvest or a fresh table with Léa and Old Chapel №31. The meal and tasting have their own two local saves and use separate tasting stock. The main brewery, earlier appointments and rehearsal are untouched. Return to the pier with the close button and use **Table** or **Taste** to resume.
+
+**Checks.** Run `node supper-players.mjs` and `ZONES=1 node supper-return.test.mjs`. After `npm run standalone`, run `PIER=1 node supper-phone.test.mjs`, `FLAT=1 SMALL=1 PIER=1 node supper-phone.test.mjs` and `REUSE=1 node supper-return.test.mjs`. These scripted visits use synthetic profiles and clocks.
+
 ## The last crossing · version 56
 
 [Catch the ferry](https://coolship-cellar.new-charter-3438.chatgpt.site/#last-crossing) or choose **Last ferry** in the orchard. Six island cafés want to serve the family’s beer. Help Jo get the house case, fruit, cherry beer and supper across the bay on one handcart.

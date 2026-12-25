@@ -8,7 +8,9 @@ A new development thread can start with this brief.
 
 ## A possible next chapter
 
-**A seat at supper** in ROADMAP.md is the next proposal. Make a small interactive supper table where the actual orchard beer, a guest’s favourite cask and a last pour can change what a second family orders.
+**Open cellar weekend** in ROADMAP.md is a proposal for a single walkable challenge. Help a returning guest find the cask behind their favourite. Let Jo carry one of two orders so the family can help another brewer too.
+
+[A seat at supper](https://coolship-cellar.new-charter-3438.chatgpt.site/#supper-table) is playable. Swap the first glasses, share out the last pour and see what arrives for dessert. Keep one recipe, change one measure and taste blind at dawn. A returning family can ask for their usual on the next menu.
 
 [The last crossing](https://coolship-cellar.new-charter-3438.chatgpt.site/#last-crossing) is playable. Try trading fruit versus sharing Nell’s bill, use the relief boat, send a bottle and follow it to supper. Check both a fresh visit and an old order with a sold-out cask.
 
@@ -26,6 +28,7 @@ A new development thread can start with this brief.
 | Real morning and rehearsal | `night-watch.js`, `night-room.js`, `morning.js` and each chapter’s storage keys |
 | Connected Maine rooms | `frost-room.js` handles room changes. `frost-stage.js` handles movement and taps. `frost-barn.js`, `timber-art.js` and `tap-art.js` draw the rooms |
 | Maine gameplay | `frost.js` for cooling, `timber.js` for Jo’s lesson, `tap.js` for service, `winter-case.js` for three-winter orders and `cherry-call.js` for the harvest. `cherry-bough.js` draws the orchard. `crossing.js` handles the ferry, and `quay-art.js` draws the handcart. Their `-room.js` and CSS files drive the interface |
+| Supper | `supper.js` handles the three courses, named order and blind pair. `supper-room.js` and `supper-room.css` handle touch and the interface. `supper-art.js` draws both glasses. |
 | Tests | `*.test.js` for rules, `*-players.mjs` for strategy comparisons, `*.test.mjs` for scripted interactions |
 | Distribution | `public/` contains runtime media. Vite builds `dist/`. `bundle.mjs` produces the standalone HTML and credits |
 
@@ -48,6 +51,8 @@ node tap-players.mjs
 node winter-players.mjs
 node cherry-players.mjs
 node crossing-players.mjs
+node supper-players.mjs
+ZONES=1 node supper-return.test.mjs
 ZONES=1 node crossing-return.test.mjs
 npm run standalone
 ```
@@ -55,6 +60,9 @@ npm run standalone
 For local development use `npm run dev`. The phone interaction scripts use Playwright and expect Chromium at `/usr/bin/chromium` on Linux. Run these after the production build.
 
 ```sh
+PIER=1 node supper-phone.test.mjs
+SMALL=1 FLAT=1 PIER=1 node supper-phone.test.mjs
+REUSE=1 node supper-return.test.mjs
 node crossing-phone.test.mjs
 SMALL=1 FLAT=1 ALL=1 node crossing-phone.test.mjs
 REUSE=1 node crossing-return.test.mjs

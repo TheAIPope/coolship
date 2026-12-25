@@ -1,3 +1,4 @@
+import {supperArt} from './supper-art.js'
 import {quayArt} from './quay-art.js'
 import {cherryBough} from './cherry-bough.js'
 // First Frost. Raycasts, camera, and walking follow the same geometry
@@ -127,7 +128,7 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
   const move=()=>moving?.()!==false
   const ask=()=>{if(!disposed&&!request&&g)request=requestAnimationFrame(update)}
   // A direct orchard visit need not bake three interiors just to pick fruit.
-  let room,bough,quay
+  let room,bough,quay,supper
 
   function startInside(where){
     pose={...(where==='taproom'?preset.taproom:where?preset.cellar:preset.room)};inside=area(pose);journey=null
@@ -178,7 +179,8 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
       Object.assign(origin,openings)
       began=performance.now()
     }
-    if(view.bough||view.quay)journey=null
+    if(view.bough||view.quay||view.supper)journey=null
+    if(supper&&!view.supper){supper.dispose();supper=null;room?.invalidate()}
     if(quay&&!view.quay){
       quay.dispose();quay=null;room?.invalidate()
     }
@@ -187,7 +189,7 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
       // Restore the CPU backing store even if the camera hasn't moved.
       room?.invalidate()
     }
-    if(!view.bough&&!view.quay)room??=frostBarn(canvas,real,ask)
+    if(!view.bough&&!view.quay&&!view.supper)room??=frostBarn(canvas,real,ask)
     g={...view}
     if(!active())release()
     fit()
@@ -262,6 +264,11 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
         else{canvas.width=width;canvas.height=height}
       }
       refit=false
+    }
+    if(g.supper){
+      supper??=supperArt(canvas,renderer)
+      if(supper.draw(g.supper,t,move(),w,h))ask()
+      return
     }
     if(g.quay){
       quay??=quayArt(canvas,renderer)
@@ -417,6 +424,7 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
     cancelAnimationFrame(request)
     canvas.style.touchAction=oldAction
     pad?.remove()
+    supper?.dispose()
     quay?.dispose()
     bough?.dispose()
     room?.dispose()

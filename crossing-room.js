@@ -2,6 +2,7 @@ import {cargo,configs,runKey,letterKey,readRun,readLetter,newRun,step,load as ma
   spaces,turns,options,pending,weight,band,target,summary,lights,seal,invitation,suggest,onward} from './crossing.js'
 import {cherryKey,readCherry} from './cherry-call.js'
 import {quayPoints} from './quay-art.js'
+import {tableKey,toastKey,readToast} from './supper.js'
 import './crossing-room.css'
 
 const raw=k=>{try{return localStorage.getItem(k)}catch{return null}}
@@ -49,7 +50,9 @@ export function crossingRoom({d,round,play,sound,toggleSound,motion,repaint,back
     manual=!motion();level=50;epoch=0
     select(pending(g)[0])
   }
-  function load(){
+  let leftTable=false
+  function load(fromTable=false){
+    if(fromTable)leftTable=true
     open=true;visit=false
     saved=raw(runKey);sent=raw(letterKey)
     base=g=readRun(saved)||newRun(latest())
@@ -210,7 +213,9 @@ export function crossingRoom({d,round,play,sound,toggleSound,motion,repaint,back
     const send=visit?'':s&&!cleanCut(s)?sm(ready()?'An invitation is waiting.':'Bottle sent · Reply at 5 am'):
       carried.includes('case')||carried.includes('ale')?sm('Send a bottle to supper · Reply at 5 am')+row(gift('case'),gift('ale')):''
     return head(title,story)+sm((3-sail.misses)+'/3 steady · '+carried.length+'/4 delivered · $'+sail.cash+' left')+send+
-      (visit&&sail.full?action:row(b('retry',g.strap?'Rewind · $8 back':'Same tide'),action))
+      (visit&&sail.full?row(b('letterBack','Back to cart'),gold('toSupper','Join supper')):
+        row(b('retry',g.strap?'Rewind · $8 back':'Same tide'),action))+
+      (!visit&&sail.full?b('toSupper','Blend at supper ›'):'')
   }
   function letter(){
     const c=manifest(s.game),house=s.gift==='case',beer=house?c.house:c.cherry
@@ -227,12 +232,15 @@ export function crossingRoom({d,round,play,sound,toggleSound,motion,repaint,back
     const mode=d.dataset.mode=overlay||g.phase
     const stale=mode==='stale'
     const heading=mode==='letter'?'Across the water':visit?'The supper boat':'The last crossing'
-    const post=!visit&&!overlay&&ready()?b('letter',s.trip?'Supper':'Letter','q-mail'):''
+    const post=!visit&&!overlay&&ready()?b('letter',s.trip?'Boat':'Letter','q-mail'):''
     const away=visit||mode==='letter'
     $('header').innerHTML='<div>'+sm('Maine · '+port(mode==='letter'?s.game:g))+'<h1>'+heading+'</h1></div>'+
       (post||round('audio',sound()?'sound':'mute','Toggle sound'))+
       round(away?'letterBack':'toOrchard','close',away?'Return to regular crossing':'Back to Anouk’s orchard')
-    $('.fe-tags').innerHTML=windows(g)
+    const seat=!away&&!overlay&&(leftTable||raw(tableKey))&&!(mode==='arrive'&&summary(g).full)
+    const toast=seat&&readToast(raw(toastKey))
+    const tasting=toast&&toast.choice===null&&Date.now()>=toast.due
+    $('.fe-tags').innerHTML=windows(g)+(seat?b('toSupper',tasting?'Taste':'Table','q-seat'):'')
     const panel=$('.fr-panel')
     panel.innerHTML=(error?sm(error):'')+(stale?head('A newer crossing','This cart changed in another tab.')+gold('catchUp','Catch up'):
       mode==='short'?head('Sail without them?','Still on shore · '+nameList(pending(g))+'. A neighbour can come back.')+

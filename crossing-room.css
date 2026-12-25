@@ -4,7 +4,7 @@
 #frost[data-campaign=quay] header{padding-bottom:10px;gap:7px;background:linear-gradient(#13212b,#182d39)}
 #frost[data-campaign=quay] header small{font:600 13px/1.15 var(--body);text-transform:uppercase;letter-spacing:.108em}
 #frost[data-campaign=quay] h1{font-size:clamp(25px,7.4vw,37px);white-space:nowrap}
-#frost[data-campaign=quay] .q-mail{color:#21190b;background:#ffda95;font-size:18px;padding-inline:11px}
+#frost[data-campaign=quay] .q-mail{min-width:46px;color:#21190b;background:#ffda95;font-size:18px;padding-inline:11px}
 #frost[data-campaign=quay] .fe-panel{background:radial-gradient(ellipse at 46% 0,#273e45,#0d1a22);border-color:#d0ad72}
 #frost[data-campaign=quay] .fe-panel>*{min-width:0;max-width:530px}
 #frost[data-campaign=quay] .fe-panel p{line-height:1.18;text-wrap:balance;color:#faedd8}
@@ -58,3 +58,5 @@
  #frost[data-campaign=quay] .fe-tags{margin-top:4px}
  #frost[data-campaign=quay] .fe-panel{padding-left:7px}
 }
+#frost[data-campaign=quay] .fe-tags:has(.q-seat){display:flex;align-items:center;gap:10px;margin-top:1px}
+#frost[data-campaign=quay] .fe-tags .q-seat{min-height:44px;min-width:52px;padding:4px 10px;font-size:16px;pointer-events:auto}
