@@ -25,6 +25,8 @@ Keep the pressure on time, stock, changing tastes and cash tied up in oak. Let n
 | 2027 · Behind the barn door | Nell’s apprentice Jo and two casks from the same brew | Do we serve our family cask straight or keep a sample to teach Jo? |
 | 2027 · The open house | The guest’s favourite blend from Jo’s supper | Should the last bottle cross the bay or open a neighbour’s tasting? |
 | 2027–29 · A barrel for next winter | A guest’s label, two casks and a $24 deposit | What do we sell for heat when the old recipe no longer tastes right? |
+| 2030 · The orchard call | A standing order and the last fruit before a storm | Can we keep six bottles for supper and leave Anouk enough for market? |
+| After the harvest · The last crossing | The two beers and a shared handcart | Can we put the beer on six island menus before the strap money runs out? |
 
 These are fictional chapters with different historical pressures. The 1900 collaboration, 1962 café, two Sundays in 1978, a winter delivery circuit and bottling shift in 1988, a cellar mystery in 1989, three winters of service from 1989 to 1991, three summer drives, the 1997 tour with either the original visitors or Claire’s passengers, the 1998 rescue, a brew from 1999 to 2002, two harvests in 2003–04, the fictional 2009 shared bottle, the graft in 2013–14, the 2015–16 dinners, the 2017–20 handover to Margot, the Maine letters, the 2024 harbour barn, the 2027 ageing cellar and the adjoining taproom are playable. Some generations connecting them remain proposals. For dates, see [the historical notes](REFERENCE.md). A visit to the Brussels museum in 1978, the first joint tour in 1997 and the first HORAL Megablend in 2009 are separate reference points. Avoid jumping to the industry’s low point in the opening winter. Leave dates between playable generations explicit. No existing career, character or barrel gets aged forward on a player’s behalf.
 
@@ -56,6 +58,8 @@ These are fictional chapters with different historical pressures. The 1900 colla
 | A minute per supper | Behind the barn door • playable in v52 | Can Jo and I serve both tables from one lesson? |
 | A minute or a 14-second rush | The open house • playable in v53 | Can a partner and I get every glass out before the boat leaves? |
 | Three winters in a few minutes | A barrel for next winter • playable in v54 | Can I keep the chalk promise and earn a standing order? |
+| A minute or two | The orchard call • playable in v55 | Do I give up fruit or pay Nell to cover the case? |
+| A minute per island | The last crossing • playable in v56 | What should Jo carry if we want it all on one boat? |
 | 15–30 seconds | Pour by eye • after an Ocean win | Can I serve three people in three pours with only the marks on the glass? |
 | A few minutes | Last Call • playable after one fair | How long can I keep a streak when the rush starts? |
 | 10–20 minutes | Save the Farm • Sunday at the inn in v31 | Can we keep our farm and put lambic on the inn’s Sunday menu? |
@@ -197,11 +201,15 @@ The taproom, the barn and Jo’s oak now share a three-winter order. Chalk the g
 
 Anouk’s harvest starts in the rain. Trace chains of cherries on three branches, ask Jo to pick or steady the limb, then see how far the previous reunion order’s cash and beer will stretch. Nell takes fruit, money or both to protect the case. Compare the house beer and the cherry beer, then pick a one-bunch trial. A blind vote at the next local dawn teaches Jo which cherries to catch.
 
-### Next playable milestone • The last crossing
+### The last crossing • playable in v56
 
-Give the market outcome a life beyond its receipt. A ferry is about to leave. A grower, a café and a visiting blender share one handcart. Pack and brace the actual cases and fruit on the quay. Let Jo walk one delivery over while the player loads another. Paying Nell, filling Anouk’s stall and keeping a case should each change who can help. If someone is short, let the neighbours make a second trip. A direct visit should start with a ready cart and one obvious move.
+Pack the handcart on the quay and ask Jo to carry one parcel. The guest, casks, full or short case, remaining cash, market stall and Nell’s help come from the last completed harvest. Steady the load through three swells and light six cafés across the bay. A relief boat can always finish the job. Sending a bottle to supper opens a separate visit from the next local dawn. Take the other bottle to earn the family’s rope.
 
-Make the reward visible across several trips. A new café pours the shared beer and learns its story, then a familiar guest takes the player’s labelled bottle to a family supper across the water. Give players a route to retry the same tide or to follow the bottle. Keep the ferry fictional and the producers on the same side. Preserve the orchard and all existing morning visits independently.
+### Next playable milestone • A seat at supper
+
+Bring the player back to the beer. Slide two unlabelled glasses across a 3D supper table. A guest remembers a particular cask at a family meal. Taste a clue, pour a measure from the surviving casks, slide the glass to the guest and watch who asks for another. Give one guest the last measure now or save it for a second table. Let two households help each other discover a new house blend. Bring back the actual guest, cask and orchard fruit from the crossing. Start a direct visit in one gesture with a ready table.
+
+Aim for a whole short campaign at the table. Let the player name a favourite, change one pour and see whether a guest remembers it the next morning. Connect the existing rooms with one legible invitation, and leave every outstanding tasting and half-packed cart alone. Test a sold cask, a late invitation, two conflicting preferences and a complete run without a real-day wait.
 
 ## What to test next
 

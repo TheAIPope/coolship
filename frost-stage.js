@@ -1,3 +1,4 @@
+import {quayArt} from './quay-art.js'
 import {cherryBough} from './cherry-bough.js'
 // First Frost. Raycasts, camera, and walking follow the same geometry
 // on WebGL and the CPU renderer. Nothing runs on an idle phone.
@@ -126,7 +127,7 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
   const move=()=>moving?.()!==false
   const ask=()=>{if(!disposed&&!request&&g)request=requestAnimationFrame(update)}
   // A direct orchard visit need not bake three interiors just to pick fruit.
-  let room,bough
+  let room,bough,quay
 
   function startInside(where){
     pose={...(where==='taproom'?preset.taproom:where?preset.cellar:preset.room)};inside=area(pose);journey=null
@@ -177,13 +178,16 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
       Object.assign(origin,openings)
       began=performance.now()
     }
-    if(view.bough)journey=null
+    if(view.bough||view.quay)journey=null
+    if(quay&&!view.quay){
+      quay.dispose();quay=null;room?.invalidate()
+    }
     if(bough&&!view.bough){
       bough.dispose();bough=null
       // Restore the CPU backing store even if the camera hasn't moved.
       room?.invalidate()
     }
-    if(!view.bough)room??=frostBarn(canvas,real,ask)
+    if(!view.bough&&!view.quay)room??=frostBarn(canvas,real,ask)
     g={...view}
     if(!active())release()
     fit()
@@ -258,6 +262,12 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
         else{canvas.width=width;canvas.height=height}
       }
       refit=false
+    }
+    if(g.quay){
+      quay??=quayArt(canvas,renderer)
+      const data=g.quay(t,move())
+      if(quay.draw(data,t,move(),w,h)||data.playing)ask()
+      return
     }
     if(g.bough){
       bough??=cherryBough(canvas,renderer)
@@ -407,6 +417,7 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
     cancelAnimationFrame(request)
     canvas.style.touchAction=oldAction
     pad?.remove()
+    quay?.dispose()
     bough?.dispose()
     room?.dispose()
     if(real){

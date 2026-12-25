@@ -1006,7 +1006,7 @@ function entry(){
   if(startMenu.active)startMenu.clear()
   if(s.brewNight&&!story.active&&location.hash==='#coolship'){farmNight();return}
   if(openWalkLink())return
-  const gameMode=({'#orchard-call':'cherries','#next-winter':'winterCase','#open-house':'taproom','#behind-the-barn':'timber','#first-frost':'frost','#across-the-ocean':'ocean','#family-reserve':'reserve','#long-table':'feast','#cherry-trees':'grove','#two-barrels':'twins','#leaking-cask':'rescue','#valley':'valley','#valley-tour':'valley-tour','#rosas':'rosas','#lost-blend':'lost','#bottling-night':'bottling','#bottle-run':'run','#quiet-years':'quiet','#changing-bar':'bar','#pass-it-on':'pass','#last-rack':'rack','#many-hands':'hands','#saturday-rush':'rush','#harvest-before-rain':'rain','#open-doors':'doors','#save-the-farm':'lease','#games':'modes','#brussels':'tour','#last-call':'last'})[location.hash]
+  const gameMode=({'#last-crossing':'crossing','#orchard-call':'cherries','#next-winter':'winterCase','#open-house':'taproom','#behind-the-barn':'timber','#first-frost':'frost','#across-the-ocean':'ocean','#family-reserve':'reserve','#long-table':'feast','#cherry-trees':'grove','#two-barrels':'twins','#leaking-cask':'rescue','#valley':'valley','#valley-tour':'valley-tour','#rosas':'rosas','#lost-blend':'lost','#bottling-night':'bottling','#bottle-run':'run','#quiet-years':'quiet','#changing-bar':'bar','#pass-it-on':'pass','#last-rack':'rack','#many-hands':'hands','#saturday-rush':'rush','#harvest-before-rain':'rain','#open-doors':'doors','#save-the-farm':'lease','#games':'modes','#brussels':'tour','#last-call':'last'})[location.hash]
   if(gameMode){
     if(day.active)day.leave()
     if(document.body.classList.contains('watching'))$('#skip').click()
@@ -1018,6 +1018,7 @@ function entry(){
       if(trip)doors.open(()=>{location.hash='#valley'},trip)
       else location.hash='#valley'
     }
+    else if(gameMode==='crossing'){close();frost.open(()=>{location.hash='#across-the-ocean'},false,'quay')}
     else if(gameMode==='cherries'){close();frost.open(()=>{location.hash='#across-the-ocean'},false,'orchard')}
     else if(gameMode==='winterCase'){close();frost.open(()=>{location.hash='#across-the-ocean'},'taproom',true)}
     else if(gameMode==='frost'||gameMode==='timber'||gameMode==='taproom'){close();frost.open(()=>{location.hash='#across-the-ocean'},gameMode==='taproom'?'taproom':gameMode==='timber')}

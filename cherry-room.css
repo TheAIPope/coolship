@@ -55,3 +55,6 @@
  #frost[data-picking] .ch-when small{font-size:12px;letter-spacing:0}
  #frost[data-picking] .ch-when button{font-size:16px;padding-inline:6px}
 }
+
+#frost[data-picking] .ch-tip.ch-ferry{display:flex;gap:18px;justify-content:center;align-items:center}
+#frost[data-picking] .ch-ferry button{min-height:44px;font:600 var(--small) var(--body);padding:5px 12px}

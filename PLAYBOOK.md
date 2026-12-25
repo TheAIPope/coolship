@@ -2,6 +2,18 @@
 
 Winter 1900, Pajottenland. Lucie De Smet left one bottle of the beer people walked miles to taste. Her recipe is missing. Can your family bring it back for the winter fair in 1902?
 
+## The last crossing · version 56
+
+[Catch the ferry](https://coolship-cellar.new-charter-3438.chatgpt.site/#last-crossing) or choose **Last ferry** in the orchard. Six island cafés want to serve the family’s beer. Help Jo get the house case, fruit, cherry beer and supper across the bay on one handcart.
+
+**First minute.** Tap the gold row to load the case, then **Give to Jo** to send the fruit ahead. Fit the square of cherry beer at the lower right and supper to its left. **Cast off** and tap **Brake** when the pin reaches gold on each swell. For a slower crossing, choose **Steady by hand**. Touch the gold or move the pin with the arrows, then brake. On the next island the ropes move. Tap a parcel to lift it, turn it or swap it with Jo. **Hint** shows a move.
+
+**What makes the crossing different?** The most recent completed harvest supplies your guest, bottles and budget. A short case is lighter. A short market stall needs a third rope. Paying Nell at least part of her bill keeps her on the pier to catch a second slip. Balance the load or spend $8 for a wider safe band. Straps carry through a relief trip. Rewinding the same tide refunds them. Continuing to the next island carries the cost forward. A different harvest takes effect on your next departure. The first order is ready even if you have never picked cherries.
+
+**Leave a bottle for supper.** Each full delivery lights another café. Take the relief boat for anything left behind. Send a house or cherry bottle from the delivery and keep playing. From the next real 5 a.m. in this browser’s local time, open **Letter** on the pier. The family will ask for the other beer. Finish that visit to earn a longer rope for future crossings. Your parked cart waits. So does the invitation if you miss a day. The crossing has its own two saves. No beer, money or tasting is taken from another chapter.
+
+**Checks.** Run `node crossing-players.mjs` and `ZONES=1 node crossing-return.test.mjs`. After `npm run standalone`, use `node crossing-phone.test.mjs`, `FLAT=1 SMALL=1 ALL=1 node crossing-phone.test.mjs` and `REUSE=1 node crossing-return.test.mjs`. These simulations and browser replays use synthetic saves.
+
 ## The orchard call · version 55
 
 [Pick cherries with Jo](https://coolship-cellar.new-charter-3438.chatgpt.site/#orchard-call) or choose **Orchard call** at the start or end of a reunion order. Anouk needs help before the storm takes the crop. Can you fill her stall, keep a customer’s six bottles and make a cherry beer they’ll come back for?

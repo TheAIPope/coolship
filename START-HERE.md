@@ -8,7 +8,9 @@ A new development thread can start with this brief.
 
 ## A possible next chapter
 
-**The last crossing** in ROADMAP.md is a proposal for a cooperative ferry loading game. Take the orchard’s market result and regular’s case to the quay. Let growers and neighbours help each other.
+**A seat at supper** in ROADMAP.md is the next proposal. Make a small interactive supper table where the actual orchard beer, a guest’s favourite cask and a last pour can change what a second family orders.
+
+[The last crossing](https://coolship-cellar.new-charter-3438.chatgpt.site/#last-crossing) is playable. Try trading fruit versus sharing Nell’s bill, use the relief boat, send a bottle and follow it to supper. Check both a fresh visit and an old order with a sold-out cask.
 
 [The orchard call](https://coolship-cellar.new-charter-3438.chatgpt.site/#orchard-call) links the three-winter order, Anouk’s cherries and a new blind visit. Check the quick opening swipe, one sold-out cask and a harvest where splitting a bill saves the stall. Leave a one-bunch change and return to teach Jo your preference. Keep the reunion order and its own 5 a.m. appointment intact.
 
@@ -23,7 +25,7 @@ A new development thread can start with this brief.
 | Original 3D brewery and performance | `scene.js`, `long-cellar.js`, `graphics.js` |
 | Real morning and rehearsal | `night-watch.js`, `night-room.js`, `morning.js` and each chapter’s storage keys |
 | Connected Maine rooms | `frost-room.js` handles room changes. `frost-stage.js` handles movement and taps. `frost-barn.js`, `timber-art.js` and `tap-art.js` draw the rooms |
-| Maine gameplay | `frost.js` for cooling, `timber.js` for Jo’s lesson, `tap.js` for service, `winter-case.js` for three-winter orders and `cherry-call.js` for the harvest. `cherry-bough.js` draws the orchard. Their `-room.js` and CSS files drive the interface |
+| Maine gameplay | `frost.js` for cooling, `timber.js` for Jo’s lesson, `tap.js` for service, `winter-case.js` for three-winter orders and `cherry-call.js` for the harvest. `cherry-bough.js` draws the orchard. `crossing.js` handles the ferry, and `quay-art.js` draws the handcart. Their `-room.js` and CSS files drive the interface |
 | Tests | `*.test.js` for rules, `*-players.mjs` for strategy comparisons, `*.test.mjs` for scripted interactions |
 | Distribution | `public/` contains runtime media. Vite builds `dist/`. `bundle.mjs` produces the standalone HTML and credits |
 
@@ -45,12 +47,17 @@ node --test --test-isolation=none *.test.js
 node tap-players.mjs
 node winter-players.mjs
 node cherry-players.mjs
+node crossing-players.mjs
+ZONES=1 node crossing-return.test.mjs
 npm run standalone
 ```
 
 For local development use `npm run dev`. The phone interaction scripts use Playwright and expect Chromium at `/usr/bin/chromium` on Linux. Run these after the production build.
 
 ```sh
+node crossing-phone.test.mjs
+SMALL=1 FLAT=1 ALL=1 node crossing-phone.test.mjs
+REUSE=1 node crossing-return.test.mjs
 node cherry-phone.test.mjs
 SMALL=1 FLAT=1 node cherry-phone.test.mjs
 REUSE=1 node cherry-return.test.mjs

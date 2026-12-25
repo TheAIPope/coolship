@@ -1,3 +1,5 @@
+import {crossingRoom} from './crossing-room.js'
+import {runKey,letterKey} from './crossing.js'
 import {cherryRoom} from './cherry-room.js'
 import {cherryKey,pairKey,readPair} from './cherry-call.js'
 import {caseKey,trialKey,readTrial} from './winter-case.js'
@@ -171,17 +173,18 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     }})
   const orchard=cherryRoom({d,play,round,sound,toggleSound,stage:()=>stage,repaint:paint,
     back:()=>switchCampaign(false)})
+  const quay=crossingRoom({d,round,play,sound,toggleSound,motion,repaint:paint,back:()=>switchCampaign(true)})
   function switchCampaign(fruit){
     clearTimeout(timer);cellar.cancel()
-    order.close();orchard.close()
-    const dest=fruit?orchard.load():order.load()
+    order.close();orchard.close();quay.close()
+    const dest=fruit==='quay'?quay.load():fruit?orchard.load():order.load()
     inside=dest==='taproom'?dest:dest==='cellar'
     d.dataset.inside=String(inside)
-    try{history.replaceState(history.state,'',fruit?'#orchard-call':'#next-winter')}catch{}
+    try{history.replaceState(history.state,'',fruit==='quay'?'#last-crossing':fruit?'#orchard-call':'#next-winter')}catch{}
     stage.startInside(inside)
     paint()
   }
-  const tending=()=>order.active||orchard.active
+  const tending=()=>order.active||orchard.active||quay.active
   function orderStart(){
     pub.freeze();cellar.cancel()
     try{history.replaceState(history.state,'','#next-winter')}catch{}
@@ -266,6 +269,11 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     clearTimeout(timer)
     if(!d.open)return
     const now=Date.now()
+    if(quay.active){
+      if(quay.due>now)timer=setTimeout(refresh,quay.due-now+30)
+      quay.paint(frame=>stage.draw({quay:frame,live:false,left:true,right:true}))
+      return
+    }
     if(orchard.active){
       if(orchard.due>now)timer=setTimeout(refresh,orchard.due-now+30)
       orchard.paint(inside,(caseOrder,bough,live)=>stage.draw({...sceneView(g),lesson:cellar.view(),pub:pub.view(),
@@ -310,6 +318,8 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
   }
   function action(a){
     if(!d.open)return
+    if(quay.active)return quay.action(a)
+    if(orchard.active&&a==='toQuay')return switchCampaign('quay')
     if(orchard.active)return orchard.action(a,inside)
     if(order.active&&a==='orchardStart')return switchCampaign(true)
     if(order.active)return order.action(a,inside)
@@ -395,7 +405,7 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     }})
     if(campaign){
       raw=read(frostKey);g=readFrost(raw)||newFrost(source());cellar.load();pub.load()
-      const dest=campaign==='orchard'?orchard.load():order.load()
+      const dest=campaign==='quay'?quay.load():campaign==='orchard'?orchard.load():order.load()
       inside=dest==='taproom'?dest:dest==='cellar'
       d.dataset.inside=String(inside)
     }
@@ -406,7 +416,7 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
   function leave(notify=true){
     if(!d.open)return
     clearTimeout(timer)
-    orchard.close();order.close();pub.close();cellar.cancel();d.close();stage?.dispose();stage=press=null;d.replaceChildren()
+    quay.close();orchard.close();order.close();pub.close();cellar.cancel();d.close();stage?.dispose();stage=press=null;d.replaceChildren()
     document.body.classList.remove('tending-night')
     if(notify)done()
   }
@@ -421,7 +431,7 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     // A tap just after a coalesced swipe can have a down/up pair but
     // no synthetic click. Accept the lift only on the original control.
     // Clearing press also suppresses a trailing compatibility click.
-    if(orchard.active&&e.pointerType==='touch'&&press&&e.isPrimary){
+    if((orchard.active||quay.active)&&e.pointerType==='touch'&&press&&e.isPrimary){
       const control=press
       press=null
       if(!control.disabled&&control.contains(document.elementFromPoint(e.clientX,e.clientY)))action(control.dataset.frost)
@@ -442,12 +452,12 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     if(!el||el.disabled||e.detail&&press!==el)return
     press=null;action(el.dataset.frost)
   })
-  d.addEventListener('cancel',e=>{e.preventDefault();if(orchard.active){action(d.dataset.mode==='cherryPair'?'fruitBack':'leaveFruit');return}if(order.active){action(['trial','variant'].includes(d.dataset.mode)?'caseBack':'caseReturn');return}if(atBar()){pub.action('pubDoor');return}if(inside){if(cellar.blocked)action(d.dataset.mode==='stale'?'catchup':'back');else action('barn')}else if(overlay)action(overlay==='stale'?'reload':'cancel');else leave()})
+  d.addEventListener('cancel',e=>{e.preventDefault();if(quay.active){quay.cancel();return}if(orchard.active){action(d.dataset.mode==='cherryPair'?'fruitBack':'leaveFruit');return}if(order.active){action(['trial','variant'].includes(d.dataset.mode)?'caseBack':'caseReturn');return}if(atBar()){pub.action('pubDoor');return}if(inside){if(cellar.blocked)action(d.dataset.mode==='stale'?'catchup':'back');else action('barn')}else if(overlay)action(overlay==='stale'?'reload':'cancel');else leave()})
   window.addEventListener('pageshow',refresh)
   window.addEventListener('pagehide',()=>{if(!tending()&&atBar()&&d.open)pub.freeze()})
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();else if(!tending()&&atBar()&&d.open)pub.freeze();else if(inside)cellar.cancel()})
   window.addEventListener('storage',e=>{
-    if(!e.key||[cherryKey,pairKey,caseKey,trialKey,tapKey,tapDawnKey,timberKey,timberDawnKey,frostKey,frostDawnKey,oceanKey,oceanDawnKey,'coolship-family-reserve-1','coolship-reserve-dawn-1'].includes(e.key))refresh()
+    if(!e.key||[runKey,letterKey,cherryKey,pairKey,caseKey,trialKey,tapKey,tapDawnKey,timberKey,timberDawnKey,frostKey,frostDawnKey,oceanKey,oceanDawnKey,'coolship-family-reserve-1','coolship-reserve-dawn-1'].includes(e.key))refresh()
   })
   return {open,leave,get active(){return d.open}}
 }

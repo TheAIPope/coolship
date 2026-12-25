@@ -261,6 +261,13 @@ export function cherryRoom({d,play,round,sound,toggleSound,stage,repaint,back}){
     panel.innerHTML=mode==='fruitStale'?head('The harvest changed','Pick up where the other tab left off.')+gold('fruitSync','Catch up'):
       mode==='cherryPair'?tastePair(s):mode==='fruitWalk'?head(walked)+gold('fruitWalk','Go to the '+dest):
       mode==='pick'?picking(g,path,note):panels[mode](g,s)
+    if(mode==='pick'&&firstPull(g)&&!path.length){
+      const tip=panel.querySelector('.ch-tip')
+      tip.innerHTML='<span>Lift to pick</span>'+b('toQuay','Last ferry ›')
+      tip.classList.add('ch-ferry')
+    }else if(mode==='result'){
+      $('.fe-tags').insertAdjacentHTML('beforeend',gold('toQuay','Last ferry ›'))
+    }
     if(error)panel.insertAdjacentHTML('afterbegin',sm(error))
     draw(art(),tree?limb():null,!tree&&(!overlay||overlay==='cherryPair'))
     d.scrollTop=0

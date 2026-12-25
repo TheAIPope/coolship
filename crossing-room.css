@@ -1,0 +1,60 @@
+#frost[data-campaign=quay]{--title:clamp(25px,7vw,33px);--gap:clamp(7px,1.05dvh,12px);--font:clamp(17px,4.5vw,22px);--button:clamp(17px,4.95vw,23px)}
+#frost[data-campaign=quay] .fe-layout{background:#122026}
+#frost[data-campaign=quay] .fr-pad{display:none!important}
+#frost[data-campaign=quay] header{padding-bottom:10px;gap:7px;background:linear-gradient(#13212b,#182d39)}
+#frost[data-campaign=quay] header small{font:600 13px/1.15 var(--body);text-transform:uppercase;letter-spacing:.108em}
+#frost[data-campaign=quay] h1{font-size:clamp(25px,7.4vw,37px);white-space:nowrap}
+#frost[data-campaign=quay] .q-mail{color:#21190b;background:#ffda95;font-size:18px;padding-inline:11px}
+#frost[data-campaign=quay] .fe-panel{background:radial-gradient(ellipse at 46% 0,#273e45,#0d1a22);border-color:#d0ad72}
+#frost[data-campaign=quay] .fe-panel>*{min-width:0;max-width:530px}
+#frost[data-campaign=quay] .fe-panel p{line-height:1.18;text-wrap:balance;color:#faedd8}
+#frost[data-campaign=quay] .fe-panel button{font:600 var(--button)/1.07 var(--serif);padding:6px 4px;min-height:48px}
+#frost[data-campaign=quay] .fe-panel button:active:not(:disabled){filter:brightness(1.25)}
+#frost[data-campaign=quay] .fe-row{gap:6px}
+#frost[data-campaign=quay] .fe-tags{justify-self:center;align-self:start;margin:9px 0 0;max-width:100%;pointer-events:none}
+#frost[data-campaign=quay] .fe-tags .q-lights{display:flex;gap:8px;padding:5px 12px;border-radius:22px;background:#15212be0}
+#frost .q-lights i{position:relative;width:12px;height:15px;background:linear-gradient(90deg,transparent 45%,#4e4137 45% 55%,transparent 55%),linear-gradient(transparent 44%,#4e4137 45% 55%,transparent 55%),#384852;border:1px solid #e9c98a88;border-radius:6px 6px 1px 1px}
+#frost .q-lights .on{background-color:#ffe0a4;box-shadow:0 0 9px #ffbd3f}
+#frost .q-lights .current{outline:1px solid #ffe3aa;outline-offset:2px}
+#frost .q-board{position:absolute;inset:0;touch-action:none;pointer-events:none}
+#frost .q-board button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid #fae2bf48;background:#2c20131c;border-radius:4px;min-height:44px;touch-action:none;cursor:pointer}
+#frost .q-board .q-loaded{background:transparent;border-color:transparent}
+#frost .q-board .q-legal{border-color:#ffedc48c;background:#f6cd8b19}
+#frost .q-board .q-current{border:2px solid #c9f9ea}
+#frost .q-board .q-ghost{border:2px dashed #fff2ad;background:#ffc75155;box-shadow:inset 0 0 18px #ffbf5880,0 0 9px #ffc95770}
+#frost .q-board i{width:12px;height:12px;border:1px solid #7a4e22;background:#ffeda9;transform:rotate(45deg);box-shadow:0 0 7px #fff5c1}
+#frost .q-piece{touch-action:none;cursor:grab;--tile:#f3bf62}
+#frost .q-piece.q-fruit{--tile:#dd6865}
+#frost .q-piece.q-ale{--tile:#9ac9b7}
+#frost .q-piece.q-basket{--tile:#dfad77}
+#frost .q-form{width:42px;height:31px;display:block;position:relative;margin:auto}
+#frost .q-form i{position:absolute;border-radius:2px;width:9px;height:9px;transform:translate(-50%,-50%);background:var(--tile);box-shadow:inset 0 1px 0 #fff7,0 1px 2px #190e0a9c}
+#frost[data-campaign=quay] .q-piece small{font-weight:600;font-size:clamp(15px,4.1vw,18px)}
+#frost .q-piece.packed{color:#cdecd9;background:#1b3936;border-color:#779886}
+#frost .q-piece.chosen{border-color:#ffe6a6;background:#77462070;box-shadow:inset 0 0 0 2px #ffd090,0 0 8px #ffcd6a44;color:#ffe3a3}
+#frost .q-track{height:47px;padding:8px 11px;margin-block:3px}
+#frost .q-track.steering{touch-action:none;cursor:crosshair}
+#frost .q-track div{border-radius:4px;position:relative;height:100%;background:repeating-linear-gradient(90deg,#fbdfae33 0px 1px,transparent 1px 5%),#060f14;border:1px solid #e4c18a77}
+#frost .q-track i{position:absolute;inset-block:0;background:linear-gradient(#ffe4a5,#c68c4a);box-shadow:0 0 9px #ffbb4566}
+#frost .q-track span{position:absolute;top:50%;transform:translate(-50%,-50%);background:white;height:46px;width:6px;border-radius:2px;box-shadow:0 0 0 2px #202931,0 0 7px #ffffff70}
+@media(max-aspect-ratio:1.1999){
+ #frost[data-campaign=quay] .fe-layout{grid-template-rows:auto minmax(200px,1fr) auto;grid-template-areas:'hd' 'main' 'panel'}
+ #frost[data-campaign=quay] header{grid-area:hd}
+}
+@media(max-height:660px),(max-width:360px){
+ #frost[data-campaign=quay]{--gap:5px;--font:16px;--small:14px;--title:23px;--button:17px}
+ #frost[data-campaign=quay] .fe-panel{padding-block:6px max(7px,env(safe-area-inset-bottom))}
+ #frost[data-campaign=quay] .fe-panel button{min-height:44px;padding:4px 2px}
+ #frost[data-campaign=quay] .fe-panel p{line-height:1.1}
+ #frost[data-campaign=quay] h1{font-size:23px}
+ #frost[data-campaign=quay] header small{font-size:12px;letter-spacing:.06em}
+ #frost[data-campaign=quay] .q-mail{font-size:16px;padding-inline:5px}
+ #frost[data-campaign=quay] .fe-row{gap:4px}
+ #frost[data-campaign=quay] h2+p{margin-top:3px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #frost[data-campaign=quay] .fe-layout{grid-template-areas:'hd panel' 'main panel';grid-template-rows:auto minmax(0,1fr)}
+ #frost[data-campaign=quay] header{grid-area:hd;padding-block:5px}
+ #frost[data-campaign=quay] .fe-tags{margin-top:4px}
+ #frost[data-campaign=quay] .fe-panel{padding-left:7px}
+}

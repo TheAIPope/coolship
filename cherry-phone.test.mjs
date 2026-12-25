@@ -31,6 +31,10 @@ async function shot(name,mode,rotate=false){
  await d.waitFor()
  const snapshot=async label=>{
    await tick(200)
+   // Touch release uses the browser's real clock even while the game clock
+   // is paused. Measure after the pressed control returns to full size.
+   for(let i=0;i<10&&await d.locator('button:active').count();i++)
+     await new Promise(resolve=>setTimeout(resolve,35))
    const problems=await d.evaluate(el=>{
      const issues=[]
      if(el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+2)issues.push('dialog '+el.scrollHeight+'/'+el.clientHeight)

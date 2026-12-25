@@ -10,7 +10,11 @@ Coolship is a mobile-first 3D brewery game built with Three.js. Walk the cellar,
 
 [![The Open House in Maine. Léa asks for a taste of the blend from supper.](docs/open-house.jpg)](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house)
 
-## Try version 55 · The orchard call
+## Try version 56 · The last crossing
+
+[Head to the pier](https://coolship-cellar.new-charter-3438.chatgpt.site/#last-crossing). Tap the gold row, give Jo the fruit and fit the last two parcels around the ropes. Cast off and brake in the gold through three swells. Six island cafés are waiting. Send a bottle to supper and look for a letter on the pier after 5 a.m. local time.
+
+### The orchard call
 
 [Save Anouk’s cherries](https://coolship-cellar.new-charter-3438.chatgpt.site/#orchard-call). Swipe through the three red bunches, then give Jo a job. A café needs six bottles and the market stall needs twelve bunches. Which can you spare, cash or fruit?
 
@@ -42,6 +46,7 @@ Open [localhost on port 3000](http://localhost:3000). Vite also prints a network
 ```sh
 node --test --test-isolation=none *.test.js
 node cherry-players.mjs
+node crossing-players.mjs
 npm run standalone
 ```
 
