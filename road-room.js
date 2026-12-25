@@ -4,6 +4,7 @@ import {pourStage} from './pour-stage.js'
 import {portrait} from './medallion.js'
 import {nextDawn} from './night-watch.js'
 import {weekendKey,keyRing,readKeys,readWeekend,litCount} from './weekend.js'
+import {joCaption} from './jo.js'
 import './road.css'
 
 function weekendCaption(){
@@ -110,7 +111,7 @@ export function roadRoom({icon,play,sound,svg,toggleSound,moving,stopWalk,choose
   // labels current without tearing down buttons under a returning thumb.
   function wakeTags(){
     if(!d.open||screen!=='modes')return
-    for(const [id,resume] of [['weekend',weekendCaption],['grove',resumeGrove],['twins',resumeTwins]]){
+    for(const [id,resume] of [['jo',joCaption],['weekend',weekendCaption],['grove',resumeGrove],['twins',resumeTwins]]){
       find('[data-road="'+id+'"] small').textContent=resume()
     }
     clearTimeout(tagTimer)
@@ -123,6 +124,7 @@ export function roadRoom({icon,play,sound,svg,toggleSound,moving,stopWalk,choose
     const pick=(id,pic,name,caption)=>btn(id,icon(pic)+'<span>'+name+small(caption)+'</span>','rd-mode')
     const pass=resumePass?.(),bar=resumeBar?.(),quiet=resumeQuiet?.(),compact=pass||bar||quiet
     screenFor('modes',head('Game modes','Coolship')+'<div class="rd-menu">'+
+      pick('jo','blend','Jo’s First Winter',joCaption())+
       pick('weekend','key','Open Cellar Weekend',weekendCaption())+
       pick('run','map','The Bottle Run',resumeRun())+
       pick('grove','cherry','The Cherry Trees',resumeGrove())+

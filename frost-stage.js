@@ -24,6 +24,7 @@ const preset={
   b:{x:-1.25,y:1.52,z:6.95,yaw:Math.PI,pitch:-.19},
   aFill:{x:1.25,y:1.03,z:7.99,yaw:Math.PI,pitch:-.30},
   bFill:{x:-1.25,y:1.03,z:7.99,yaw:Math.PI,pitch:-.30},
+  joBench:{x:-7.13,y:1.59,z:6.6,yaw:Math.PI/2,pitch:-.13},
   taproom:{x:-5.29,y:1.67,z:6.6,yaw:Math.PI/2,pitch:-.16},
   case:{x:-5.86,y:1.94,z:6.6,yaw:Math.PI/2,pitch:-.307}
 }
@@ -100,6 +101,9 @@ const boxes=[
   ...[5.268,7.932].map(z=>['pubDoor',[pubLine-.308,1.08,z-.11],[pubLine+.308,1.7,z+.11]]),
   ['pubDoor',[pubLine-.28,2.8,5.56],[pubLine+.28,3.42,7.64]],
   ['ferryDoor',[-7.7,0,2.115],[-5.46,3.016,2.51]],
+  ['joL',[-8.42,1.13,6.95],[-8.1,1.95,7.32]],
+  ['joR',[-8.42,1.13,5.88],[-8.1,1.95,6.25]],
+  ['joT',[-8.26,1.13,6.41],[-7.9,1.8,6.79]],
   ['family',[-8.42,1.11,6.77],[-8.1,1.986,7.425]],
   ['lantern',[-8.42,1.11,5.775],[-8.1,1.986,6.43]],
   ['case',[-8.855,1.145,6.23],[-8.288,1.70,6.97]],
@@ -304,6 +308,8 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
     let id=background(inside),nearest=Infinity
     const p=new T.Vector3()
     for(const [target,box,zone] of boxes){
+      if(target.startsWith('jo')&&!g.weekend?.jo?.bench)continue
+      if(g.weekend?.jo?.bench&&['family','lantern','guest0','guest1','guest2'].includes(target))continue
       if(target==='case'&&!g.caseOrder?.bottled)continue
       // A tap through the doorway moves to the other room. A tap on
       // the solid wall must never operate anything on its far side.

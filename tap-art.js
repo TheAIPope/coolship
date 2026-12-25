@@ -1,5 +1,6 @@
 // The public room. Work in bar coordinates, then turn all geometry into the
 // west wing. A single view drives both renderers, including the chalk slips.
+import {joLabel} from './jo-art.js'
 import {weekendClue,weekendTickets} from './weekend-art.js'
 const {PI,sin,cos,min,max}=Math,tau=2*PI
 export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindle,art,
@@ -267,7 +268,20 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
   for(let i=0;i<3;i++)tastingGlass(i===1?.277:(i-1)*.97,1.146,i===1?-.096:-.122,i)
   tastingGlass(0,1.146,-.122,-1)
   // The measuring glass sits on a brass coaster separate from every order.
+  const dashes=flat.length
   for(let i=0;i<5;i++)block(.117,1.232+i*.053,-.094,.033,.006,.01,edge)
+  const benchBits=flat.slice(dashes)
+  // Jo's glass carries the graduations as it lifts off the coaster. Put
+  // aside the old fixed marks during her trial.
+  let aside=false
+  function clearBench(hide){
+    if(aside===hide)return
+    aside=hide
+    for(const f of benchBits){
+      for(let j=0;j<4;j++)f.pos.setY(f.index+j,hide?1.091:f.pts[j][1])
+      f.pos.needsUpdate=true
+    }
+  }
   // A vented six-pack sits between the two source bottles. Set it back
   // from the rail so the guest can still taste from the same little glass.
   // Use the existing oak, glass and metal batches, keeping these faces last.
@@ -311,7 +325,7 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
       }
       c.strokeStyle=g.served?'#86b799':g.active?'#e5ac57':'#554e42';c.lineWidth=3
       c.strokeRect(7,7,w-14,h-14)
-      if(service&&i===1&&service.round!==1){
+      if(service&&i===1&&service.round!==1&&!service.jo){
         weekendClue(c,service)
       }else if(!g.name){
         label(c,String(i+1).padStart(2,'0'),w/2,85,247,'500 78px Caveat, cursive','#b6a07c')
@@ -326,6 +340,9 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
       fill(c,0,0,192,224,grad(c,0,0,192,0,'#ac8250','#fceacf','#e8cb92','#b08b62'))
       const ink=i?'#5d2718':'#273833'
       c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(8,8,176,208)
+      if(service?.jo){
+        joLabel(c,service.jo,i,service.numbers[service.target]);refresh(t);continue
+      }
       if(service?.round){
         const left=i?service.gift:'Young'
         label(c,left.toUpperCase(),96,66,165,'bold 35px Georgia',ink)
@@ -389,6 +406,16 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
     }
     return true
   }
+  function clearMagnum(i){
+    const bottle=bottles[i]
+    if(bottle.tilt===-2)return false
+    for(const {f} of [...bottle.body,...bottle.stream]){
+      for(let j=0;j<4;j++)f.pos.setY(f.index+j,1.091)
+      f.pos.needsUpdate=true
+    }
+    bottle.tilt=bottle.level=-2
+    return true
+  }
   let key
   function caseView(o){
     if(o.phase==='cherryTaste'||o.phase==='cherryDawn'){
@@ -416,16 +443,28 @@ export function publicRoom({real,flat,put,front,top,side,block,turn,shade,spindl
   }
   function update(view,refresh,force,o,w){
     const v=w?weekendTickets(w):o?caseView(o):view||{name:'Old Chapel',number:31,other:48}
+    const jo=w?.jo,custom=real&&jo?.bench
+    if(real)clearBench(!!custom)
+    if(jo){
+      const early=jo.phase==='keys'||jo.phase==='find'
+      v.guests=[{name:w.guest||w.who,recipe:w.order,active:true},
+        {name:'Jo',recipe:early?'Three winters':jo.win?'On the menu':jo.sample,active:true},
+        {name:jo.right,recipe:jo.right==='Nell'?'Dry':'Round'}]
+      if(jo.bench){
+        v.tray=[Number(jo.fraction>.48)]
+        v.level=jo.tasted?.47:.74
+      }
+    }
     const token=JSON.stringify([v.number,v.other,v.name,v.second,v.blend,v.guests,o?.year,o?.numbers,o?.names,o?.phase==='cherryTaste'?[o.blend,o.reserved]:null,w?.marks?.[w.target],w?.gift])
     let changed=token!==key||force
     if(changed){key=token;writeTickets(v,refresh,o,w)}
-    for(let i=0;i<2;i++)if(tip(v,i))changed=true
+    for(let i=0;i<2;i++)if(custom?clearMagnum(i):tip(v,i))changed=true
     for(const {liquid,walls,base,index,old} of glasses){
       const guest=v.guests?.[index],served=guest?.served||guest?.sample
-      const live=index<0&&(v.pour!=null||v.tray?.length)
+      const live=!custom&&index<0&&(v.pour!=null||v.tray?.length)
       const type=live?(v.pour??v.tray[0]):guest?.beer??Number(!!guest?.recipe?.includes(v.second||'Lantern'))
       const amount=live?levelOf(v):served?min(1,(guest.size||80)/100):0
-      const present=index<0||!!served
+      const present=!custom&&(index<0||!!served)
       if(old.present!==present){
         for(const {f,Y} of walls){
           for(let j=0;j<4;j++){

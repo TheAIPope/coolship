@@ -371,7 +371,9 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
   let key,levels=[],lastOrder,writing=-Infinity,step=1,animating=false
   const pours=[0,1].map(()=>({start:-Infinity,from:0,level:0,to:0}))
   function update(v,refresh,redraw,o,time,motion,w){
-    const labelKey=JSON.stringify(w?[w.numbers,w.names,w.marks,w.notes,w.sold]:o||[v.number,v.second,v.name,v.mark,v.signed,v.served,v.shares,v.held,v.recipe])
+    // A new winter's aroma is chalked only after drawing a sample.
+    const hidden=w?.jo&&(w.jo.phase==='keys'||w.jo.phase==='find')
+    const labelKey=JSON.stringify(w?[w.numbers,w.names,w.marks,w.notes,w.sold,!!hidden]:o||[v.number,v.second,v.name,v.mark,v.signed,v.served,v.shares,v.held,v.recipe])
     const paintBoth=redraw||labelKey!==key
     let changed=paintBoth
     const flowing=motion&&o&&lastOrder
@@ -384,7 +386,8 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
     animating=progress<1
     for(let j=0;j<2;j++){
       if(paintBoth||progress!==step&&j===o?.marked){
-        chalk(j,v,o,progress,w);refresh(masks[j]);changed=true
+        const label=hidden?{...w,notes:w.notes.map((n,i)=>w.target===i?'?':n)}:w
+        chalk(j,v,o,progress,label);refresh(masks[j]);changed=true
       }
     }
     key=labelKey;step=progress

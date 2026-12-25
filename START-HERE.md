@@ -8,7 +8,9 @@ A new development thread can start with this brief.
 
 ## A possible next chapter
 
-**Jo’s first winter in charge** is the proposal in ROADMAP.md. Hand the working cellar to Jo. Have her solve a real winter order when the familiar barrel changes. Keep the choice, its cost and a satisfying payoff in the same walkable brewery.
+**One brew, two cellars** is the next proposal. Split a brew between Jo and Nell, taste what two casks did to the same wort and decide what to save.
+
+[Jo’s First Winter](https://coolship-cellar.new-charter-3438.chatgpt.site/#jos-winter) is playable. Follow a regular back to a changed vintage. Adjust a trial by tapping the bottles and glass. Try switching between Jo and Jules, reopening a case, and answering the spring order after dawn.
 
 [Open Cellar Weekend](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-cellar) is playable. Find the remembered barrel, stop a pour at the gold mark, bring it back and decide what Jo should set aside. Light a café to leave Jo the key for a blind aroma lesson after the next local 5 a.m.
 
@@ -30,6 +32,7 @@ A new development thread can start with this brief.
 | Real morning and rehearsal | `night-watch.js`, `night-room.js`, `morning.js` and each chapter’s storage keys |
 | Connected Maine rooms | `frost-room.js` handles room changes. `frost-stage.js` handles movement and taps. `frost-barn.js`, `timber-art.js` and `tap-art.js` draw the rooms |
 | Maine gameplay | `frost.js` for cooling, `timber.js` for Jo’s lesson, `tap.js` for service, `winter-case.js` for three-winter orders and `cherry-call.js` for the harvest. `cherry-bough.js` draws the orchard. `crossing.js` handles the ferry, and `quay-art.js` draws the handcart. Their `-room.js` and CSS files drive the interface |
+| Jo’s First Winter | `jo.js` holds the ledger and spring order. `jo-room.js` and `jo-room.css` run the shift. `jo-art.js` draws the bench in the shared 3D room. |
 | Open Cellar Weekend | `weekend.js` handles two vintages, a six-café tour and Jo’s key. `weekend-room.js` and `weekend-room.css` handle controls. `weekend-art.js` shares the existing barn and taproom. |
 | Supper | `supper.js` handles the three courses, named order and blind pair. `supper-room.js` and `supper-room.css` handle touch and the interface. `supper-art.js` draws both glasses. |
 | Tests | `*.test.js` for rules, `*-players.mjs` for strategy comparisons, `*.test.mjs` for scripted interactions |
@@ -54,6 +57,7 @@ node tap-players.mjs
 node winter-players.mjs
 node cherry-players.mjs
 node crossing-players.mjs
+node jo-players.mjs
 node weekend-players.mjs
 node supper-players.mjs
 ZONES=1 node supper-return.test.mjs
@@ -64,6 +68,9 @@ npm run standalone
 For local development use `npm run dev`. The phone interaction scripts use Playwright and expect Chromium at `/usr/bin/chromium` on Linux. Run these after the production build.
 
 ```sh
+node jo-phone.test.mjs
+SMALL=1 FLAT=1 RUN=small node jo-phone.test.mjs
+REUSE=1 node jo-return.test.mjs
 node weekend-phone.test.mjs
 WALK=1 SMALL=1 FLAT=1 node weekend-phone.test.mjs
 REUSE=1 node weekend-return.test.mjs

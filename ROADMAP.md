@@ -62,6 +62,8 @@ These are fictional chapters with different historical pressures. The 1900 colla
 | A minute or two | The orchard call • playable in v55 | Do I give up fruit or pay Nell to cover the case? |
 | A minute per island | The last crossing • playable in v56 | What should Jo carry if we want it all on one boat? |
 | A minute or two | A seat at supper • playable in v57 | Can I earn a jug for dessert and get a repeat order for my own blend? |
+| A minute or two | Open Cellar Weekend • playable in v58 | Can I pour from memory and teach Jo my cask? |
+| Three winters and a real morning | Jo’s First Winter • playable in v59 | Can we keep the beer on two menus and save enough for spring? |
 | 15–30 seconds | Pour by eye • after an Ocean win | Can I serve three people in three pours with only the marks on the glass? |
 | A few minutes | Last Call • playable after one fair | How long can I keep a streak when the rush starts? |
 | 10–20 minutes | Save the Farm • Sunday at the inn in v31 | Can we keep our farm and put lambic on the inn’s Sunday menu? |
@@ -215,11 +217,13 @@ Slide the cherry glass to a returning guest, decide which family should get the 
 
 A guest returns with the label they picked. Walk from the bar to the cellar, find the chalk mark, draw a sample and carry it through the door. Share the last bottle or save it for a different vintage. Use the guest’s earlier recipe to set the proportions for winter. Win space on six café menus together. Let Jo hold the key until the next real morning and teach her a particular cask by aroma so she can trade for a different beer at the bench.
 
-### Next playable milestone • Jo’s first winter in charge
+### Jo’s First Winter • playable in v59
 
-Keep playing in the same rooms. Let the player hand a working cellar to Jo, switch to her and run the next winter with the cask she learned. Make the handover a playable consequence of the previous service. Change one familiar barrel in a surprising but plausible way. Jo can draw a reference sample, check another household’s beer or use the last reserve to recover a lost flavour. One choice should change both what customers recognise and what stock the family can afford to keep until spring.
+Switch between Jo and Jules. Taste the new vintage, mix by tapping the bottles and decide how much scarce stock to spend. Serve two cafés across three winters and save a spring bottle. At the next real dawn, answer a returning guest’s request for one change to earn an extra jug.
 
-Give this a short cooperative campaign with an ending. Get a first family order, a refill decision and its payoff into one visit. Grow the challenge by changing the vintage and who is holding the key. Keep one clear task at a time, the tap alternative, a replay without waiting and all old appointments. Test bringing a voted bottle, a sold barrel, a learned key and a completely fresh game. The initial rule should be learnable by playing. Avoid adding another disconnected game picker or a recap screen.
+### Next playable milestone • One brew, two cellars
+
+Put Jo in charge of brewing a vintage with Nell. Split a single coolship night between two distinct oak casks in two cellars. Give the player a physical choice of how much to send down each hose. Let the two halves develop differently, then taste them blind. Does the share Jo nearly gave up on rescue the family’s standing order? Let the player keep a surprising cask by name for another season or use it now. Have a neighbour remember the choice. Play through a first discovery and consequence in one visit with an optional morning comparison. Preserve real appointments, including a parked spring order, and the long main-game coolship fill.
 
 ## What to test next
 

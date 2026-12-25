@@ -751,7 +751,7 @@ const rain=rainRoom({...ui,svg,stopWalk})
 const doors=doorsRoom({...ui,svg,stopWalk})
 const lease=leaseRoom({...ui,svg,stopWalk})
 const road=roadRoom({...ui,svg,stopWalk,hasFarm:()=>hasFarm,resumeGrove:grove.resume,resumeTwins:twins.resume,resumePass:passGame.resume,resumeRun:circuit.resume,resumeQuiet:quiet.resume,resumeBar:bar.resume,chooseMode(id){
-  location.hash=({weekend:'#open-cellar',frost:'#first-frost',grove:'#cherry-trees',twins:'#two-barrels',valley:'#valley',run:'#bottle-run',quiet:'#quiet-years',bar:'#changing-bar',pass:'#pass-it-on',hands:'#many-hands',rush:'#saturday-rush',rain:'#harvest-before-rain',doors:'#open-doors',lease:'#save-the-farm',walk:'#cellar',story:'#start',night:'#night-cellar',farm:'#brewery'})[id]
+  location.hash=({jo:'#jos-winter',weekend:'#open-cellar',frost:'#first-frost',grove:'#cherry-trees',twins:'#two-barrels',valley:'#valley',run:'#bottle-run',quiet:'#quiet-years',bar:'#changing-bar',pass:'#pass-it-on',hands:'#many-hands',rush:'#saturday-rush',rain:'#harvest-before-rain',doors:'#open-doors',lease:'#save-the-farm',walk:'#cellar',story:'#start',night:'#night-cellar',farm:'#brewery'})[id]
 }})
 const actions={
   games:()=>{close();road.open('modes',render)},
@@ -1006,7 +1006,7 @@ function entry(){
   if(startMenu.active)startMenu.clear()
   if(s.brewNight&&!story.active&&location.hash==='#coolship'){farmNight();return}
   if(openWalkLink())return
-  const gameMode=({'#open-cellar':'weekend','#supper-table':'supper','#last-crossing':'crossing','#orchard-call':'cherries','#next-winter':'winterCase','#open-house':'taproom','#behind-the-barn':'timber','#first-frost':'frost','#across-the-ocean':'ocean','#family-reserve':'reserve','#long-table':'feast','#cherry-trees':'grove','#two-barrels':'twins','#leaking-cask':'rescue','#valley':'valley','#valley-tour':'valley-tour','#rosas':'rosas','#lost-blend':'lost','#bottling-night':'bottling','#bottle-run':'run','#quiet-years':'quiet','#changing-bar':'bar','#pass-it-on':'pass','#last-rack':'rack','#many-hands':'hands','#saturday-rush':'rush','#harvest-before-rain':'rain','#open-doors':'doors','#save-the-farm':'lease','#games':'modes','#brussels':'tour','#last-call':'last'})[location.hash]
+  const gameMode=({'#jos-winter':'jo','#open-cellar':'weekend','#supper-table':'supper','#last-crossing':'crossing','#orchard-call':'cherries','#next-winter':'winterCase','#open-house':'taproom','#behind-the-barn':'timber','#first-frost':'frost','#across-the-ocean':'ocean','#family-reserve':'reserve','#long-table':'feast','#cherry-trees':'grove','#two-barrels':'twins','#leaking-cask':'rescue','#valley':'valley','#valley-tour':'valley-tour','#rosas':'rosas','#lost-blend':'lost','#bottling-night':'bottling','#bottle-run':'run','#quiet-years':'quiet','#changing-bar':'bar','#pass-it-on':'pass','#last-rack':'rack','#many-hands':'hands','#saturday-rush':'rush','#harvest-before-rain':'rain','#open-doors':'doors','#save-the-farm':'lease','#games':'modes','#brussels':'tour','#last-call':'last'})[location.hash]
   if(gameMode){
     if(day.active)day.leave()
     if(document.body.classList.contains('watching'))$('#skip').click()
@@ -1018,6 +1018,7 @@ function entry(){
       if(trip)doors.open(()=>{location.hash='#valley'},trip)
       else location.hash='#valley'
     }
+    else if(gameMode==='jo'){close();frost.open(()=>{location.hash='#across-the-ocean'},'taproom','jo')}
     else if(gameMode==='weekend'){close();frost.open(()=>{location.hash='#across-the-ocean'},'taproom','weekend')}
     else if(gameMode==='supper'){close();frost.open(()=>{location.hash='#across-the-ocean'},false,'supper')}
     else if(gameMode==='crossing'){close();frost.open(()=>{location.hash='#across-the-ocean'},false,'quay')}

@@ -21,7 +21,7 @@ const marks={
 const seal=m=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+marks[m]+'"/></svg>'
 const find=(r)=>r.target?'b':'a'
 const toast=()=>readToast(raw(toastKey))
-function source(){
+export function weekendSource(){
   const s=toast(),t=readTable(raw(tableKey))
   if(s&&s.choice!==null)return {toast:s}
   if(t)return {table:t}
@@ -33,7 +33,7 @@ const lights=g=>'<span class="wk-lights" aria-label="'+litCount(g)+' of 6 cafés
 function keyLesson(k){
   const r=covered(k)
   if(!k.pending)return title('Jo knows №'+r.home,'“'+r.nose+'! I can trade for the right bottle when you blend this cask.”')+
-    gold('backToShift','Back to service')
+    row(btn('backToShift','Back to service'),gold('takeShift','Play as Jo'))
   return title('Which note was №'+r.home+'?',k.miss?'Jo lifts the label. '+r.oak+' had a hint of '+r.nose.toLowerCase()+'.':
     'Jo covered the names. Find the aroma you drew for '+r.who+' before winter.')+
     row(...r.notes.map((note,i)=>btn('note'+i,seal(r.marks[i])+esc(note),'wk-mark')))+btn('backToShift','Come back later')
@@ -90,7 +90,7 @@ export function weekendRoom({d,play,round,sound,toggleSound,repaint,stage,back,r
   let g,saved,active=false,manual=false,stale=false,error=false,flow=null,hold=null,pointer,glass
   function load(){
     saved=raw(weekendKey);posted=raw(keyRing);keys=readKeys(posted);lesson=keyError=false
-    g=readWeekend(saved)||newWeekend(source())
+    g=readWeekend(saved)||newWeekend(weekendSource())
     active=true;manual=stale=error=false;flow=hold=null
     d.dataset.campaign='weekend'
     d.setAttribute('aria-label','Open cellar weekend')
@@ -202,7 +202,8 @@ export function weekendRoom({d,play,round,sound,toggleSound,repaint,stage,back,r
     const view=$('.fe-view')
     let rail=$('.wk-rail')
     if(!rail){rail=document.createElement('div');rail.className='wk-rail';view.appendChild(rail)}
-    rail.innerHTML=lights(g)+(error?sm('Unsaved · This tab only'):'')
+    const handover=!lesson&&!stale&&(g.phase==='result'||knows(keys,g)||raw('coolship-jo-winter-1'))
+    rail.innerHTML=lights(g)+(handover?btn('takeShift','Play as Jo','wk-jo'):'')+(error?sm('Unsaved · This tab only'):'')
     const p=$('.fr-panel')
     p.innerHTML=(keyError?sm('Could not save Jo’s lesson. Check browser storage.'):'')+panel(inside,r)
     pointer=$('.wk-gauge i')
@@ -242,7 +243,7 @@ export function weekendRoom({d,play,round,sound,toggleSound,repaint,stage,back,r
     if(id==='serve'&&inside!=='taproom')return walk('taproom')
     let h=stepWeekend(g,id)
     if(h===g)return
-    if(id==='again')h=newWeekend(source(),h.seed,h.lights)
+    if(id==='again')h=newWeekend(weekendSource(),h.seed,h.lights)
     if(!commit(h))return repaint()
     manual=false
     if(g.phase==='carry')play('clink')

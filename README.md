@@ -10,7 +10,11 @@ Coolship is a mobile-first 3D brewery game built with Three.js. Walk the cellar,
 
 [![The Open House in Maine. Léa asks for a taste of the blend from supper.](docs/open-house.jpg)](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house)
 
-## Try version 58 · Open Cellar Weekend
+## Try version 59 · Jo’s First Winter
+
+[Take the keys](https://coolship-cellar.new-charter-3438.chatgpt.site/#jos-winter). Your regular remembers apricot in №31. This winter you taste lemon peel. Tap the bottles to blend and the glass to taste. Can you bring that beer back three winters running with Nell’s help? Save a bottle for a new request after 5 a.m.
+
+## Version 58 · Open Cellar Weekend
 
 [Walk to the cask](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-cellar). Follow a regular’s chalk clue, draw a sample and bring the glass back to the bar. Decide which bottle to save for winter. A café that puts your blend on its menu gives you a chance to teach Jo the cask by aroma the next morning.
 

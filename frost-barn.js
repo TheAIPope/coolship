@@ -5,6 +5,7 @@ import * as T from 'three'
 import {publicRoom} from './tap-art.js'
 import {ageingHouse} from './timber-art.js'
 import {frostPan,frostPanFlat} from './frost-pan.js'
+import {joBench} from './jo-art.js'
 import {weekendPour} from './weekend-art.js'
 
 const {sin,cos,PI,abs,min,max}=Math
@@ -483,7 +484,7 @@ export function frostBarn(canvas,real,invalidate){
   }
   if(real)batch()
   const pan=real?frostPan(scene):frostPanFlat(ctx)
-  let painter=null,weekend
+  let painter=null,weekend,bench
   // Keep the background behind its frame even when a player turns to look
   // obliquely through the shutters on a device without WebGL.
   if(!real)for(const f of flat){
@@ -540,7 +541,9 @@ export function frostBarn(canvas,real,invalidate){
     // Within the thickness of the jamb the camera is already between
     // the posts. The portal itself can be behind the near plane.
     if(w)weekend??=weekendPour(scene,canvas,ctx)
-    const moving=weekend?.draw(w,t,motion,project,camera)||cellar.animating
+    if(real&&w?.jo?.bench)bench??=joBench(scene)
+    const trial=bench?.draw(w,t,motion)
+    const moving=weekend?.draw(w,t,motion,project,camera)||cellar.animating||trial
     if(!real&&x< -4.24)return moving
     if(!real&&z>4.46){
       const portal=clipDoor(project)
@@ -555,7 +558,7 @@ export function frostBarn(canvas,real,invalidate){
     return pan.draw(v,t,motion,project)||moving
   }
   return {draw,scene,invalidate(){painter=null},dispose(){
-    gone=true;pan.dispose();weekend?.dispose()
+    gone=true;pan.dispose();weekend?.dispose();bench?.dispose()
     for(const mesh of materials.values()){mesh.material.dispose();mesh.geometry.dispose()}
     for(const tex of textures.values())tex.dispose()
   }}

@@ -2,6 +2,18 @@
 
 Winter 1900, Pajottenland. Lucie De Smet left one bottle of the beer people walked miles to taste. Her recipe is missing. Can your family bring it back for the winter fair in 1902?
 
+## Jo’s First Winter · version 59
+
+[Take the keys in Maine](https://coolship-cellar.new-charter-3438.chatgpt.site/#jos-winter) or choose **Jo’s First Winter** in Game modes. You can also step into Jo’s shoes after an Open Cellar Weekend. A regular has kept one of your bottles. Three winters, two families, one promise. Can you make the same beer as the cask changes?
+
+**First minute.** Take the keys. Find the numbered oak and tap it. On a fresh visit Léa remembers apricot in Old Chapel №31. What do you taste now? Take the sample to the bench. Tap the bottle on the right to add ten percent of the other beer. Tap the left to bring back more cask, or slide to adjust. Tap the glass for a free taste. Try another measure even if the first one is good enough.
+
+**Three winters.** Jo tastes. Jules counts jugs and knows which stock should help next winter. Switch between them without losing the sample. Reserve rounds out a sharp vintage. Nell’s dry beer lifts a soft one. Each 10% of either costs a jug when you send a full case. A half case uses half the jugs rounded up. Decide where two new jugs go between winters. To keep the keys, deliver three full exact matches, use both families’ beer and save three jugs for spring. Reopen the last case to take back its refill and try a different plan. New winter changes the vintages.
+
+**Bring a bottle back.** After the last delivery, keep one bottle for dawn. Open **Spring** in this mode after the next 5 a.m. on this device. Try your final recipe with one change. Earn a standing order that adds one jug of that partner’s beer to future starts until another spring order replaces it. A new winter can run alongside a pending request. Days away cost nothing. Teaching Jo the same cask on Open Cellar Weekend adds a separate jug from Nell and helps Jo spot a match. The shift has its own stock and clock. It never spends the main brewery’s beer or opens another tasting.
+
+**Checks.** Run `node --test --test-isolation=none jo.test.js` and `node jo-players.mjs`. After `npm run standalone`, run `node jo-phone.test.mjs`, `FLAT=1 SMALL=1 RUN=small node jo-phone.test.mjs` and `REUSE=1 node jo-return.test.mjs` with Chromium at `/usr/bin/chromium`. These use scripted players, isolated storage and simulated clocks.
+
 ## Open Cellar Weekend · version 58
 
 [Take a regular’s order](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-cellar) or pick **Open Cellar Weekend** in Game modes. You can also use **Cellar** after dessert at supper or after a blind vote. The challenge is to earn six places on café menus by helping two families through winter.
