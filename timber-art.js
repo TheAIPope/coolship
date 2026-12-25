@@ -145,13 +145,65 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
     circleHeads.add(canvas)
     facing(x,y,z,2*r,2*r,canvas,1,3,real?1:4)
   }
-  function chalk(i,v){
+  // The customer's name travels with one head through three winters. Keep
+  // the previous lesson's counts, tasting marks and chalk on its own view.
+  function promise(c,i,o,progress){
+    const {marked,who,phase,stock,blend,names,numbers,mark}=o
+    const selected=marked===i,cream='#fff4cb',gold='#ffdd80'
+    const write=(s,x,y,w,size,col=cream)=>label(c,s,x,y,w,'500 '+size+'px Caveat, cursive',col)
+    const remaining=stock[i],units=blend?.[i]||0
+    c.lineCap=c.lineJoin='round'
+    write(numbers[i],0,-142,230,122)
+    stroke(c,-83,-93,85,-96,'#ffebbaaf',4)
+    write(names[i],0,-61,307,61)
+    if(selected){
+      // Reveal the name in the same direction as the marking hand.
+      c.save()
+      c.beginPath();c.rect(-197,-39,397*progress,98);c.clip()
+      write('For '+who,mark?-25:0,-3,mark?254:307,64,gold)
+      if(mark){
+        c.beginPath()
+        for(const [u,w] of mark)c.lineTo(116+u*62,-29+w*50)
+        c.lineWidth=6;c.strokeStyle=cream;c.stroke()
+      }
+      c.restore()
+      // The irregular chalk ring leaves two breaks where the stave joints
+      // catch the chalk. Keep this legible even from the other doorway.
+      const r=seq(i+562)
+      for(let j=0;j<3;j++){
+        c.beginPath()
+        for(let k=0;k<=progress*124;k++){
+          const a=tau*k/124,d=224+3*j+2*r()+3*sin(a*7)
+          if(k%62<1)c.moveTo(d*sin(a),-d*cos(a))
+          else c.lineTo(d*sin(a),-d*cos(a))
+        }
+        c.strokeStyle=j?'#ffe89891':'#ffeeb3ce';c.lineWidth=j?2:6;c.stroke()
+      }
+    }else if(phase==='mark')write('Reserve?',0,-2,230,51,'#f8e5c1')
+    if(phase==='mark')return
+    // The brass valve occupies the centre. Read available measures to its
+    // left and the current draw to its right, even after the final pour.
+    if(remaining!=null){
+      write(remaining,-114,74,93,72)
+      write('left',-114,122,93,43)
+    }else if(['taste','blend','deliver','result'].includes(phase))write('Empty',-117,91,115,41)
+    if(units){
+      write(units,117,74,92,72,gold)
+      write('blend',117,122,98,43,gold)
+    }else if(o.tasted?.[i])write('Tried',117,92,108,45)
+  }
+  function chalk(i,v,o,progress){
     const c=masks[i].getContext('2d')
     c.drawImage(wood[i],0,0)
     c.save()
     c.translate(256,256)
     c.shadowColor='#150d03';c.shadowBlur=5
     c.rotate(i?.024:-.039)
+    if(o){
+      promise(c,i,o,progress)
+      c.restore()
+      return
+    }
     const number=i?v.second:v.number
     label(c,number,0,-134,245,'500 126px Caveat, cursive','#fffbdb')
     stroke(c,-91,-74,80,-78,'#ffebbaae',4)
@@ -306,28 +358,58 @@ export function ageingHouse({real,flat,front,put,side,top,block,turn,spindle,sha
       if(real)f.pos.needsUpdate=true
     }
   }
-  let key,levels=[]
-  function update(v,refresh,redraw){
-    const labelKey=JSON.stringify([v.number,v.second,v.name,v.mark,v.signed,v.served,v.shares,v.held,v.recipe])
-    let changed=redraw||labelKey!==key
-    if(changed){
-      key=labelKey
-      for(let j=0;j<2;j++){chalk(j,v);refresh(masks[j])}
+  let key,levels=[],lastOrder,writing=-Infinity,step=1,animating=false
+  const pours=[0,1].map(()=>({start:-Infinity,from:0,level:0,to:0}))
+  function update(v,refresh,redraw,o,time,motion){
+    const labelKey=JSON.stringify(o||[v.number,v.second,v.name,v.mark,v.signed,v.served,v.shares,v.held,v.recipe])
+    const paintBoth=redraw||labelKey!==key
+    let changed=paintBoth
+    const flowing=motion&&o&&lastOrder
+    if(flowing){
+      if(o.marked!=null&&lastOrder.phase==='mark'&&o.marked!==lastOrder.marked)writing=time
+    }else writing=-Infinity
+    // Short, stepped strokes avoid a per-frame texture upload. Re-entry
+    // from another chapter and reduced motion always show settled chalk.
+    const progress=min(1,(Math.floor((time-writing)/60)+1)/9)
+    animating=progress<1
+    for(let j=0;j<2;j++){
+      if(paintBoth||progress!==step&&j===o?.marked){
+        chalk(j,v,o,progress);refresh(masks[j]);changed=true
+      }
     }
+    key=labelKey;step=progress
     for(let i=0;i<2;i++){
-      const held=v.served?v.shares?.[i]:v.held?.[i]
-      const fraction=v.focus===i?min(2,max(0,v.glass||0)):0
-      const depth=v.served?0:min(1,((held||0)+fraction)/3)
-      const amount=depth>0?.19+.81*depth:0
-      const level=amount+(fraction>0&&fraction<(v.maxGlass||2)?2:0)
+      let amount,running
+      if(o){
+        // One tasting glass per tap. After the bill, empty both glasses
+        // and show the relative draw in sixths, even across rapid taps.
+        const p=pours[i],sample=o.phase==='taste'||o.phase==='bill'
+        const target=sample&&o.tasted[i] ? .43 : o.phase==='blend'?o.blend[i]/6:0
+        if(!flowing||p.to!==target){
+          p.start=flowing&&target>p.to?time:-Infinity
+          p.from=p.level;p.to=target
+        }
+        const q=min(1,(time-p.start)/320)
+        running=q<1
+        amount=p.level=q===1?target:p.from+(target-p.from)*q
+        if(running)animating=true
+      }else{
+        const held=v.served?v.shares?.[i]:v.held?.[i]
+        const fraction=v.focus===i?min(2,max(0,v.glass||0)):0
+        const depth=v.served?0:min(1,((held||0)+fraction)/3)
+        amount=depth>0?.19+.81*depth:0
+        running=fraction>0&&fraction<(v.maxGlass||2)
+      }
+      const level=amount+(running?2:0)
       if(level!==levels[i]){
         scaled(valves[i].beer,.576,amount)
-        scaled(valves[i].stream,.878,level>1?1:0)
+        scaled(valves[i].stream,.878,running?(o?1-.192*amount/.302:1):0)
         levels[i]=level
         changed=true
       }
     }
+    lastOrder=o
     return changed
   }
-  return {update,circleHeads,brick,floor,signboard,ship}
+  return {update,circleHeads,brick,floor,signboard,ship,get animating(){return animating}}
 }

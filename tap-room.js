@@ -2,6 +2,7 @@ import {tapKey,tapDawnKey,newTap,readTap,readTapDawn,sourceOf,orders,playTap,lab
   match,helperSeat,tick,waves,delay,budget,invite,same} from './tap.js'
 import {otherNo} from './timber.js'
 import './tap-room.css'
+import {caseKey,trialKey,readTrial} from './winter-case.js'
 
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}}
 const sm=t=>'<small>'+t+'</small>'
@@ -213,6 +214,11 @@ export function tapRoom({d,play,repaint,round,sound,toggleSound,leave,motion,dra
     const call=activeSpecial?(g.mode==='complete'?'':b('morning','Main shift')):ready()?gold('morning',waiting(tag)?'Guests here':'Sunday replay'):waiting(tag)?'<span>Guests · 5 am</span>':''
     const changed=!activeSpecial&&!same(fresh(),g.source)&&g.mode!=='welcome'
     $('.fe-tags').innerHTML=overlay?'':call+(changed?b('newBottle','New supper'):'')+b('pubDoor','Cellar')
+    const trial=readTrial(read(trialKey))
+    if((!overlay&&(g.mode!=='serve'||!g.timed&&read(caseKey)))||overlay==='pause'){
+      const readyPair=trial?.choice===null&&Date.now()>=trial.due
+      $('.fe-tags').insertAdjacentHTML('beforeend',b('caseStart',readyPair?'Two glasses ready':read(caseKey)?'Case order':'Six bottles',readyPair||g.mode==='complete'?'fe-gold':''))
+    }
     const panels={
       welcome:()=>opening(g),brief:()=>brief(g),serve:()=>counter(g),bottle:()=>finish(g,tag),complete:()=>finish(g,tag),
       late:()=>copy('The ferry sailed',served(g)+' of '+3*waves(g)+' served. Try another partner or take it slow.')+gold('again','Try this crowd again'),
@@ -363,5 +369,5 @@ export function tapRoom({d,play,repaint,round,sound,toggleSound,leave,motion,dra
     for(const type of types)button.addEventListener(type,end)
     return true
   }
-  return {action,load,view,due,paint,press,freeze,close(){if(active())freeze();stop();cancel()}}
+  return {action,load,view,due,paint,press,freeze,ordersForCase:()=>[main,tag],close(){if(active())freeze();stop();cancel()}}
 }

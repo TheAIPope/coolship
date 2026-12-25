@@ -24,6 +24,7 @@ Keep the pressure on time, stock, changing tastes and cash tied up in oak. Let n
 | Winter 2024 · The First Frost | A Maine cask with the family mark and six cold nights | When the wind turns, is there time for two brews in the same pan? |
 | 2027 · Behind the barn door | Nell’s apprentice Jo and two casks from the same brew | Do we serve our family cask straight or keep a sample to teach Jo? |
 | 2027 · The open house | The guest’s favourite blend from Jo’s supper | Should the last bottle cross the bay or open a neighbour’s tasting? |
+| 2027–29 · A barrel for next winter | A guest’s label, two casks and a $24 deposit | What do we sell for heat when the old recipe no longer tastes right? |
 
 These are fictional chapters with different historical pressures. The 1900 collaboration, 1962 café, two Sundays in 1978, a winter delivery circuit and bottling shift in 1988, a cellar mystery in 1989, three winters of service from 1989 to 1991, three summer drives, the 1997 tour with either the original visitors or Claire’s passengers, the 1998 rescue, a brew from 1999 to 2002, two harvests in 2003–04, the fictional 2009 shared bottle, the graft in 2013–14, the 2015–16 dinners, the 2017–20 handover to Margot, the Maine letters, the 2024 harbour barn, the 2027 ageing cellar and the adjoining taproom are playable. Some generations connecting them remain proposals. For dates, see [the historical notes](REFERENCE.md). A visit to the Brussels museum in 1978, the first joint tour in 1997 and the first HORAL Megablend in 2009 are separate reference points. Avoid jumping to the industry’s low point in the opening winter. Leave dates between playable generations explicit. No existing career, character or barrel gets aged forward on a player’s behalf.
 
@@ -54,6 +55,7 @@ These are fictional chapters with different historical pressures. The 1900 colla
 | Under a minute per night | The First Frost • playable in v51 | Can I catch the wind and leave enough night for Nell? |
 | A minute per supper | Behind the barn door • playable in v52 | Can Jo and I serve both tables from one lesson? |
 | A minute or a 14-second rush | The open house • playable in v53 | Can a partner and I get every glass out before the boat leaves? |
+| Three winters in a few minutes | A barrel for next winter • playable in v54 | Can I keep the chalk promise and earn a standing order? |
 | 15–30 seconds | Pour by eye • after an Ocean win | Can I serve three people in three pours with only the marks on the glass? |
 | A few minutes | Last Call • playable after one fair | How long can I keep a streak when the rush starts? |
 | 10–20 minutes | Save the Farm • Sunday at the inn in v31 | Can we keep our farm and put lambic on the inn’s Sunday menu? |
@@ -187,11 +189,13 @@ Walk from the Maine barn to the two casks. Teach Jo a pour, keep or spend the la
 
 Walk from Jo’s two casks to the public bar. Serve a regular’s favourite, split a long pour into a sample, and choose where the last bottle goes. The crowd changes with your choice. Jo and Nell cover different bottles in the ferry rush. A nine-glass visit begins at the next local dawn, with one guest ordering by taste.
 
-### Next playable milestone • A barrel for next winter
+### A barrel for next winter • playable in v54
 
-Bring the customers back to the brewing decisions. The returning group wants a case of the beer they remember. Let them put down a deposit, then let the player physically chalk a promise on a cask and spend that advance on either space for a second fill or help from the neighbouring cellar. Use the connected barn, cellar and taproom as one short campaign. Keep the previous chapters replayable and the career clock separate.
+The taproom, the barn and Jo’s oak now share a three-winter order. Chalk the guest’s name on a cask. Spend the advance on room for both lots or help from Nell. Sell early for heat or pay out of the final balance. An identical recipe can taste different after a different winter. Blend at the taps, serve a conditioned bottle, then leave a one-measure comparison for a real morning. Case money stays separate from farm cash.
 
-Follow one named beer through three fictional winters. Let two casks from that night diverge. Taste at the tap and decide whether to serve a promising cask early to pay a bill, save it for a final blend, or share the risk with Nell. A bad year should leave a playable recovery. The customer should actually taste the result and remember the difference. Make the first physical choice possible within a minute, with a direct start and no extra menu row. Compare single cask, blending and shared stock strategies against the same winters. Test before adding another stand-alone mode.
+### Next playable milestone • The orchard call
+
+The proposed next challenge starts with an interruption from Anouk. Wind has knocked a limb off a sour cherry tree. Pick what you can before the rain, then decide how much marked beer you can spare without losing a returning customer’s case. Give Jo a meaningful job. Let a neighbour save part of the crop. Once the beer has rested on fruit, serve the same guest two versions and see which one they would travel for. Make this a physical harvest and stock problem in the connected rooms. Preserve the unfruited order and any real morning waiting on the shelf.
 
 ## What to test next
 

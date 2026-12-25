@@ -184,13 +184,14 @@ function face(c,v,oak){
   c.shadowColor='#22160d';c.shadowBlur=5
   label(c,v.number,0,-109,246,'500 177px Caveat, cursive','#ffefcc')
   label(c,v.name,0,12,349,'500 56px Caveat, cursive','#fae7cd')
-  if(v.signed){
-    label(c,'Jules & Nell',0,75,311,'500 51px Caveat, cursive','#ffd884')
+  if(v.signed||v.customer){
+    label(c,v.customer?'For '+v.customer:'Jules & Nell',v.customer&&v.mark?-35:0,75,v.customer&&v.mark?209:311,'500 51px Caveat, cursive','#ffd884')
     stroke(c,-143,106,130,100,'#f1c15bcb',3)
   }
   if(v.mark){
     c.save()
-    if(v.signed){c.translate(119,65);c.scale(.68,.68)}
+    if(v.customer){c.translate(148,19);c.scale(.61,.61)}
+    else if(v.signed){c.translate(119,65);c.scale(.68,.68)}
     c.beginPath();for(const [u,w] of v.mark)c.lineTo((u-.5)*141-61,66+w*82)
     c.lineWidth=9;c.lineCap=c.lineJoin='round';c.strokeStyle='#fffad3';c.stroke();c.restore()
   }
@@ -469,6 +470,10 @@ export function frostBarn(canvas,real,invalidate){
       mesh.userData.barn=(first<0?list.length:first)*6
       const wing=list.findIndex(f=>f.pub)
       mesh.userData.cellar=(wing<0?list.length:wing)*6
+      // Case hardware occupies the tail of existing batches. A free shift
+      // submits no extra triangles or material passes.
+      const crate=list.findIndex(f=>f.caseOnly)
+      mesh.userData.counter=crate<0?Infinity:crate*6
       mesh.frustumCulled=first===0
       if(tex===aura)mat.forceSinglePass=true
       materials.set(tex,mesh);scene.add(mesh)
@@ -488,11 +493,14 @@ export function frostBarn(canvas,real,invalidate){
   document.fonts.load('500 80px Caveat').then(()=>{if(!gone){headKey='';invalidate()}},()=>{})
   function draw(v,t,motion,project,cacheId,yaw,openings,z=0,x=0){
     const lesson=v.lesson||{...v,second:48}
-    if(pub.update(v.pub,tex=>{if(real)texture(tex).needsUpdate=true},headKey===''))painter=null
-    if(cellar.update(lesson,tex=>{if(real)texture(tex).needsUpdate=true},headKey===''))painter=null
-    const key=JSON.stringify([v.number,v.mark,v.name,v.signed])
+    const o=v.caseOrder,boxed=!!o?.bottled
+    if(pub.update(v.pub,tex=>{if(real)texture(tex).needsUpdate=true},headKey==='',o))painter=null
+    if(cellar.update(lesson,tex=>{if(real)texture(tex).needsUpdate=true},headKey==='',o,t,motion))painter=null
+    const index=o?.marked??0
+    const barnHead=o?{number:o.numbers[index],name:o.names[index],mark:o.mark,customer:o.marked==null?'':o.who}:v
+    const key=JSON.stringify([barnHead.number,barnHead.mark,barnHead.name,barnHead.signed,barnHead.customer])
     if(key!==headKey){
-      face(head.getContext('2d'),v,oak);headKey=key
+      face(head.getContext('2d'),barnHead,oak);headKey=key
       if(real)texture(head).needsUpdate=true
       painter=null
     }
@@ -516,14 +524,14 @@ export function frostBarn(canvas,real,invalidate){
       const cellar=x> -4.0&&closedDoor(clipDoor(project,true),canvas.width,canvas.height)
       for(const mesh of materials.values()){
         mesh.material.uniforms.mist.value=mist
-        const count=barn?mesh.userData.barn:cellar?mesh.userData.cellar:Infinity
+        const count=barn?mesh.userData.barn:cellar?mesh.userData.cellar:boxed?Infinity:mesh.userData.counter
         mesh.geometry.setDrawRange(0,count)
         mesh.visible=count!==0
       }
       scene.fog.density=mist
     }else{
-      const id=[cacheId,openings.left,openings.right,v.steam,canvas.width,canvas.height].join(':')
-      flatDraw(project,painter!==id,yaw,z,x)
+      const id=[cacheId,openings.left,openings.right,v.steam,canvas.width,canvas.height,boxed].join(':')
+      flatDraw(project,painter!==id,yaw,z,x,boxed)
       painter=id
     }
     // The CPU painter has no depth buffer. Clip the older room's pan
@@ -533,15 +541,15 @@ export function frostBarn(canvas,real,invalidate){
     if(!real&&x< -4.24)return false
     if(!real&&z>4.46){
       const portal=clipDoor(project)
-      if(portal.length<3)return false
+      if(portal.length<3)return cellar.animating
       ctx.save();ctx.beginPath()
       for(const p of portal)ctx.lineTo(p[0],p[1])
       ctx.closePath();ctx.clip()
       const more=pan.draw(v,t,motion,project)
       ctx.restore()
-      return more
+      return more||cellar.animating
     }
-    return pan.draw(v,t,motion,project)
+    return pan.draw(v,t,motion,project)||cellar.animating
   }
   return {draw,scene,dispose(){
     gone=true;pan.dispose()
@@ -601,7 +609,7 @@ function flatRenderer(canvas,ctx,flat,circles,aura){
     c.setTransform(m/t.width,r/t.width,n/t.height,s/t.height,x-m*u-n*v,y-r*u-s*v)
     c.drawImage(t,0,0);c.restore()
   }
-  return (project,changed,yaw,cameraZ,cameraX)=>{
+  return (project,changed,yaw,cameraZ,cameraX,boxed)=>{
     if(changed){
       const w=canvas.width,h=canvas.height
       if(cache.width!==w||cache.height!==h){cache.width=w;cache.height=h}
@@ -611,6 +619,7 @@ function flatRenderer(canvas,ctx,flat,circles,aura){
       const faces=[],inside=pub||cameraZ>4.26,portal=clipDoor(project)
       const closed=closedDoor(portal,w,h)
       for(const l of layers){
+        if(l.obj.caseOnly&&!boxed)continue
         if(!pub&&cameraZ<4.06&&closed&&l.obj.cellar)continue
         if(cameraX> -4&&closedPub&&l.obj.pub)continue
         if(pub&&cameraX< -4.5&&closedPub&&!l.obj.pub&&!l.obj.junction)continue

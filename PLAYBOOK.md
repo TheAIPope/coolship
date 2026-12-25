@@ -2,6 +2,18 @@
 
 Winter 1900, Pajottenland. Lucie De Smet left one bottle of the beer people walked miles to taste. Her recipe is missing. Can your family bring it back for the winter fair in 1902?
 
+## A barrel for next winter · version 54
+
+[Take the case order](https://coolship-cellar.new-charter-3438.chatgpt.site/#next-winter) or choose **Six bottles** at the open house. A returning guest wants six bottles for a reunion. Rémi remembers the bottle that went on the ferry. Anouk remembers the comparison glass from Nell’s tasting. A first visit starts with the regular and a house blend.
+
+**Try this in a minute.** Take the deposit, tap a cask to chalk the guest’s name on the oak and spend the $24 in the barn. Rent a rack to choose three extra shares, or let Nell tend the chalked cask. Taste both barrels next winter. Selling three shares covers heat. Paying later costs $22 but leaves you the whole lot for blending. Nell can split the bill in exchange for one share from each cask.
+
+**Can you get the old taste back?** Try the old label or tap six measures. Each stands for one bottle. Slide across a full sample to move the white pin toward the gold band, or tap a barrel to swap one measure. A sellout can leave you with a single possible blend. Sometimes the café can trade one share back for $24. Keep the chalked barrel in the glass. After conditioning, tap the six-pack to hear what the guest thinks.
+
+**Make tomorrow personal.** Change one measure after delivery and choose **Save for 5 am**. These two trial bottles are already conditioned. Return here at any time after the next local 5 a.m. to pick your original blind. Even after a new order, the first pair keeps its exact guest, weather and proportions. Replay the same night to test a different plan or choose new weather. Bar shift returns to your old service. The 2024 watch, Jo’s lessons, the farm and rehearsals all keep their own clocks.
+
+**Checks.** Run `node --test --test-isolation=none *.test.js` and `node winter-players.mjs`. After `npm run standalone`, run `node winter-phone.test.mjs`, `SMALL=1 FLAT=1 node winter-phone.test.mjs` and `REUSE=1 node case-return.test.mjs`. The interaction tests use local builds, Chromium and synthetic profiles.
+
 ## The open house · version 53
 
 [Open the taproom](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house) or walk through the side door behind the barn. In Game modes choose **Maine → Cellar → Taproom**. A guest wants the bottle you served at supper. The label carries their recipe. First-time visitors start with a blend of Old Chapel and Lantern.

@@ -1,0 +1,42 @@
+#frost[data-campaign=case]{--gap:clamp(7px,1.12dvh,13px);--title:clamp(25px,6.5vw,34px)}
+#frost[data-campaign=case] .fe-panel{background:radial-gradient(ellipse at 45% 0,#324348 0,#192a30 55%,#101d23);border-color:#b38b54}
+#frost[data-campaign=case] .fe-panel p{line-height:1.19;text-wrap:balance}
+#frost[data-campaign=case] .fe-tags{display:flex;flex-wrap:wrap;max-width:calc(100% - 108px)}
+#frost[data-campaign=case] .fe-panel button{padding:9px 5px;line-height:1.1}
+#frost[data-campaign=case] .fe-panel .fe-gold small{color:#583a1a}
+#frost[data-campaign=case] h1{font-size:clamp(24px,6.6vw,37px)}
+#frost .wc-slip{border:1px solid #b9975e;outline:1px solid #9c7d528c;outline-offset:-5px;background:linear-gradient(108deg,#d2b37c,#f9e6bc 36%,#f2d79b 72%,#d6af74);padding:12px 8px;color:#38261b;box-shadow:0 3px 9px #0004}
+#frost .wc-slip strong{display:block;font:600 clamp(20px,5.2vw,28px)/1.14 var(--serif)}
+#frost[data-campaign=case] .wc-slip small{color:#523218;margin-top:4px}
+#frost .wc-side.wc-0{background:linear-gradient(165deg,#875427,#41240d);border-color:#e6b864}
+#frost .wc-side.wc-1{background:linear-gradient(165deg,#733b2c,#351711);border-color:#da8a69}
+#frost .wc-chalk{box-shadow:inset 0 0 0 3px #241708,inset 0 0 0 4px #ffedbe}
+#frost .wc-measures{margin:2px auto 7px;display:flex;justify-content:center;gap:5px}
+#frost .wc-measures i,#frost .wc-glass{position:relative;border:1px solid #f5e5c0bb;box-shadow:inset 3px 0 3px #fffbde33,0 3px 4px #0005,inset 0 -3px #e9dab499;
+ display:inline-block;height:clamp(29px,4.2dvh,43px);width:clamp(28px,9vw,44px);border-radius:2px 2px 7px 7px;
+ background:linear-gradient(115deg,#fff3 5%,transparent 10% 63%,#fff3 70%,transparent 75%),linear-gradient(transparent 19%,#fff4dc 20%,var(--liquid) 24%,var(--depth) 94%)}
+#frost .wc-oak{--liquid:#ffc040;--depth:#a65a09}
+#frost .wc-lantern{--liquid:#ef7a4a;--depth:#892a12}
+#frost .wc-glass{--liquid:#ffb74c;--depth:#86380f;width:24px;height:32px;vertical-align:middle}
+#frost .wc-meter{height:10px;margin:10px auto 8px;max-width:340px;border-radius:12px;position:relative;background:linear-gradient(90deg,#d37454,#4a5153 50%,#e9af54)}
+#frost .wc-meter span{position:absolute;top:-2px;height:14px;width:11%;border:2px solid #ffde82;background:#ffe29c66;transform:translateX(-50%);border-radius:4px}
+#frost .wc-meter i{position:absolute;top:-4px;width:5px;height:18px;background:white;transform:translateX(-50%);border-radius:5px;box-shadow:0 0 2px 1px #332716}
+@media (max-width:355px),(max-height:420px) and (orientation:landscape){
+ #frost[data-campaign=case]{--title:22px;--gap:5px;--font:16px;--small:14px;--btn:17px}
+ #frost[data-campaign=case] .fe-panel button{min-height:44px;padding:5px 3px}
+ #frost[data-campaign=case] .fe-panel{padding-block:7px}
+ #frost[data-campaign=case] .wc-slip{padding:7px}
+}
+#frost[data-campaign=case] .fe-panel>*{min-width:0}
+#frost[data-campaign=case] .fr-panel .wc-slip small{color:#452919}
+#frost[data-campaign=case] .wc-measures i{max-width:13%}
+#frost[data-campaign=case] .wc-bench{max-width:440px}
+@media (max-height:420px) and (orientation:landscape){
+ #frost[data-campaign=case] h1{font-size:23px}
+ #frost[data-campaign=case] header small{letter-spacing:.04em}
+ #frost[data-campaign=case] .fe-panel .fe-row{min-width:0}
+ #frost[data-campaign=case] .fe-panel p{line-height:1.09}
+}
+#frost .wc-slide{touch-action:none;cursor:ew-resize}
+#frost .wc-slide .wc-meter i{width:11px;height:19px;border-radius:5px;border:1px solid #201306}
+#frost .wc-slide:active .wc-meter i{box-shadow:0 0 9px 3px #ffdb7380}

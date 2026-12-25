@@ -1,3 +1,5 @@
+import {caseKey,trialKey,readTrial} from './winter-case.js'
+import {winterRoom} from './winter-room.js'
 import {tapKey,tapDawnKey} from './tap.js'
 import {tapRoom} from './tap-room.js'
 import {timberRoom} from './timber-room.js'
@@ -158,8 +160,26 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
   const titleForRoom=()=>atBar()?'The open house':inside?'Behind the barn door':'The First Frost'
   const pub=tapRoom({d,play,motion,repaint:paint,round,sound,toggleSound,leave,getStage:()=>stage,
     draw:live=>drawStage(cellar.view(),live),getGame:()=>cellar.game,getTag:()=>cellar.tag})
+  const order=winterRoom({d,play,round,sound,toggleSound,stage:()=>stage,repaint:paint,shift:pub.ordersForCase,leave,
+    back:()=>{
+      try{history.replaceState(history.state,'','#open-house')}catch{}
+      inside='taproom';d.dataset.inside=inside
+      d.setAttribute('aria-label',titleForRoom())
+      stage.startInside(inside);load()
+    }})
+  function orderStart(){
+    pub.freeze();cellar.cancel()
+    try{history.replaceState(history.state,'','#next-winter')}catch{}
+    const dest=order.load()
+    paint()
+    if(dest!=='taproom')stage.focus(dest)
+  }
   function cross(toCellar){
     if(!d.open||toCellar===inside)return
+    if(order.active){
+      inside=toCellar;d.dataset.inside=String(inside)
+      return paint()
+    }
     if(atBar())pub.freeze()
     cellar.cancel()
     inside=toCellar
@@ -192,7 +212,7 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     if(overlay==='dawn'&&(!tag||Date.now()<tag.due))overlay='stale'
   }
   function refresh(){
-    if(inside&&d.open)return paint()
+    if((order.active||inside)&&d.open)return paint()
     if(!current())return
     sync();paint()
   }
@@ -230,9 +250,17 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
   function paint(){
     clearTimeout(timer)
     if(!d.open)return
-    const now=Date.now(),at=cellar.update()
+    const now=Date.now()
+    const trialTime=order.active?order.due:readTrial(read(trialKey))?.due
+    if(order.active){
+      if(trialTime>now)timer=setTimeout(refresh,trialTime-now+30)
+      order.paint(inside,(caseOrder,live)=>stage.draw({...sceneView(g),lesson:cellar.view(),pub:pub.view(),caseOrder,live,
+        fill:caseOrder.year===2027?.88:0,steam:caseOrder.year===2027?.28:0,left:true,right:true}))
+      return
+    }
+    const at=cellar.update()
     const visit=pub.due()
-    const due=Math.min(visit>now?visit:Infinity,at>now?at:Infinity,!inside&&tag?.choice===null&&tag.due>now?tag.due:Infinity)
+    const due=Math.min(trialTime>now?trialTime:Infinity,visit>now?visit:Infinity,at>now?at:Infinity,!inside&&tag?.choice===null&&tag.due>now?tag.due:Infinity)
     if(Number.isFinite(due))timer=setTimeout(refresh,due-now+30)
     if(atBar()){pub.paint();return}
     if(inside){cellar.paint();d.scrollTop=0;return}
@@ -259,6 +287,8 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
   }
   function action(a){
     if(!d.open)return
+    if(order.active)return order.action(a,inside)
+    if(atBar()&&a==='caseStart')return orderStart()
     if(atBar())return pub.action(a)
     if(inside)return cellar.action(a)
     if(a==='exit')return leave()
@@ -319,7 +349,7 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     if(['full','share','partner','retry','next'].includes(a)||a.startsWith('night'))focus('room')
     g=h;save()
   }
-  function open(backToOcean,inCellar=false){
+  function open(backToOcean,inCellar=false,campaign=false){
     if(d.open)return
     inside=inCellar;d.dataset.inside=String(inside)
     d.setAttribute('aria-label',titleForRoom())
@@ -327,7 +357,8 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     d.innerHTML='<div class="fe-layout"><header></header><div class="fe-view"><canvas aria-label="Drag to look around the barn. Walk through the doorway. Tap the casks, shutters, pan or crate."></canvas></div><div class="fe-tags"></div><div class="fe-panel fr-panel" aria-live="polite"></div></div>'
     document.body.classList.add('tending-night')
     d.showModal()
-    stage=frostStage($('canvas'),{moving:motion,onCross:cross,onHold:cellar.hold,onHit:id=>{
+    stage=frostStage($('canvas'),{moving:motion,onCross:cross,onHold:(...args)=>{if(!order.active)cellar.hold(...args)},onHit:id=>{
+      if(order.active)return order.action(id,inside)
       if(atBar())return pub.action(id)
       if(inside)return cellar.action(id)
       if(id==='door'&&!overlay)return action('cellar')
@@ -336,25 +367,32 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
         else action(id)
       }
     }})
+    if(campaign){
+      raw=read(frostKey);g=readFrost(raw)||newFrost(source());cellar.load();pub.load()
+      const dest=order.load()
+      inside=dest==='taproom'?dest:dest==='cellar'
+      d.dataset.inside=String(inside)
+    }
     if(inside)stage.startInside(inside)
     d.dataset.render=stage.real?'three':'still'
-    load()
+    if(campaign)paint();else load()
   }
   function leave(notify=true){
     if(!d.open)return
     clearTimeout(timer)
-    pub.close();cellar.cancel();d.close();stage?.dispose();stage=press=null;d.replaceChildren()
+    order.close();pub.close();cellar.cancel();d.close();stage?.dispose();stage=press=null;d.replaceChildren()
     document.body.classList.remove('tending-night')
     if(notify)done()
   }
   d.addEventListener('pointerdown',e=>{
     if(!e.isPrimary)return
     press=e.target.closest('[data-frost]')
+    if(order.active)return
     if(atBar()&&press&&pub.press(e,press)){press=null;return}
     if(inside===true&&press)cellar.hold(press.dataset.frost,true)
   })
   d.addEventListener('pointerup',e=>{
-    if(inside!==true||!press||!e.isPrimary)return
+    if(order.active||inside!==true||!press||!e.isPrimary)return
     const id=press.dataset.frost
     const lost=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-frost]')!==press
     if(lost)press=null
@@ -369,12 +407,12 @@ export function frostRoom({stopWalk,moving,play,svg,sound,toggleSound}){
     if(!el||el.disabled||e.detail&&press!==el)return
     press=null;action(el.dataset.frost)
   })
-  d.addEventListener('cancel',e=>{e.preventDefault();if(atBar()){pub.action('pubDoor');return}if(inside){if(cellar.blocked)action(d.dataset.mode==='stale'?'catchup':'back');else action('barn')}else if(overlay)action(overlay==='stale'?'reload':'cancel');else leave()})
+  d.addEventListener('cancel',e=>{e.preventDefault();if(order.active){action(['trial','variant'].includes(d.dataset.mode)?'caseBack':'caseReturn');return}if(atBar()){pub.action('pubDoor');return}if(inside){if(cellar.blocked)action(d.dataset.mode==='stale'?'catchup':'back');else action('barn')}else if(overlay)action(overlay==='stale'?'reload':'cancel');else leave()})
   window.addEventListener('pageshow',refresh)
-  window.addEventListener('pagehide',()=>{if(atBar()&&d.open)pub.freeze()})
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();else if(atBar()&&d.open)pub.freeze();else if(inside)cellar.cancel()})
+  window.addEventListener('pagehide',()=>{if(!order.active&&atBar()&&d.open)pub.freeze()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();else if(!order.active&&atBar()&&d.open)pub.freeze();else if(inside)cellar.cancel()})
   window.addEventListener('storage',e=>{
-    if(!e.key||[tapKey,tapDawnKey,timberKey,timberDawnKey,frostKey,frostDawnKey,oceanKey,oceanDawnKey,'coolship-family-reserve-1','coolship-reserve-dawn-1'].includes(e.key))refresh()
+    if(!e.key||[caseKey,trialKey,tapKey,tapDawnKey,timberKey,timberDawnKey,frostKey,frostDawnKey,oceanKey,oceanDawnKey,'coolship-family-reserve-1','coolship-reserve-dawn-1'].includes(e.key))refresh()
   })
   return {open,leave,get active(){return d.open}}
 }

@@ -10,7 +10,13 @@ Coolship is a mobile-first 3D brewery game built with Three.js. Walk the cellar,
 
 [![The Open House in Maine. Léa asks for a taste of the blend from supper.](docs/open-house.jpg)](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house)
 
-## Try version 53 · The Open House
+## Try version 54 · A barrel for next winter
+
+[Take the order](https://coolship-cellar.new-charter-3438.chatgpt.site/#next-winter) and chalk a guest’s name on a cask. You have three winters to match a beer they remember. The café wants your stock, your heating bill is due, and one barrel is getting sharper by the season. Can Nell help?
+
+On the final blend, try the old label and slide across the measures to change the proportions. Bottle six and tap the case to serve it. You can save a second blend for a blind tasting at the next local 5 a.m. The glasses wait if you miss a day.
+
+### The open house
 
 Start at [the bar in Maine](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house). Pull the cork, tap **Supper** twice, then tap the guest. The first round is untimed. Who gets your last bottle? That choice changes the next crowd and brings a guest back after 5 a.m. local time. They’ll wait if you miss a day.
 

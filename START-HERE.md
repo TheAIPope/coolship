@@ -8,9 +8,9 @@ A new development thread can start with this brief.
 
 ## A possible next chapter
 
-**A Barrel for Next Winter** is a proposal. Turn a taproom guest’s favourite into an order for a case. Take a deposit, walk to a numbered cask and chalk a promise on it. See what happens when that beer disappoints in the second winter. Sell early to cover a bill, hold it for a blend, or call on Nell. Let the same guest taste the result. Aim for a first choice within a minute and a payoff across three winters. Use the connected rooms that already exist.
+**The orchard call** in [ROADMAP.md](ROADMAP.md) is a proposal for a playable harvest tied to a guest’s reunion case.
 
-The first three stops are playable now. Follow [Maine’s barn](https://coolship-cellar.new-charter-3438.chatgpt.site/#first-frost) through [Jo’s cellar](https://coolship-cellar.new-charter-3438.chatgpt.site/#behind-the-barn) to [the public bar](https://coolship-cellar.new-charter-3438.chatgpt.site/#open-house). At the bar pull the cork, tap Supper twice and tap the regular. The last bottle changes the next crowd.
+[Take a case order in Maine](https://coolship-cellar.new-charter-3438.chatgpt.site/#next-winter). First try last year’s label. Slide over the measures to change the blend, then see whether you can serve the same taste while paying a bill. Keep a one-measure comparison for a real morning.
 
 ## Where to work
 
@@ -23,7 +23,7 @@ The first three stops are playable now. Follow [Maine’s barn](https://coolship
 | Original 3D brewery and performance | `scene.js`, `long-cellar.js`, `graphics.js` |
 | Real morning and rehearsal | `night-watch.js`, `night-room.js`, `morning.js` and each chapter’s storage keys |
 | Connected Maine rooms | `frost-room.js` handles room changes. `frost-stage.js` handles movement and taps. `frost-barn.js`, `timber-art.js` and `tap-art.js` draw the rooms |
-| Maine gameplay | `frost.js` for cooling, `timber.js` for Jo’s lesson, `tap.js` for service. Their `-room.js` and CSS files drive the interface |
+| Maine gameplay | `frost.js` for cooling, `timber.js` for Jo’s lesson, `tap.js` for service, and `winter-case.js` for three-winter orders. Their `-room.js` and CSS files drive the interface |
 | Tests | `*.test.js` for rules, `*-players.mjs` for strategy comparisons, `*.test.mjs` for scripted interactions |
 | Distribution | `public/` contains runtime media. Vite builds `dist/`. `bundle.mjs` produces the standalone HTML and credits |
 
@@ -43,12 +43,16 @@ Use Node 24 and npm in the directory with `package.json`. Run `npm ci` on a clea
 ```sh
 node --test --test-isolation=none *.test.js
 node tap-players.mjs
+node winter-players.mjs
 npm run standalone
 ```
 
 For local development use `npm run dev`. The phone interaction scripts use Playwright and expect Chromium at `/usr/bin/chromium` on Linux. Run these after the production build.
 
 ```sh
+node winter-phone.test.mjs
+SMALL=1 FLAT=1 node winter-phone.test.mjs
+REUSE=1 node case-return.test.mjs
 node tap-shift.test.mjs
 node tap-walk.test.mjs
 FLAT=1 node tap-walk.test.mjs

@@ -19,7 +19,8 @@ const preset={
   cellar:{x:0,y:1.67,z:5.24,yaw:Math.PI,pitch:-.12},
   a:{x:1.25,y:1.52,z:6.95,yaw:Math.PI,pitch:-.19},
   b:{x:-1.25,y:1.52,z:6.95,yaw:Math.PI,pitch:-.19},
-  taproom:{x:-5.29,y:1.67,z:6.6,yaw:Math.PI/2,pitch:-.16}
+  taproom:{x:-5.29,y:1.67,z:6.6,yaw:Math.PI/2,pitch:-.16},
+  case:{x:-5.86,y:1.94,z:6.6,yaw:Math.PI/2,pitch:-.307}
 }
 const threshold=4.26,pubLine=-4.24
 const area=p=>p.x<=pubLine?'taproom':p.z>=threshold
@@ -96,6 +97,7 @@ const boxes=[
   ['ferryDoor',[-7.7,0,2.115],[-5.46,3.016,2.51]],
   ['family',[-8.42,1.11,6.77],[-8.1,1.986,7.425]],
   ['lantern',[-8.42,1.11,5.775],[-8.1,1.986,6.43]],
+  ['case',[-8.855,1.145,6.23],[-8.288,1.70,6.97]],
   ['guest1',[-8.169,1.105,6.21],[-7.958,1.5,6.44]],
   // Both the clip on the front and the physical glass serve a guest.
   ...[7.57,6.6,5.63].flatMap((z,i)=>[
@@ -144,7 +146,7 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
       cross()
     }else{
       const crossing=area(to)!==inside
-      const sideDoor=crossing&&(id==='taproom'||inside==='taproom')
+      const sideDoor=crossing&&(area(to)==='taproom'||inside==='taproom')
       // At the two default viewpoints the open doorway sits immediately
       // behind us. Take a step as we turn so the lintel and adjoining room
       // come into view together, then walk through without a camera cut.
@@ -268,6 +270,7 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
     let id=background(inside),nearest=Infinity
     const p=new T.Vector3()
     for(const [target,box,zone] of boxes){
+      if(target==='case'&&!g.caseOrder?.bottled)continue
       // A tap through the doorway moves to the other room. A tap on
       // the solid wall must never operate anything on its far side.
       if(target==='door'){
@@ -283,7 +286,8 @@ export function frostStage(canvas,{moving,onHit,onHold,onCross}){
       const distance=p.distanceTo(ray.ray.origin)
       if(distance<nearest){nearest=distance;id=target}
     }
-    return id
+    // An unclaimed middle glass must not steal taps on the case behind it.
+    return id==='guest1'&&g.caseOrder?.bottled?'case':id
   }
   function stopHold(cancelled){
     if(!touch?.cask)return
